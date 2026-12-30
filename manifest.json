@@ -89,5 +89,44 @@
         "preview_png":  "previews/w-fedun-electric-monticello-ny.png",
         "status":  "READY_FOR_OUTREACH",
         "built_at":  "2026-12-30T02:10:42.005Z"
+    },
+    {
+        "business_name":  "Plaza Laundromat",
+        "category":  "Tailor Service",
+        "city":  "Kingston, NY",
+        "phone":  "(845) 331-9274",
+        "email":  "",
+        "slug":  "plaza-laundromat-kingston-ny",
+        "template":  "H1-S3-C4-T1-P08",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/plaza-laundromat-kingston-ny/",
+        "preview_png":  "previews/plaza-laundromat-kingston-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T02:20:03.059Z"
+    },
+    {
+        "business_name":  "Melange",
+        "category":  "Tailor Service",
+        "city":  "Monticello, NY",
+        "phone":  "(845) 688-3171",
+        "email":  "",
+        "slug":  "melange-monticello-ny",
+        "template":  "H2-S1-C1-T3-P09",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/melange-monticello-ny/",
+        "preview_png":  "previews/melange-monticello-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T02:20:19.046Z"
+    },
+    {
+        "business_name":  "Dynaco Transmission",
+        "category":  "Car Repair Service",
+        "city":  "Monticello, NY",
+        "phone":  "(845) 342-3313",
+        "email":  "",
+        "slug":  "dynaco-transmission-monticello-ny",
+        "template":  "H3-S2-C2-T2-P10",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/dynaco-transmission-monticello-ny/",
+        "preview_png":  "previews/dynaco-transmission-monticello-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T02:20:34.893Z"
     }
 ]
