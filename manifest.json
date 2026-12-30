@@ -37,5 +37,57 @@
         "preview_png":  "previews/catskill-valley-general-contracting-wurtsboro-ny.png",
         "status":  "READY_FOR_OUTREACH",
         "built_at":  "2026-12-30T01:03:34.160Z"
+    },
+    {
+        "business_name":  "Gary Myers Excavation Inc",
+        "category":  "Excavating \u0026 Land Clearing",
+        "city":  "Swan Lake, NY",
+        "phone":  "(845) 292-8309",
+        "email":  "",
+        "slug":  "gary-myers-excavation-inc-swan-lake-ny",
+        "template":  "H1-S3-C4-T1-P04",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/gary-myers-excavation-inc-swan-lake-ny/",
+        "preview_png":  "previews/gary-myers-excavation-inc-swan-lake-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T02:10:05.660Z"
+    },
+    {
+        "business_name":  "John\u0027s Tree Service",
+        "category":  "Tree Removal \u0026 Storm Service",
+        "city":  "Monticello, NY",
+        "phone":  "(845) 794-8457",
+        "email":  "",
+        "slug":  "john-s-tree-service-monticello-ny",
+        "template":  "H2-S1-C1-T3-P05",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/john-s-tree-service-monticello-ny/",
+        "preview_png":  "previews/john-s-tree-service-monticello-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T02:10:16.056Z"
+    },
+    {
+        "business_name":  "Kavleski Excavation and Construction",
+        "category":  "Excavating \u0026 Site Construction",
+        "city":  "Liberty, NY",
+        "phone":  "(845) 292-8398",
+        "email":  "",
+        "slug":  "kavleski-excavation-and-construction-liberty-ny",
+        "template":  "H3-S2-C2-T2-P06",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/kavleski-excavation-and-construction-liberty-ny/",
+        "preview_png":  "previews/kavleski-excavation-and-construction-liberty-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T02:10:28.494Z"
+    },
+    {
+        "business_name":  "W Fedun Electric",
+        "category":  "Electrical Contractor",
+        "city":  "Monticello, NY",
+        "phone":  "(845) 796-4991",
+        "email":  "",
+        "slug":  "w-fedun-electric-monticello-ny",
+        "template":  "H4-S4-C3-T4-P07",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/w-fedun-electric-monticello-ny/",
+        "preview_png":  "previews/w-fedun-electric-monticello-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T02:10:42.005Z"
     }
 ]
