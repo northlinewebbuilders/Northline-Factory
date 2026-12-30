@@ -128,5 +128,70 @@
         "preview_png":  "previews/dynaco-transmission-monticello-ny.png",
         "status":  "READY_FOR_OUTREACH",
         "built_at":  "2026-12-30T02:20:34.893Z"
+    },
+    {
+        "business_name":  "Force Power LLC",
+        "category":  "Metal Construction Service",
+        "city":  "New Hampton, NY",
+        "phone":  "(845) 374-2744",
+        "email":  "",
+        "slug":  "force-power-llc-new-hampton-ny",
+        "template":  "H4-S4-C3-T4-P01",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/force-power-llc-new-hampton-ny/",
+        "preview_png":  "previews/force-power-llc-new-hampton-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T02:21:53.631Z"
+    },
+    {
+        "business_name":  "B \u0026 B Ironworks of Peekskill Inc",
+        "category":  "Metal Construction Service",
+        "city":  "New Hampton, NY",
+        "phone":  "(845) 374-4744",
+        "email":  "",
+        "slug":  "b-b-ironworks-of-peekskill-inc-new-hampton-ny",
+        "template":  "H1-S3-C4-T1-P02",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/b-b-ironworks-of-peekskill-inc-new-hampton-ny/",
+        "preview_png":  "previews/b-b-ironworks-of-peekskill-inc-new-hampton-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T02:22:13.517Z"
+    },
+    {
+        "business_name":  "Dave\u0027s Cooling \u0026 Heating",
+        "category":  "Hvac Service",
+        "city":  "Monticello, NY",
+        "phone":  "(845) 239-6298",
+        "email":  "",
+        "slug":  "dave-s-cooling-heating-monticello-ny",
+        "template":  "H2-S1-C1-T3-P03",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/dave-s-cooling-heating-monticello-ny/",
+        "preview_png":  "previews/dave-s-cooling-heating-monticello-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T02:22:30.331Z"
+    },
+    {
+        "business_name":  "Gmse",
+        "category":  "Builder Service",
+        "city":  "New Hampton, NY",
+        "phone":  "(845) 374-3720",
+        "email":  "",
+        "slug":  "gmse-new-hampton-ny",
+        "template":  "H3-S2-C2-T2-P04",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/gmse-new-hampton-ny/",
+        "preview_png":  "previews/gmse-new-hampton-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T02:22:47.049Z"
+    },
+    {
+        "business_name":  "Monroe Electric Inc.",
+        "category":  "Electrician Service",
+        "city":  "New Hampton, NY",
+        "phone":  "(845) 374-7929",
+        "email":  "",
+        "slug":  "monroe-electric-inc-new-hampton-ny",
+        "template":  "H4-S4-C3-T4-P05",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/monroe-electric-inc-new-hampton-ny/",
+        "preview_png":  "previews/monroe-electric-inc-new-hampton-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T02:23:05.037Z"
     }
 ]
