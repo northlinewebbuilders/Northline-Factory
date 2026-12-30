@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-Star Review Requester • Northline Web Builders</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #020617; color: #f8fafc; padding: 20px 14px; }
+    .card { max-width: 440px; margin: 20px auto; background: #0f172a; border: 1px solid rgba(56,189,248,0.3); border-radius: 18px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    p { font-size: 13px; color: #94a3b8; margin: 0 0 18px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; }
+    input { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 15px; margin-bottom: 14px; }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: #38bdf8; color: #020617; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .qr-box { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; }
+    .qr-box img { background: #fff; padding: 8px; border-radius: 10px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:#38bdf8;text-transform:uppercase;margin-bottom:4px;">5-Star Review Booster</div>
+    <h1 id="biz-title">Request a Google Review</h1>
+    <p>Enter your customer's details right after finishing a job to text them your direct 5-star review link in one tap.</p>
+
+    <label>Customer First Name</label>
+    <input id="cust-name" type="text" placeholder="e.g. Mike" />
+
+    <label>Customer Cell Number</label>
+    <input id="cust-phone" type="tel" placeholder="(845) 555-0199" />
+
+    <button class="btn" onclick="sendReviewSms()">Send 5-Star Review Text &rarr;</button>
+
+    <div class="qr-box">
+      <div style="font-size:12px;color:#94a3b8;">Or have the customer scan on your phone / invoice:</div>
+      <img id="qr-img" width="150" height="150" alt="Google Review QR Code" />
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const BIZ_NAME = params.get('biz') || 'Our Team';
+    const REVIEW_URL = params.get('url') || 'https://g.page';
+
+    document.getElementById('biz-title').textContent = BIZ_NAME + ' • Review Tool';
+    document.getElementById('qr-img').src = 'https://qrserver.com' + encodeURIComponent(REVIEW_URL);
+
+    function sendReviewSms() {
+      const name = (document.getElementById('cust-name').value || 'there').trim();
+      const digits = (document.getElementById('cust-phone').value || '').replace(/\D/g, '');
+      if (digits.length < 10) {
+        alert('Please enter a valid 10-digit cell number.');
+        return;
+      }
+      const msg = `Hey ${name}, thanks again for choosing ${BIZ_NAME}! If you were happy with our work today, would you mind leaving us a quick 5-star Google review? It helps our local business a ton: ${REVIEW_URL}`;
+      window.location.href = 'sms:' + digits + '?&body=' + encodeURIComponent(msg);
+    }
+  </script>
+</body>
+</html>
