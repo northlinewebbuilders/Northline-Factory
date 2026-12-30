@@ -193,5 +193,31 @@
         "preview_png":  "previews/monroe-electric-inc-new-hampton-ny.png",
         "status":  "READY_FOR_OUTREACH",
         "built_at":  "2026-12-30T02:23:05.037Z"
+    },
+    {
+        "business_name":  "Henry Devries Inc",
+        "category":  "Masonry Contractor Service",
+        "city":  "Middletown, NY",
+        "phone":  "(845) 342-2148",
+        "email":  "",
+        "slug":  "henry-devries-inc-middletown-ny",
+        "template":  "H1-S3-C4-T1-P06",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/henry-devries-inc-middletown-ny/",
+        "preview_png":  "previews/henry-devries-inc-middletown-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T03:29:23.633Z"
+    },
+    {
+        "business_name":  "Tony Riccio Painting Contractor",
+        "category":  "Painter Service",
+        "city":  "Monticello, NY",
+        "phone":  "(845) 343-7902",
+        "email":  "",
+        "slug":  "tony-riccio-painting-contractor-monticello-ny",
+        "template":  "H2-S1-C1-T3-P07",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/tony-riccio-painting-contractor-monticello-ny/",
+        "preview_png":  "previews/tony-riccio-painting-contractor-monticello-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T03:29:36.013Z"
     }
 ]
