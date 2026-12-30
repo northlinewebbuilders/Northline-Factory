@@ -269,7 +269,7 @@ function copyPitch(i) {
       const sent = getSent();
       const sentCount = allItems.filter(x => sent[x.slug]).length;
       document.getElementById('badge').textContent = `${allItems.length - sentCount} Ready • ${sentCount} Pitched`;
-      const q = (document.getElementById("search")?.value || "").toLowerCase().trim(); const visible = allItems.filter(x => (filter === "all" ? true : filter === "sent" ? sent[x.slug] : !sent[x.slug]) && (!q || `${x.business_name} ${x.pitch_type === 'high_ticket' ? '<span style="color:#fbbf24;font-weight:800;">💎 HIGH-TICKET</span> &bull; ' : ''}${x.category} ${x.city} ${x.phone}`.toLowerCase().includes(q)));
+      const q = (document.getElementById("search")?.value || "").toLowerCase().trim(); const visible = allItems.filter(x => (filter === "all" ? true : filter === "sent" ? sent[x.slug] : !sent[x.slug]) && (!q || `${x.business_name} ${x.category} ${x.city} ${x.phone}`.toLowerCase().includes(q)));
       document.getElementById('grid').innerHTML = visible.map(x => {
         const idx = allItems.indexOf(x);
         const isSent = !!sent[x.slug];
@@ -305,6 +305,7 @@ function copyPitch(i) {
   </script>
 </body>
 </html>
+
 
 
 
