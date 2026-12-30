@@ -5,251 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Liberty Lawn and Landscape | Liberty, NY</title>
   <style>
-    :root {
-      --primary: #0f172a;
-      --accent: #ea580c;
-    }
+    :root { --primary: #14532d; --accent: #16a34a; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
+    body { font-family: Georgia, "Times New Roman", serif; background: #fafaf9; color: #1c1917; line-height: 1.6; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     a { text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-    /* Top Preview Bar */
-    .preview-bar {
-      background: #020617;
-      color: #e2e8f0;
-      font-size: 12px;
-      padding: 10px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid #1e293b;
-    }
-    .preview-btn {
-      background: #f59e0b;
-      color: #020617;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 12px;
-    }
-
-    /* Header */
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 18px 0;
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand { font-size: 20px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
-    .badge-sub { font-size: 12px; color: #64748b; margin-left: 12px; font-weight: 500; }
-    .btn-call-sm {
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-    }
-
-    /* Hero */
-    .hero {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 76px 24px;
-      text-align: center;
-    }
-    .hero-pill {
-      display: inline-block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.1);
-      color: #fcd34d;
-      margin-bottom: 20px;
-    }
-    .hero h1 {
-      font-size: 44px;
-      font-weight: 800;
-      line-height: 1.15;
-      max-width: 780px;
-      margin: 0 auto 20px;
-      letter-spacing: -0.02em;
-    }
-    .hero p {
-      font-size: 18px;
-      color: #cbd5e1;
-      max-width: 640px;
-      margin: 0 auto 32px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 700;
-      padding: 16px 32px;
-      border-radius: 12px;
-      font-size: 17px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-    }
-    .btn-secondary {
-      background: rgba(255,255,255,0.12);
-      color: #ffffff;
-      font-weight: 600;
-      padding: 16px 32px;
-      border-radius: 12px;
-      font-size: 17px;
-    }
-
-    /* Trust Strip */
-    .trust-strip {
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 20px 24px;
-    }
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    /* Services */
-    .services { padding: 64px 24px; }
-    .section-head { text-align: center; margin-bottom: 44px; }
-    .section-head h2 { font-size: 32px; font-weight: 800; color: #0f172a; }
-    .section-head p { color: #475569; margin-top: 8px; font-size: 16px; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .card {
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      border-top: 4px solid var(--accent);
-      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-    }
-    .card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; color: #0f172a; }
-    .card p { font-size: 15px; color: #475569; }
-
-    /* Bottom CTA */
-    .cta-band {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 56px 24px;
-      text-align: center;
-    }
-    .cta-band h2 { font-size: 30px; font-weight: 800; margin-bottom: 12px; }
-    .cta-band p { color: #cbd5e1; margin-bottom: 28px; font-size: 16px; }
-
-    footer {
-      background: #020617;
-      color: #64748b;
-      text-align: center;
-      padding: 20px;
-      font-size: 12px;
-    }
-
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 32px; }
-      .trust-grid, .cards { grid-template-columns: 1fr; }
-      .badge-sub { display: none; }
-    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .preview-bar { background: #1c1917; color: #e7e5e4; font-size: 12px; padding: 9px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .preview-btn { background: #f59e0b; color: #1c1917; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+    .topbar { background: #ffffff; border-bottom: 1px solid #e7e5e4; padding: 20px 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 22px; font-weight: 700; color: var(--primary); }
+    .cta-pill { background: var(--primary); color: #fff; padding: 11px 22px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+    .hero { background: #f5f5f4; padding: 72px 24px; border-bottom: 1px solid #e7e5e4; }
+    .hero-inner { max-width: 820px; margin: 0 auto; text-align: center; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+    .hero h1 { font-size: 46px; font-weight: 700; color: #1c1917; line-height: 1.15; margin-bottom: 20px; }
+    .hero p { font-size: 18px; color: #57534e; max-width: 620px; margin: 0 auto 30px; }
+    .btn-main { display: inline-block; background: var(--accent); color: #fff; padding: 15px 34px; border-radius: 999px; font-size: 16px; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+    .services { padding: 68px 24px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .card { background: #ffffff; padding: 32px; border-radius: 20px; border: 1px solid #e7e5e4; }
+    .num { display: inline-block; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+    .card h3 { font-size: 20px; margin-bottom: 10px; color: #1c1917; }
+    .card p { font-size: 15px; color: #57534e; }
+    .banner { background: var(--primary); color: #fff; border-radius: 24px; padding: 48px 32px; text-align: center; margin-bottom: 64px; }
+    .banner h2 { font-size: 32px; margin-bottom: 12px; }
+    .banner p { color: #e7e5e4; margin-bottom: 24px; }
+    .bottom-bar { text-align: center; padding: 24px; font-size: 12px; color: #78716c; border-top: 1px solid #e7e5e4; }
+    @media (max-width: 820px) { .hero h1 { font-size: 34px; } .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-
-  <div class="preview-bar">
-    <span><strong>Custom Preview</strong> prepared exclusively for <strong>Liberty Lawn and Landscape</strong> by Northline Web Builders</span>
-    <a href="mailto:northlinewebbuilders@https://gmail.comLiberty Lawn and Landscape" class="preview-btn">Claim This Site</a>
+  <div class="preview-bar sans">
+    <span><strong>Custom Preview</strong> prepared for <strong>Liberty Lawn and Landscape</strong> &bull; Northline Web Builders</span>
+    <a href="mailto:northlinewebbuilders&#64;https://gmail.comLiberty Lawn and Landscape" class="preview-btn">Claim This Site</a>
   </div>
-
-  <header>
-    <div class="container nav-inner">
-      <div>
-        <span class="brand">Liberty Lawn and Landscape</span>
-        <span class="badge-sub">Locally Owned & Operated in Liberty, NY</span>
-      </div>
-      <a href="tel:(845) 555-0194" class="btn-call-sm">Call (845) 555-0194</a>
+  <div class="topbar">
+    <div class="container nav">
+      <div class="brand">Liberty Lawn and Landscape</div>
+      <a href="tel:(845) 555-0194" class="cta-pill sans">Call (845) 555-0194</a>
     </div>
-  </header>
-
+  </div>
   <section class="hero">
-    <div class="hero-pill">Locally Owned & Operated in Liberty, NY</div>
-    <h1>Transforming Liberty lawns with expert care and precision.</h1>
-    <p>Dependable, licensed, and insured local service in Liberty, NY. Fast scheduling, honest upfront estimates, and workmanship guaranteed.</p>
-    <div class="hero-actions">
-      <a href="tel:(845) 555-0194" class="btn-primary">Call Now: (845) 555-0194</a>
-      <a href="#services" class="btn-secondary">View Our Services</a>
+    <div class="hero-inner">
+      <div class="eyebrow sans">Locally Owned & Operated in Liberty, NY</div>
+      <h1>Trusted landscaping and lawn care in Liberty, NY.</h1>
+      <p class="sans">Transforming outdoor spaces with expert care and reliable craftsmanship for homeowners across Liberty, NY.</p>
+      <a href="tel:(845) 555-0194" class="btn-main sans">Request Free Quote &bull; (845) 555-0194</a>
     </div>
   </section>
-
-  <section class="trust-strip">
-    <div class="container trust-grid">
-      <div>&#10003; Licensed &amp; Fully Insured</div>
-      <div>&#10003; Fast Local Response in Liberty, NY</div>
-      <div>&#10003; Free, No-Obligation Estimates</div>
+  <section class="services container">
+    <div class="grid">
+      <div class="card"><div class="num sans">01</div><h3>Lawn Mowing</h3><p class="sans">Keep your grass perfectly trimmed and healthy all season long.</p></div>
+      <div class="card"><div class="num sans">02</div><h3>Landscape Design</h3><p class="sans">Create stunning custom outdoor living spaces tailored to your property.</p></div>
+      <div class="card"><div class="num sans">03</div><h3>Seasonal Cleanup</h3><p class="sans">Clear away leaves and debris to protect your yard year-round.</p></div>
     </div>
   </section>
-
-  <section id="services" class="services container">
-    <div class="section-head">
-      <h2>Core Services</h2>
-      <p>Professional solutions tailored for homeowners and businesses in Liberty, NY.</p>
+  <div class="container">
+    <div class="banner">
+      <h2>Ready to Schedule in Liberty, NY?</h2>
+      <p class="sans">Call Liberty Lawn and Landscape directly for dependable service and a free estimate.</p>
+      <a href="tel:(845) 555-0194" class="btn-main sans">Call (845) 555-0194</a>
     </div>
-    <div class="cards">
-      <div class="card">
-        <h3>Lawn Mowing & Maintenance</h3>
-        <p>Keep your turf perfectly manicured all season long with reliable weekly service.</p>
-      </div>
-      <div class="card">
-        <h3>Landscape Design & Planting</h3>
-        <p>Enhance your curb appeal with stunning custom flower beds and fresh shrubbery.</p>
-      </div>
-      <div class="card">
-        <h3>Seasonal Yard Cleanups</h3>
-        <p>Clear away leaves and debris quickly to protect your grass year-round.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <h2>Need Service in Liberty, NY?</h2>
-    <p>Speak directly with Liberty Lawn and Landscape today for fast local availability and a straightforward quote.</p>
-    <a href="tel:(845) 555-0194" class="btn-primary">Call (845) 555-0194</a>
-  </section>
-
-  <footer>
-    &copy; 2026 Liberty Lawn and Landscape &bull; Liberty, NY &bull; Demo built by Northline Web Builders
-  </footer>
-
+  </div>
+  <div class="bottom-bar sans">&copy; 2026 Liberty Lawn and Landscape &bull; Liberty, NY &bull; Demo by Northline Web Builders</div>
 </body>
 </html>

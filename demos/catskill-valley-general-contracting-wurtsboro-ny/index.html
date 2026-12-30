@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catskill Valley General Contracting | Wurtsboro, NY</title>
+  <style>
+    :root {
+      --primary: #1e293b;
+      --accent: #ea580c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Preview Bar */
+    .preview-bar {
+      background: #020617;
+      color: #e2e8f0;
+      font-size: 12px;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .preview-btn {
+      background: #f59e0b;
+      color: #020617;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 18px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { font-size: 20px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+    .badge-sub { font-size: 12px; color: #64748b; margin-left: 12px; font-weight: 500; }
+    .btn-call-sm {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 76px 24px;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      color: #fcd34d;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 780px;
+      margin: 0 auto 20px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #cbd5e1;
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 17px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 17px;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 20px 24px;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* Services */
+    .services { padding: 64px 24px; }
+    .section-head { text-align: center; margin-bottom: 44px; }
+    .section-head h2 { font-size: 32px; font-weight: 800; color: #0f172a; }
+    .section-head p { color: #475569; margin-top: 8px; font-size: 16px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; color: #0f172a; }
+    .card p { font-size: 15px; color: #475569; }
+
+    /* Bottom CTA */
+    .cta-band {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 56px 24px;
+      text-align: center;
+    }
+    .cta-band h2 { font-size: 30px; font-weight: 800; margin-bottom: 12px; }
+    .cta-band p { color: #cbd5e1; margin-bottom: 28px; font-size: 16px; }
+
+    footer {
+      background: #020617;
+      color: #64748b;
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 32px; }
+      .trust-grid, .cards { grid-template-columns: 1fr; }
+      .badge-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-bar">
+    <span><strong>Custom Preview</strong> prepared exclusively for <strong>Catskill Valley General Contracting</strong> by Northline Web Builders</span>
+    <a href="mailto:northlinewebbuilders@https://gmail.comCatskill Valley General Contracting" class="preview-btn">Claim This Site</a>
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <div>
+        <span class="brand">Catskill Valley General Contracting</span>
+        <span class="badge-sub">Locally Owned & Operated in Wurtsboro, NY</span>
+      </div>
+      <a href="tel:(845) 555-0163" class="btn-call-sm">Call (845) 555-0163</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-pill">Locally Owned & Operated in Wurtsboro, NY</div>
+    <h1>Building trust and quality craftsmanship across Wurtsboro daily.</h1>
+    <p>Dependable, licensed, and insured local service in Wurtsboro, NY. Fast scheduling, honest upfront estimates, and workmanship guaranteed.</p>
+    <div class="hero-actions">
+      <a href="tel:(845) 555-0163" class="btn-primary">Call Now: (845) 555-0163</a>
+      <a href="#services" class="btn-secondary">View Our Services</a>
+    </div>
+  </section>
+
+  <section class="trust-strip">
+    <div class="container trust-grid">
+      <div>&#10003; Licensed &amp; Fully Insured</div>
+      <div>&#10003; Fast Local Response in Wurtsboro, NY</div>
+      <div>&#10003; Free, No-Obligation Estimates</div>
+    </div>
+  </section>
+
+  <section id="services" class="services container">
+    <div class="section-head">
+      <h2>Core Services</h2>
+      <p>Professional solutions tailored for homeowners and businesses in Wurtsboro, NY.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Custom Home Remodeling</h3>
+        <p>Revitalize your living spaces with our professional kitchen and bath remodeling solutions.</p>
+      </div>
+      <div class="card">
+        <h3>Structural Additions</h3>
+        <p>Expand your home securely with expertly engineered room additions and structural improvements.</p>
+      </div>
+      <div class="card">
+        <h3>General Home Repairs</h3>
+        <p>Maintain your property value with reliable maintenance and comprehensive property repair services.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Need Service in Wurtsboro, NY?</h2>
+    <p>Speak directly with Catskill Valley General Contracting today for fast local availability and a straightforward quote.</p>
+    <a href="tel:(845) 555-0163" class="btn-primary">Call (845) 555-0163</a>
+  </section>
+
+  <footer>
+    &copy; 2026 Catskill Valley General Contracting &bull; Wurtsboro, NY &bull; Demo built by Northline Web Builders
+  </footer>
+
+</body>
+</html>
