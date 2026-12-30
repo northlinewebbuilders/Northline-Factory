@@ -130,6 +130,23 @@
       localStorage.setItem('nl_sent', JSON.stringify(s));
       render();
     }
+    async function shareImage(i) {
+      const x = allItems[i];
+      const txt = `Hi ${x.business_name} team — I put together a quick homepage concept for your business in ${x.city}. No pressure at all, just wanted to show you what a modern mobile-ready refresh could look like! (Live interactive version available if you want to check it out.)`;
+      try { await navigator.clipboard.writeText(txt); } catch (e) {}
+      try {
+        const res = await fetch(x.preview_png + '?t=' + Date.now());
+        const blob = await res.blob();
+        const file = new File([blob], `${x.slug}.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          toggleSent(x.slug, true);
+          await navigator.share({ files: [file], title: x.business_name, text: txt });
+          return;
+        }
+      } catch (e) {}
+      window.open(x.preview_png, '_blank');
+      showToast('Image opened + pitch copied!');
+    }
     function copyPitch(i) {
       const x = allItems[i];
       const txt = `Hi ${x.business_name} team,\n\nI built a fast, mobile-ready website preview tailored to your business in ${x.city}:\n\n${x.live_url}\n\nNo pressure at all—if you like it and want us to connect your domain, just reply here or call/text anytime.\n\nBest,\nNorthline Web Builders`;
@@ -161,7 +178,7 @@
             <div class="contact">${x.phone} &bull; ${x.email || 'No email'}</div>
             <div class="row-main">
               <a href="${x.live_url}" target="_blank" class="btn btn-open">Inspect Site</a>
-              <a href="${mailUrl}" onclick="toggleSent('${x.slug}', true)" class="btn btn-mail">1-Tap Email</a>
+              <button onclick="shareImage(${idx})" class="btn btn-mail">Share Image</button>
             </div>
             <div class="row-sub">
               <a href="${smsUrl}" onclick="toggleSent('${x.slug}', true)" class="btn btn-sms">1-Tap Text</a>
@@ -176,3 +193,4 @@
   </script>
 </body>
 </html>
+
