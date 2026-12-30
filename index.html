@@ -225,12 +225,43 @@
       navigator.clipboard.writeText(p);
       showToast('Phone copied: ' + p);
     }
-    function copyPitch(i) {
-      const x = allItems[i];
-      const txt = `Hi ${x.business_name} team,\n\nI built a fast, mobile-ready website preview tailored to your business in ${x.city}:\n\n${x.live_url}\n\nNo pressure at all—if you like it and want us to connect your domain, just reply here or call/text anytime.\n\nBest,\nNorthline Web Builders`;
-      navigator.clipboard.writeText(txt);
-      showToast('Pitch copied for ' + x.business_name);
+    function getPitch(x) {
+  const digits = (x.phone || '').replace(/\D/g, '');
+  const pType = x.pitch_type || (!digits ? 'no_phone' : 'no_site');
+  if (pType === 'social_only') {
+    return `Hey ${x.business_name}, I'm local here in the 845—saw your work in ${x.city} and built a clean, mobile-ready website preview for you so you aren't relying only on Facebook/word-of-mouth: ${x.live_url}\n\nTake a quick look on your phone and let me know what you think.`;
+  }
+  if (pType === 'no_phone') {
+    return `Hey ${x.business_name}—I'm local in the Catskills and built this free preview site for you so customers searching in ${x.city} can find you easily: ${x.live_url}\n\nWant me to hook this up to a .com for you?`;
+  }
+  return `Hey ${x.business_name}, I'm local here in Sullivan County and noticed you didn't have a website up yet. I went ahead and mocked up a fast, mobile-ready site for your business so you can see how it looks: ${x.live_url}\n\nZero pressure—if you like it and want me to put it live on your own domain, just text me back or tap "Claim This Site" at the bottom.`;
+}
+
+function getBestTime(x) {
+  if (x.opening_hours) {
+    const m = x.opening_hours.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+    if (m) {
+      let hr = parseInt(m[3], 10);
+      const ampm = hr >= 12 ? 'PM' : 'AM';
+      if (hr > 12) hr -= 12;
+      if (hr === 0) hr = 12;
+      return `Best: ${hr}:${m[4]} ${ampm} (post-close) • ${x.opening_hours}`;
     }
+    return `Hours: ${x.opening_hours}`;
+  }
+  const cat = (x.category || '').toLowerCase();
+  if (/plumb|hvac|heat|electr|auto|transm/.test(cat)) {
+    return 'Best Window: 7:30–8:30 AM or 5:30–7:00 PM';
+  }
+  return 'Best Window: 4:30–6:30 PM (after jobsite wrap-up)';
+}
+
+function copyPitch(i) {
+  const x = allItems[i];
+  const txt = getPitch(x);
+  navigator.clipboard.writeText(txt);
+  showToast('Smart pitch copied for ' + x.business_name);
+}
     function render() {
       const sent = getSent();
       const sentCount = allItems.filter(x => sent[x.slug]).length;
@@ -251,7 +282,7 @@
             <span class="qa-tag">${isSent ? 'PITCHED ✓' : 'LANDED'}</span>
           </a>
           <div class="crate-body">
-            <div class="meta">${x.category} &bull; ${x.city}</div>
+            <div class="meta">${x.category} &bull; ${x.city} &bull; <a href="https://google.com{encodeURIComponent(x.business_name + ' ' + x.city + ' reviews')}" target="_blank" style="color:#38bdf8;text-decoration:none;">Reviews ↗</a></div><div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">⏰ ${getBestTime(x)}</div>
             <div class="biz">${x.business_name}</div>
             <div class="contact"><span onclick="copyPhone('${x.phone}')" style="color:#38bdf8;font-weight:700;cursor:pointer;text-decoration:underline;">${x.phone}</span> &bull; ${x.email || 'No email'}</div>
             <div class="row-main">
@@ -259,7 +290,7 @@
               <button onclick="shareImage(${idx})" class="btn btn-mail">Share Image</button>
             </div>
             <div class="row-sub">
-              <a href="${smsUrl}" onclick="toggleSent('${x.slug}', true)" class="btn btn-sms">1-Tap Text</a>
+              ${digits ? `<a href="${smsUrl}" onclick="toggleSent('${x.slug}', true)" class="btn btn-sms">1-Tap Text</a>` : (x.email ? `<a href="${mailUrl}" onclick="toggleSent('${x.slug}', true)" class="btn btn-sms">1-Tap Email</a>` : `<button onclick="copyPitch(${idx});toggleSent('${x.slug}', true)" class="btn btn-sms">Copy DM</button>`)}
               <button class="btn btn-ghost" onclick="copyPitch(${idx})">Copy</button>
               <button class="btn btn-ghost" onclick="toggleSent('${x.slug}')">${isSent ? 'Undo' : 'Mark Sent'}</button>
             </div>
@@ -271,6 +302,7 @@
   </script>
 </body>
 </html>
+
 
 
 
