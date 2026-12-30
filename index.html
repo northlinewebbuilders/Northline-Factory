@@ -230,7 +230,7 @@
     return `Hey ${x.business_name}, I'm local here in the 845—I looked at your current online setup (${x.audit_reason || 'mobile conversion gap'}) and mocked up a high-converting site built specifically to capture more ${x.city} estimate requests: ${x.live_url}\n\nOne extra booked job covers it many times over—take a look on your phone and let me know if you want to hop on a 2-minute call.`;
   }
   const digits = (x.phone || '').replace(/\D/g, '');
-  const pType = x.pitch_type || (!digits ? 'no_phone' : 'no_site');
+  const isHTTrade = x.pitch_type === "high_ticket" || /high-ticket|builder|excavat|septic|roof|hvac|paving|asphalt|tree|crane|well|solar|foundation/i.test(`${x.business_name} ${x.category}`); const pType = isHTTrade ? "high_ticket" : (x.pitch_type || (!digits ? "no_phone" : "no_site"));
   if (pType === 'social_only') {
     return `Hey ${x.business_name}, I'm local here in the 845—saw your work in ${x.city} and built a clean, mobile-ready website preview for you so you aren't relying only on Facebook/word-of-mouth: ${x.live_url}\n\nTake a quick look on your phone and let me know what you think.`;
   }
@@ -305,6 +305,7 @@ function copyPitch(i) {
   </script>
 </body>
 </html>
+
 
 
 
