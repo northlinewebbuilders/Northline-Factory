@@ -285,7 +285,7 @@ function copyPitch(i) {
             <span class="qa-tag">${isSent ? 'PITCHED ✓' : 'LANDED'}</span>
           </a>
           <div class="crate-body">
-            <div class="meta">${x.pitch_type === 'high_ticket' ? '<span style="color:#fbbf24;font-weight:800;">💎 HIGH-TICKET</span> &bull; ' : ''}${x.category} &bull; ${x.city} &bull; <a href="https://google.com{encodeURIComponent(x.business_name + ' ' + x.city + ' reviews')}" target="_blank" style="color:#38bdf8;text-decoration:none;">Reviews ↗</a></div><div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">⏰ ${getBestTime(x)}</div>
+            ${(x.pitch_type === "high_ticket" || /high-ticket|builder|excavat|septic|roof|hvac|paving|asphalt|tree|crane|well|solar|foundation/i.test(`${x.business_name} ${x.category}`)) ? `<div style="margin-bottom:6px;"><span style="display:inline-block;background:linear-gradient(90deg,#f59e0b,#d97706);color:#020617;font-size:10px;font-weight:900;letter-spacing:0.08em;padding:3px 9px;border-radius:99px;">&#128142; HIGH-TICKET TARGET</span></div>` : ""}<div class="meta">${x.pitch_type === 'high_ticket' ? '<span style="color:#fbbf24;font-weight:800;">💎 HIGH-TICKET</span> &bull; ' : ''}${x.category} &bull; ${x.city} &bull; <a href="https://google.com{encodeURIComponent(x.business_name + ' ' + x.city + ' reviews')}" target="_blank" style="color:#38bdf8;text-decoration:none;">Reviews ↗</a></div><div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">⏰ ${getBestTime(x)}</div>
             <div class="biz">${x.business_name}</div>
             <div class="contact"><span onclick="copyPhone('${x.phone}')" style="color:#38bdf8;font-weight:700;cursor:pointer;text-decoration:underline;">${x.phone}</span> &bull; ${x.email || 'No email'}</div>
             <div class="row-main">
@@ -305,6 +305,7 @@ function copyPitch(i) {
   </script>
 </body>
 </html>
+
 
 
 
