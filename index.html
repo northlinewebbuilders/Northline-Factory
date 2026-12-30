@@ -53,7 +53,7 @@
       color: #6ee7b7; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 999px;
     }
     .tab-btn {
-      background: #1e293b; border: 1px solid #334155; color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.55); border: 1px solid #334155; color: #cbd5e1;
       font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer;
     }
     .tab-btn.active { background: #34d399; color: #020617; border-color: #34d399; }
@@ -63,23 +63,22 @@
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px;
     }
         .crate {
-      position: relative;
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.45) 0%, rgba(15, 23, 42, 0.35) 100%);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-top: 1px solid rgba(110, 231, 183, 0.35);
-      border-radius: 20px; overflow: hidden;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
-    }
+  background: rgba(15, 23, 42, 0.46);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
     .crate:hover {
       transform: translateY(-4px);
       border-color: rgba(52, 211, 153, 0.55);
     }
-    .crate.sent { opacity: 0.58; border-color: #334155; }
-    .thumb-wrap { position: relative; aspect-ratio: 16/10; background: #090d16; overflow: hidden; display: block; }
-    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .crate.sent { border-color: rgba(148, 163, 184, 0.28); } .crate.sent .crate-body { padding: 16px; background: rgba(15, 23, 42, 0.32); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); } .crate.sent .crate-body { padding: 16px; background: rgba(15, 23, 42, 0.32); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .thumb-wrap { position: relative; aspect-ratio: 16/10; background: rgba(9, 13, 22, 0.35); overflow: hidden; display: block; }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 1 !important; }
     .dna-tag {
       position: absolute; top: 10px; left: 10px; background: rgba(2,6,23,0.85);
       border: 1px solid rgba(52,211,153,0.4); color: #6ee7b7; font-size: 10px;
@@ -90,7 +89,7 @@
       color: #020617; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
     }
     .crate.sent .qa-tag { background: #64748b; color: #fff; }
-    .crate-body { padding: 16px; }
+    .crate-body { padding: 16px; background: rgba(15, 23, 42, 0.32); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
     .meta { font-size: 11px; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.06em; }
     .biz { font-size: 18px; font-weight: 800; color: #fff; margin: 4px 0; }
     .contact { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
@@ -272,6 +271,9 @@
   </script>
 </body>
 </html>
+
+
+
 
 
 
