@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>845 Car Key Express • 5-Star Review Booster</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#070a10;color:#f8fafc;padding:20px 14px}
+.card{max-width:440px;margin:20px auto;background:#0e1420;border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+h1{font-size:21px;margin:0 0 6px}p{font-size:13px;color:#94a3b8;margin:0 0 18px}
+label{display:block;font-size:11px;font-weight:800;color:#cbd5e1;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #263246;background:#070a10;color:#fff;font-size:15px;margin-bottom:14px}
+.btn{width:100%;padding:14px;border:none;border-radius:10px;background:linear-gradient(135deg,#e5c158,#b8891e);color:#070a10;font-weight:800;font-size:15px;cursor:pointer}
+</style></head><body><div class="card">
+<div style="font-size:11px;font-weight:800;letter-spacing:.12em;color:#f3d266;text-transform:uppercase;margin-bottom:4px">845 Car Key Express</div>
+<h1>Send 5-Star Review Text</h1>
+<p>Enter the driver's name &amp; cell right after handing over their working key to send your Google review link in 1 tap.</p>
+<label>Driver First Name</label><input id="cn" type="text" placeholder="e.g. Alex"/>
+<label>Driver Cell Number</label><input id="cp" type="tel" placeholder="(845) 555-0123"/>
+<button class="btn" onclick="go()">Text 5-Star Review Request &rarr;</button>
+</div><script>
+const REVIEW_URL = 'https://g.page';
+function go(){
+  const n=(document.getElementById('cn').value||'there').trim();
+  const d=(document.getElementById('cp').value||'').replace(/\D/g,'');
+  if(d.length<10){alert('Enter a valid 10-digit cell number.');return;}
+  const m='Hey '+n+', thanks for calling 845 Car Key Express today! Glad we got you back on the road. If you have 15 seconds, a quick 5-star Google review helps our local business a ton: '+REVIEW_URL;
+  window.location.href='sms:'+d+'?&body='+encodeURIComponent(m);
+}
+</script></body></html>
