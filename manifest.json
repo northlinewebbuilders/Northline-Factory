@@ -6,11 +6,11 @@
         "phone":  "(845) 555-0181",
         "email":  "info@scroofingdemo.com",
         "slug":  "sullivan-county-roofing-and-siding-monticello-ny",
-        "template":  "H1-S3-C3-T1",
+        "template":  "H2-S1-C1-T3-P01",
         "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/sullivan-county-roofing-and-siding-monticello-ny/",
         "preview_png":  "previews/sullivan-county-roofing-and-siding-monticello-ny.png",
         "status":  "READY_FOR_OUTREACH",
-        "built_at":  "2026-12-30T00:39:46.935Z"
+        "built_at":  "2026-12-30T00:44:29.798Z"
     },
     {
         "business_name":  "Liberty Lawn and Landscape",
@@ -19,11 +19,11 @@
         "phone":  "(845) 555-0194",
         "email":  "contact@libertylawndemo.com",
         "slug":  "liberty-lawn-and-landscape-liberty-ny",
-        "template":  "H4-S3-C1-T1",
+        "template":  "H2-S1-C1-T3-P01",
         "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/liberty-lawn-and-landscape-liberty-ny/",
         "preview_png":  "previews/liberty-lawn-and-landscape-liberty-ny.png",
         "status":  "READY_FOR_OUTREACH",
-        "built_at":  "2026-12-30T00:39:54.049Z"
+        "built_at":  "2026-12-30T00:44:36.729Z"
     },
     {
         "business_name":  "Catskill Valley General Contracting",
@@ -32,10 +32,10 @@
         "phone":  "(845) 555-0163",
         "email":  "hello@cvgcdemo.com",
         "slug":  "catskill-valley-general-contracting-wurtsboro-ny",
-        "template":  "H1-S2-C1-T1",
+        "template":  "H2-S1-C1-T3-P01",
         "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/catskill-valley-general-contracting-wurtsboro-ny/",
         "preview_png":  "previews/catskill-valley-general-contracting-wurtsboro-ny.png",
         "status":  "READY_FOR_OUTREACH",
-        "built_at":  "2026-12-30T00:40:00.943Z"
+        "built_at":  "2026-12-30T00:44:43.940Z"
     }
 ]
