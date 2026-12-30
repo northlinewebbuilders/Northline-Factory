@@ -1,0 +1,26 @@
+﻿[
+    {
+        "business_name":  "Sullivan County Roofing and Siding",
+        "category":  "Roofing Contractor",
+        "city":  "Monticello, NY",
+        "phone":  "(845) 555-0181",
+        "email":  "info@scroofingdemo.com",
+        "slug":  "sullivan-county-roofing-and-siding-monticello-ny",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/sullivan-county-roofing-and-siding-monticello-ny/",
+        "preview_png":  "previews/sullivan-county-roofing-and-siding-monticello-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T00:04:49.873Z"
+    },
+    {
+        "business_name":  "Liberty Lawn and Landscape",
+        "category":  "Landscaping",
+        "city":  "Liberty, NY",
+        "phone":  "(845) 555-0194",
+        "email":  "contact@libertylawndemo.com",
+        "slug":  "liberty-lawn-and-landscape-liberty-ny",
+        "live_url":  "https://northlinewebbuilders.github.io/Northline-Factory/demos/liberty-lawn-and-landscape-liberty-ny/",
+        "preview_png":  "previews/liberty-lawn-and-landscape-liberty-ny.png",
+        "status":  "READY_FOR_OUTREACH",
+        "built_at":  "2026-12-30T00:05:00.252Z"
+    }
+]
