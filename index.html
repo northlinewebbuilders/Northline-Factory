@@ -3,77 +3,173 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Northline Factory Monitor</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>NORTHLINE // UFO DROP ZONE</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(ellipse at top, #0f172a 0%, #020617 75%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .stars {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        radial-gradient(1px 1px at 15% 20%, #fff 100%, transparent),
+        radial-gradient(1.5px 1.5px at 42% 12%, #a5f3fc 100%, transparent),
+        radial-gradient(1px 1px at 78% 28%, #fde68a 100%, transparent),
+        radial-gradient(1.5px 1.5px at 88% 65%, #fff 100%, transparent),
+        radial-gradient(1px 1px at 26% 74%, #6ee7b7 100%, transparent),
+        radial-gradient(1px 1px at 63% 82%, #fff 100%, transparent);
+      background-size: 320px 320px;
+      opacity: 0.65;
+    }
+    .sky-stage {
+      position: relative; z-index: 2; text-align: center;
+      padding: 28px 16px 18px; border-bottom: 1px solid rgba(52, 211, 153, 0.2);
+      background: linear-gradient(180deg, rgba(16,185,129,0.08) 0%, transparent 100%);
+    }
+    .ufo-wrap {
+      display: inline-block; position: relative;
+      animation: hoverUfo 3.6s ease-in-out infinite;
+    }
+    @keyframes hoverUfo {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+    .beam {
+      width: 110px; height: 54px; margin: -6px auto 6px;
+      background: linear-gradient(180deg, rgba(52,211,153,0.45) 0%, rgba(52,211,153,0.0) 100%);
+      clip-path: polygon(28% 0%, 72% 0%, 100% 100%, 0% 100%);
+      animation: pulseBeam 2.4s ease-in-out infinite;
+    }
+    @keyframes pulseBeam { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.95; } }
+    .hud-title { font-size: 20px; font-weight: 900; letter-spacing: 0.04em; color: #fff; }
+    .hud-title span { color: #34d399; }
+    .hud-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    .hud-bar {
+      display: flex; justify-content: center; align-items: center; gap: 10px;
+      margin-top: 14px; flex-wrap: wrap;
+    }
+    .pill {
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7; font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 999px;
+    }
+    .sync-btn {
+      background: #1e293b; border: 1px solid #334155; color: #e2e8f0;
+      font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    }
+    .grid {
+      position: relative; z-index: 2; max-width: 1180px; margin: 0 auto;
+      padding: 24px 16px 64px; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px;
+    }
+    .crate {
+      background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 18px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      opacity: 0; transform: translateY(-28px) scale(0.96);
+      animation: dropCrate 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes dropCrate {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .thumb-wrap { position: relative; aspect-ratio: 16/10; background: #090d16; overflow: hidden; display: block; }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .dna-tag {
+      position: absolute; top: 10px; left: 10px; background: rgba(2,6,23,0.85);
+      border: 1px solid rgba(52,211,153,0.4); color: #6ee7b7; font-size: 10px;
+      font-weight: 800; padding: 4px 9px; border-radius: 999px;
+    }
+    .qa-tag {
+      position: absolute; top: 10px; right: 10px; background: #10b981;
+      color: #020617; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+    }
+    .crate-body { padding: 18px; }
+    .meta { font-size: 11px; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.06em; }
+    .biz { font-size: 18px; font-weight: 800; color: #fff; margin: 4px 0; }
+    .contact { font-size: 12px; color: #94a3b8; margin-bottom: 16px; }
+    .actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+    .btn-open {
+      background: linear-gradient(135deg, #10b981, #059669); color: #020617;
+      text-align: center; font-weight: 900; font-size: 13px; padding: 12px; border-radius: 10px;
+      text-decoration: none;
+    }
+    .btn-copy {
+      background: #1e293b; border: 1px solid #334155; color: #f8fafc;
+      font-weight: 700; font-size: 13px; padding: 12px; border-radius: 10px; cursor: pointer;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #10b981; color: #020617; font-weight: 900; font-size: 13px;
+      padding: 12px 22px; border-radius: 999px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease; z-index: 50; white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen">
-  <header class="border-b border-slate-800 bg-slate-900/80 sticky top-0 z-30 backdrop-blur">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="text-xl font-extrabold tracking-tight text-white">Northline Web Builders <span class="text-amber-400">Factory v2</span></h1>
-        <p class="text-xs text-slate-400">Deterministic JSON-Slot Compiler &bull; Playwright Visual QA &bull; GitHub Pages</p>
-      </div>
-      <div class="flex items-center gap-3 text-xs">
-        <span id="count-badge" class="bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1.5 rounded-full font-semibold">Loading builds...</span>
-      </div>
+<body>
+  <div class="stars"></div>
+  <div class="sky-stage">
+    <div class="ufo-wrap">
+      <svg width="120" height="54" viewBox="0 0 120 54" fill="none">
+        <ellipse cx="60" cy="22" rx="24" ry="14" fill="#38bdf8" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="2"/>
+        <ellipse cx="60" cy="30" rx="54" ry="14" fill="#1e293b" stroke="#34d399" stroke-width="2.5"/>
+        <circle cx="32" cy="30" r="3" fill="#fbbf24"/>
+        <circle cx="50" cy="33" r="3" fill="#34d399"/>
+        <circle cx="70" cy="33" r="3" fill="#34d399"/>
+        <circle cx="88" cy="30" r="3" fill="#fbbf24"/>
+      </svg>
+      <div class="beam"></div>
     </div>
-  </header>
-
-  <main class="max-w-7xl mx-auto px-6 py-8">
-    <div id="grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </main>
-
+    <div class="hud-title">NORTHLINE <span>//</span> DROP ZONE</div>
+    <div class="hud-sub">Autonomous Site Payloads &bull; Mobile Command Feed</div>
+    <div class="hud-bar">
+      <span id="badge" class="pill">Scanning orbit...</span>
+      <button class="sync-btn" onclick="loadZone()">&#8635; Scan Payloads</button>
+    </div>
+  </div>
+  <main id="grid" class="grid"></main>
+  <div id="toast" class="toast">Payload email copied!</div>
   <script>
-    async function loadManifest() {
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+    async function loadZone() {
       const grid = document.getElementById('grid');
-      const badge = document.getElementById('count-badge');
-      try {
-        const res = await fetch('./manifest.json?t=' + Date.now());
-        const items = await res.json();
-        badge.textContent = `${items.length} QA-Passed Sites Live`;
-
-        grid.innerHTML = items.slice().reverse().map((item, idx) => `
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col shadow-lg">
-            <a href="${item.live_url}" target="_blank" class="block relative group bg-slate-800 aspect-video overflow-hidden">
-              <img src="${item.preview_png}?t=${Date.now()}" alt="${item.business_name}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
-              <span class="absolute top-3 right-3 bg-emerald-500 text-slate-950 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">QA PASSED</span>
-            </a>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="text-xs text-amber-400 font-semibold uppercase tracking-wider">${item.category} &bull; ${item.city}</div>
-                <h2 class="text-lg font-bold text-white mt-1">${item.business_name}</h2>
-                <p class="text-xs text-slate-400 mt-1">${item.phone} &bull; ${item.email || 'No email'}</p>
-              </div>
-              <div class="mt-5 flex items-center gap-2">
-                <a href="${item.live_url}" target="_blank" class="flex-1 text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2.5 px-3 rounded-lg transition">
-                  Open Live Demo
-                </a>
-                <button onclick="copyOutreach(${idx})" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs py-2.5 px-3 rounded-lg border border-slate-700 transition">
-                  Copy Email
-                </button>
-              </div>
+      const badge = document.getElementById('badge');
+      const res = await fetch('./manifest.json?t=' + Date.now());
+      const items = (await res.json()).slice().reverse();
+      window._items = items;
+      badge.textContent = `${items.length} Payloads Landed`;
+      grid.innerHTML = items.map((x, i) => `
+        <div class="crate" style="animation-delay:${i * 120}ms">
+          <a href="${x.live_url}" target="_blank" class="thumb-wrap">
+            <img src="${x.preview_png}?t=${Date.now()}" alt="${x.business_name}" />
+            <span class="dna-tag">${x.template || 'CUSTOM'}</span>
+            <span class="qa-tag">LANDED</span>
+          </a>
+          <div class="crate-body">
+            <div class="meta">${x.category} &bull; ${x.city}</div>
+            <div class="biz">${x.business_name}</div>
+            <div class="contact">${x.phone} &bull; ${x.email || 'Direct Call'}</div>
+            <div class="actions">
+              <a href="${x.live_url}" target="_blank" class="btn-open">Inspect Site</a>
+              <button class="btn-copy" onclick="copyMsg(${i})">Copy Pitch</button>
             </div>
           </div>
-        `).join('');
-
-        window._items = items.slice().reverse();
-      } catch (e) {
-        badge.textContent = 'No manifest.json published yet';
-        grid.innerHTML = '<p class="text-slate-400 text-sm">Run batch_runner.js and publish_github.ps1 to populate your first batch.</p>';
-      }
+        </div>
+      `).join('');
     }
-
-    function copyOutreach(idx) {
-      const item = window._items[idx];
-      const msg = `Hi ${item.business_name} team,\n\nI noticed your business in ${item.city} and put together a fast, mobile-ready website preview tailored to your services so you can see how a refreshed online presence would look:\n\n${item.live_url}\n\nNo pressure at all—if you like it and want us to connect your domain and launch it, just reply here or call/text anytime.\n\nBest,\nNorthline Web Builders`;
-      navigator.clipboard.writeText(msg);
-      alert('Copied personalized outreach email for ' + item.business_name);
+    function copyMsg(i) {
+      const x = window._items[i];
+      const txt = `Hi ${x.business_name} team,\n\nI built a fast, mobile-ready website preview tailored to your business in ${x.city}:\n\n${x.live_url}\n\nNo pressure at all—if you like it and want us to connect your domain, just reply here or call/text anytime.\n\nBest,\nNorthline Web Builders`;
+      navigator.clipboard.writeText(txt);
+      showToast('Copied pitch for ' + x.business_name);
     }
-
-    loadManifest();
+    loadZone();
   </script>
 </body>
 </html>
-
-
-
