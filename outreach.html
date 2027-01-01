@@ -327,17 +327,23 @@
     });
 
     const ghBase = 'https://northlinewebbuilders.github' + '.io/Northline-Factory/';
-    fetch('./manifest.json?t=' + Date.now()).then(r => r.json()).then(d => {
-      allItems = d.slice().reverse().map(x => ({
-        ...x,
-        live_url: String(x.live_url || '').replace(/^local:\/\//i, ghBase).split('\\').join('/'),
-        preview_png: String(x.preview_png || '').split('\\').join('/').replace(/^\.\//, '')
-      }));
-      renderStream();
-    });
+    fetch('./manifest.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(d => {
+        allItems = d.slice().reverse().map(x => ({
+          ...x,
+          live_url: String(x.live_url || '').replace(/^local:\/\//i, ghBase).split('\\').join('/'),
+          preview_png: String(x.preview_png || '').split('\\').join('/').replace(/^\.\//, '')
+        }));
+        renderStream();
+      })
+      .catch(err => {
+        document.getElementById('inspectorPane').innerHTML = '<div class="insp-empty">Open via GitHub Pages (HTTPS) to load manifest.json: ' + err.message + '</div>';
+      });
   </script>
 </body>
 </html>
+
 
 
 
