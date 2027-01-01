@@ -303,9 +303,11 @@ function copyPitch(i) {
     }
     fetch('./manifest.json?t=' + Date.now()).then(r => r.json()).then(d => { allItems = d.slice().reverse(); render(); });
   </script>
-<script>document.addEventListener("keydown",e=>{if(e.shiftKey&&e.key==="B"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName))location.href="boh.html";});</script>
+
+<script>document.addEventListener("keydown",e=>{if(e.shiftKey&&(e.key==="B"||e.key==="b")&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName))location.href="boh.html";});</script>
 </body>
 </html>
+
 
 
 
