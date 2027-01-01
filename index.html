@@ -387,20 +387,7 @@
       if (sfxOn) blip(440, 880, 0.14);
     }
 
-            function toggleLivePreview(btn, liveUrl, pngUrl) {
-      const box = btn.closest('.preview-frame');
-      const isLive = box.dataset.mode === 'live';
-      if (isLive) {
-        box.dataset.mode = 'png';
-        btn.textContent = 'Switch to Live Site ⚡';
-        box.querySelector('.media-slot').innerHTML = `<img src="${pngUrl}" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
-      } else {
-        box.dataset.mode = 'live';
-        btn.textContent = 'Switch to Snapshot 🖼';
-        box.querySelector('.media-slot').innerHTML = `<iframe src="${liveUrl}" style="width:200%;height:200%;transform:scale(0.5);transform-origin:0 0;border:0;background:#fff;"></iframe>`;
-      }
-    }
-    function copyLink(url, label) {
+        function copyLink(url, label) {
       navigator.clipboard.writeText(url);
       blip(520, 880, 0.14);
       showToast(label);
@@ -484,7 +471,7 @@
       const pitch = getPitch(x);
 
       pane.innerHTML = `<div class="mob-back"><button class="btn btn-glass" onclick="closeInspector()">← Back to List</button><span style="font-family:var(--mono);font-size:.68rem;color:var(--muted);">INSPECTOR</span></div>
-        <div class="preview-frame" data-mode="png"><button onclick="toggleLivePreview(this, `${x.live_url}`, `${x.preview_png}?t=${Date.now()}`)" style="position:absolute;top:2px;right:6px;z-index:5;background:rgba(229,193,88,.18);border:1px solid rgba(229,193,88,.45);color:#f3d678;font-family:var(--mono);font-size:9px;padding:1px 7px;border-radius:4px;cursor:pointer;">Switch to Live Site ⚡</button><div class="media-slot" style="width:100%;height:100%;"><img src="${x.preview_png}?t=${Date.now()}" alt="${x.business_name}" onerror="this.style.display='none'" /></div></div>
+        <div class="preview-frame"><img src="${x.preview_png}?t=${Date.now()}" alt="${x.business_name}" onerror="this.style.display='none'" /></div>
         <div class="insp-title">${x.business_name}</div>
         <div class="insp-tags">
           <span class="badge ${ht ? 'b-ht' : 'b-std'}">${ht ? 'Studio Tier' : 'Standard Trade Tier'}</span>
@@ -502,7 +489,7 @@
           <a class="btn btn-accent" href="${x.live_url}" target="_blank">Launch Live Demo ↗</a>
           <div class="action-row">
             <button class="btn btn-glass" id="copyPitchBtn">Copy Pitch ⧉</button>
-            <button class="btn btn-glass" id="copyImgBtn">Copy Preview PNG 🖼</button></div><div class="action-row"><button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link/u/T1n86C92' : 'https://square.link/u/Ni5ahRNx', ht ? 'Studio ($2,495) link copied' : 'Standard ($495) link copied')">Copy Outright Link 💳</button><button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link/u/ldwZgVUw' : 'https://square.link/u/nokcY1Hg', ht ? 'Studio ($299/mo) link copied' : 'Standard ($129/mo) link copied')">Copy <button class="btn btn-glass" id="copyImgBtn">Copy Preview PNG 🖼</button></div><div class="action-row"><button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link' : 'https://square.link', ht ? 'Studio ($2,495) link copied' : 'Standard ($495) link copied')">Copy Outright Link 💳</button><button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link' : 'https://square.link', ht ? 'Studio ($299/mo) link copied' : 'Standard ($129/mo) link copied')">Copy <button class="btn btn-glass" id="copyImgBtn">Copy Preview PNG 🖼</button></div><div class="action-row"><button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link/u/T1n86C92' : 'https://square.link/u/Ni5ahRNx', ht ? 'Studio ($2,495) link copied' : 'Standard ($495) link copied')">Copy Outright Link 💳</button><button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link/u/ldwZgVUw' : 'https://square.link/u/nokcY1Hg', ht ? 'Studio ($299/mo) link copied' : 'Standard ($129/mo) link copied')">Copy <button class="btn btn-glass" id="copyImgBtn">Copy Preview PNG 🖼</button>-Down Link 🔁</button>-Down Link 🔁</button></div><div class="action-row"><a class="btn btn-glass" href="sms:${(x.phone||'').replace(/[^0-9]/g,'')}?body=${encodeURIComponent(pitch)}">Text Pitch 💬</a><a class="btn btn-glass" href="mailto:?subject=${encodeURIComponent('Homepage Concept for ' + x.business_name)}&body=${encodeURIComponent(pitch)}">Email Pitch ✉</a>-Down Link 🔁</button>
+            <button class="btn btn-glass" id="copyImgBtn">Copy Preview PNG 🖼</button></div><div class="action-row"><button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link/u/T1n86C92' : 'https://square.link/u/Ni5ahRNx', ht ? 'Studio ($2,495) link copied' : 'Standard ($495) link copied')">Copy Outright Link 💳</button><button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link/u/ldwZgVUw' : 'https://square.link/u/nokcY1Hg', ht ? 'Studio ($299/mo) link copied' : 'Standard ($129/mo) link copied')">Copy <button class="btn btn-glass" id="copyImgBtn">Copy Preview PNG 🖼</button>-Down Link 🔁</button>
           </div>
           <button class="btn btn-glass" onclick="toggleSent('${x.slug}')">${isSent ? 'Unmark Sent' : 'Mark Pitch Sent ✓'}</button>
         </div>
@@ -545,12 +532,10 @@
       if (e.key === 'ArrowUp' || e.key === 'k') { selectedSlug = visibleItems[(idx - 1 + visibleItems.length) % visibleItems.length].slug; renderStream(); }
     });
 
-    fetch('./manifest.json?t=' + Date.now()).then(r => r.json()).then(d => { allItems = d.slice().reverse().map(x => ({ ...x, live_url: String(x.live_url || '').replace(/^local:\/\/dist[\\/]/i, 'https://northlinewebbuilders.github.io/Northline-Factory/').replace(/\\/g, '/'), preview_png: String(x.preview_png || '').replace(/\\/g, '/') })); renderStream(); });
+    fetch('./manifest.json?t=' + Date.now()).then(r => r.json()).then(d => { allItems = d.slice().reverse(); renderStream(); });
   </script>
 </body>
 </html>
-
-
 
 
 
