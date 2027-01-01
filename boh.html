@@ -81,7 +81,7 @@
   <div class="toast" id="toast"></div>
   <script>
     const PIN = "2026";
-    const API_URL = "$url = (Get-Clipboard).Trim() Write-Host "Using URL: $url" -ForegroundColor Cyan  (Get-Content .\boh.html) | ForEach-Object { if ($_ -match "const API_URL =") { "    const API_URL = `"$url`";" } else { $_ } } | Set-Content .\boh.html -Encoding UTF8  git add boh.html; git commit -m "Use exact copied Version 3 Web App URL"; git push  $body = @{ action = "seed" rows   = @( @("TASK-270101-1101", "1/1/2027 11:01:00", "845TreePro", "dispatch@845treepro.com", "Text / Pricing Change", "Hero & Emergency Banner", "URGENT: Storm damage hotline needs to be front and center on mobile—change phone number to (845) 555-0194 and add 24/7 Emergency Tree Removal badge.", "None", "New"), @("TASK-270101-1105", "1/1/2027 11:05:00", "Sullivan County Septic", "service@sullivanseptic.com", "New Service or Section", "Services", "STANDARD: Add a new section for Real Estate Septic Inspections & Dye Testing ahead of spring home sales.", "None", "In Progress"), @("TASK-270101-1110", "1/1/2027 11:10:00", "Catskill Ridge Paving", "quotes@catskillpaving.com", "Add / Swap Photos", "Project Gallery", "LOW: Swap out the winter driveway photo with the newly sealed commercial parking lot photos when you have a free minute.", "None", "Done") ) } | ConvertTo-Json -Depth 4  Invoke-RestMethod -Uri $url -Method Post -Body $body -ContentType "application/json" ";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzoB9FA6y4sJXwVvrK6ImVDFdnB6ywT0ljwz00skA8xUuH8YNLr5E09qXx3VdtZaoKxSQ/exec";
     let allTasks = [];
     let currentFilter = "ALL";
 
