@@ -485,7 +485,15 @@
         </div>
         <div class="nav-label" style="margin-left:0;">Outreach Pitch</div>
         <div class="pitch-box" id="pitchBox">${pitch}</div>
-        <div class="action-stack">
+                <div class="action-stack">
+          <a class="btn btn-accent" href="${x.live_url}" target="_blank">Launch Live Demo ↗</a>
+          <div class="action-row">
+            <button class="btn btn-glass" id="copyPitchBtn">Copy Pitch ⧉</button>
+            <button class="btn btn-glass" id="copyImgBtn">Copy Preview PNG 🖼</button>
+          </div>
+          <div class="action-row">
+            <button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link' : 'https://square.link', ht ? 'Studio ($2,495) link copied' : 'Standard ($495) link copied')">Copy Outright Link 💳</button>
+            <button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link' : 'https://square.link', ht ? 'Studio ($299/mo) link copied' : 'Standard ($129/mo) link copied')">Copy <div class="action-stack">
           <a class="btn btn-accent" href="${x.live_url}" target="_blank">Launch Live Demo ↗</a>
           <div class="action-row">
             <button class="btn btn-glass" id="copyPitchBtn">Copy Pitch ⧉</button>
@@ -497,7 +505,15 @@
             <a class="btn btn-glass" href="mailto:?subject=${encodeURIComponent('Homepage Concept for ' + x.business_name)}&body=${encodeURIComponent(pitch)}">Email Pitch ✉</a>
           </div>
         </div>
-      `;
+      `;-Down Link 🔁</button>
+          </div>
+          <div class="action-row">
+            <a class="btn btn-glass" href="sms:${(x.phone||'').replace(/[^0-9]/g,'')}?body=${encodeURIComponent(pitch)}">Text Pitch 💬</a>
+            <a class="btn btn-glass" href="mailto:?subject=${encodeURIComponent('Homepage Concept for ' + x.business_name)}&body=${encodeURIComponent(pitch)}">Email Pitch ✉</a>
+          </div>
+          <button class="btn btn-glass" onclick="toggleSent('${x.slug}')">${isSent ? 'Unmark Sent' : 'Mark Pitch Sent ✓'}</button>
+        </div>
+      ;
 
       document.getElementById('copyPitchBtn').onclick = () => {
         navigator.clipboard.writeText(pitch);
@@ -540,6 +556,7 @@
   </script>
 </body>
 </html>
+
 
 
 
