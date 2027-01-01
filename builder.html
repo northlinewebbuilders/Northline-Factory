@@ -3,46 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Northline Instant Site Studio // Interactive Website Builder</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <title>Northline Instant Site Studio — Build Your Business Website Live</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050608; --glass: rgba(13,16,23,.72); --border: rgba(255,255,255,.09);
-      --border-hi: rgba(229,193,88,.48); --text: #f8fafc; --muted: #94a3b8;
-      --accent: #e5c158; --sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      --serif: 'Cormorant Garamond', Georgia, serif; --mono: 'JetBrains Mono', monospace;
+      --bg: #f6f5f1; --panel: rgba(255,255,255,.88); --border: rgba(15,23,42,.09);
+      --border-hi: rgba(180,130,30,.45); --ink: #0f172a; --muted: #475569;
+      --gold: #c6922c; --emerald: #059669;
+      --sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --serif: 'Fraunces', Georgia, serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; }
-    .app { display: grid; grid-template-columns: 370px 1fr; height: 100vh; }
-    .sidebar { background: var(--glass); backdrop-filter: blur(28px); border-right: 1px solid var(--border); padding: 1.25rem; overflow-y: auto; display: grid; gap: .95rem; align-content: start; }
+    html, body { height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow: hidden; }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(198,146,44,.12), transparent 40%),
+        radial-gradient(circle at 92% 90%, rgba(5,150,105,.09), transparent 45%);
+    }
+    .app { position: relative; z-index: 1; display: grid; grid-template-columns: 390px 1fr; height: 100vh; }
+    .sidebar { background: var(--panel); backdrop-filter: blur(24px); border-right: 1px solid var(--border); padding: 1.25rem; overflow-y: auto; display: grid; gap: .9rem; align-content: start; box-shadow: 8px 0 30px rgba(15,23,42,.04); }
     .sidebar::-webkit-scrollbar { width: 5px; }
-    .sidebar::-webkit-scrollbar-thumb { background: rgba(229,193,88,.35); border-radius: 999px; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: .8rem; border-bottom: 1px solid var(--border); }
-    .logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-    .dna-pill { font-family: var(--mono); font-size: .66rem; color: #f3d678; background: rgba(229,193,88,.14); border: 1px solid rgba(229,193,88,.32); padding: .2rem .5rem; border-radius: 5px; }
-    .sec-label { font-family: var(--mono); font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-top: .2rem; }
-    label { display: block; font-size: .74rem; color: var(--muted); margin-bottom: .28rem; font-weight: 500; }
-    input, select { width: 100%; background: rgba(6,8,13,.78); border: 1px solid var(--border); color: var(--text); padding: .56rem .72rem; border-radius: 8px; font-size: .8rem; outline: none; font-family: var(--sans); }
-    input:focus, select:focus { border-color: var(--border-hi); }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(15,23,42,.18); border-radius: 999px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
+    .logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; color: var(--ink); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px rgba(5,150,105,.45); }
+    .dna-pill { font-size: .68rem; font-weight: 700; color: #926614; background: rgba(198,146,44,.14); border: 1px solid rgba(198,146,44,.3); padding: .22rem .55rem; border-radius: 99px; }
+    .sec-label { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #926614; font-weight: 700; margin-top: .25rem; }
+    label { display: block; font-size: .75rem; color: var(--muted); margin-bottom: .28rem; font-weight: 600; }
+    input, select { width: 100%; background: #ffffff; border: 1px solid rgba(15,23,42,.14); color: var(--ink); padding: .58rem .75rem; border-radius: 9px; font-size: .81rem; outline: none; font-family: var(--sans); transition: border-color .15s, box-shadow .15s; }
+    input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(198,146,44,.14); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
-    .btn { border: none; padding: .62rem .9rem; border-radius: 8px; font-size: .8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; text-decoration: none; transition: transform .15s; }
+    .toggle-list { display: grid; gap: .42rem; }
+    .chk-row { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid rgba(15,23,42,.1); padding: .52rem .72rem; border-radius: 9px; font-size: .78rem; font-weight: 600; cursor: pointer; }
+    .chk-row input { width: 16px; height: 16px; accent-color: var(--emerald); cursor: pointer; }
+    .btn { border: none; padding: .66rem .95rem; border-radius: 9px; font-size: .81rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; text-decoration: none; transition: transform .15s, box-shadow .15s; }
     .btn:hover { transform: translateY(-1px); }
-    .btn-gold { background: linear-gradient(135deg, #f3d678 0%, #d4af37 100%); color: #090a0d; box-shadow: 0 6px 20px rgba(229,193,88,.25); }
-    .btn-glass { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
-    .stage { display: flex; flex-direction: column; height: 100vh; background: #0a0d14; padding: 1rem; gap: .75rem; }
-    .browser-bar { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 10px; padding: .5rem .85rem; display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+    .btn-primary { background: #0f172a; color: #ffffff; box-shadow: 0 8px 20px rgba(15,23,42,.18); }
+    .btn-gold { background: linear-gradient(135deg, #e5b84b 0%, #c6922c 100%); color: #0f172a; box-shadow: 0 8px 20px rgba(198,146,44,.25); }
+    .btn-soft { background: #ffffff; color: var(--ink); border: 1px solid rgba(15,23,42,.14); font-weight: 600; }
+    .stage { display: flex; flex-direction: column; height: 100vh; padding: 1rem 1.25rem; gap: .75rem; }
+    .browser-bar { background: rgba(255,255,255,.92); border: 1px solid var(--border); border-radius: 11px; padding: .52rem .9rem; display: flex; justify-content: space-between; align-items: center; gap: .75rem; box-shadow: 0 6px 20px rgba(15,23,42,.04); }
     .dots { display: flex; gap: 6px; }
-    .dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.18); }
-    .url-bar { flex: 1; background: rgba(0,0,0,.35); border: 1px solid var(--border); border-radius: 6px; padding: .3rem .75rem; font-family: var(--mono); font-size: .72rem; color: var(--muted); text-align: center; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
+    .url-bar { flex: 1; background: #f1f5f9; border: 1px solid rgba(15,23,42,.08); border-radius: 7px; padding: .32rem .75rem; font-size: .74rem; color: var(--muted); text-align: center; font-weight: 500; }
     .vp-btns { display: flex; gap: .35rem; }
-    .vp-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: .68rem; padding: .25rem .55rem; border-radius: 6px; cursor: pointer; }
-    .vp-btn.active { border-color: var(--border-hi); color: #f3d678; background: rgba(229,193,88,.12); }
-    .frame-wrap { flex: 1; display: flex; justify-content: center; align-items: stretch; overflow: hidden; border-radius: 12px; border: 1px solid rgba(229,193,88,.28); background: #fff; box-shadow: 0 24px 60px rgba(0,0,0,.65); }
+    .vp-btn { background: transparent; border: 1px solid rgba(15,23,42,.12); color: var(--muted); font-size: .7rem; font-weight: 600; padding: .28rem .6rem; border-radius: 7px; cursor: pointer; }
+    .vp-btn.active { border-color: var(--ink); color: #fff; background: var(--ink); }
+    .frame-wrap { flex: 1; display: flex; justify-content: center; align-items: stretch; overflow: hidden; border-radius: 14px; border: 1px solid rgba(15,23,42,.12); background: #fff; box-shadow: 0 24px 55px rgba(15,23,42,.1); }
     iframe { width: 100%; height: 100%; border: 0; transition: width .25s ease; background: #fff; }
+    .toast { position: fixed; bottom: 1rem; right: 1rem; background: #0f172a; color: #fff; padding: .6rem 1rem; border-radius: 9px; font-size: .78rem; font-weight: 600; display: none; z-index: 999; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
     @media (max-width: 960px) {
       html, body { overflow: auto; }
       .app { grid-template-columns: 1fr; height: auto; }
@@ -54,20 +66,23 @@
   <div class="app">
     <aside class="sidebar">
       <div class="top-bar">
-        <div class="logo"><span class="dot"></span> NORTHLINE STUDIO</div>
-        <span class="dna-pill" id="dnaCode">H2-S1-C1-T3-P07</span>
+        <div class="logo"><span class="dot"></span> Northline Studio</div>
+        <span class="dna-pill" id="dnaCode">2,240+ Designs</span>
       </div>
 
-      <button class="btn btn-glass" onclick="shuffleAll()">🎲 Shuffle Random Design (2,240+ Combos)</button>
+      <div class="grid-2">
+        <button class="btn btn-soft" onclick="shuffleAll()">🎲 Shuffle Design</button>
+        <button class="btn btn-soft" onclick="shareDesign()">🔗 Share Design</button>
+      </div>
 
-      <div class="sec-label">01 // Your Business Details</div>
+      <div class="sec-label">1. Your Business Info</div>
       <div>
         <label>Business Name</label>
         <input id="inName" value="Hudson Valley Timber & Build" oninput="renderPreview()" />
       </div>
       <div class="grid-2">
         <div>
-          <label>Town / City</label>
+          <label>Town / Service Area</label>
           <input id="inCity" value="Monticello, NY" oninput="renderPreview()" />
         </div>
         <div>
@@ -76,27 +91,18 @@
         </div>
       </div>
       <div>
-        <label>Main Services (Comma Separated)</label>
+        <label>Services You Offer (Comma Separated)</label>
         <input id="inServices" value="Custom Timber Framing, Deck & Porch Builds, Full Home Remodeling" oninput="renderPreview()" />
       </div>
 
-      <div class="sec-label">02 // Customize Layout & Style</div>
+      <div class="sec-label">2. Look & Layout Style</div>
       <div>
-        <label>Hero Header Layout</label>
+        <label>Hero Header Style</label>
         <select id="selH" onchange="renderPreview()">
           <option value="H2" selected>Split Hero + Instant Dispatch Card</option>
           <option value="H1">Centered Bold Banner + Trust Badges</option>
           <option value="H3">Editorial Left-Aligned + Quick Quote Strip</option>
           <option value="H4">Clean Architectural Asymmetric Header</option>
-        </select>
-      </div>
-      <div>
-        <label>Services Section Style</label>
-        <select id="selS" onchange="renderPreview()">
-          <option value="S1" selected>3-Column Service Feature Cards</option>
-          <option value="S2">Numbered Architectural Capability Grid</option>
-          <option value="S3">Split Highlight + Checklist Matrix</option>
-          <option value="S4">Clean Bordered Directory Rows</option>
         </select>
       </div>
       <div class="grid-2">
@@ -116,31 +122,57 @@
           </select>
         </div>
         <div>
-          <label>Surface & Font Theme</label>
+          <label>Page Feel & Font</label>
           <select id="selT" onchange="renderPreview()">
             <option value="T3" selected>Crisp Light + Modern</option>
             <option value="T1">Warm Alabaster + Classic</option>
-            <option value="T2">Dark Studio + High Contrast</option>
+            <option value="T2">Dark Studio + Contrast</option>
             <option value="T4">Soft Stone + Editorial</option>
           </select>
         </div>
       </div>
-      <div>
-        <label>Call-To-Action Banner Style</label>
-        <select id="selC" onchange="renderPreview()">
-          <option value="C1" selected>Full-Width Dark Estimate Banner</option>
-          <option value="C2">Rounded Accent Split Callout</option>
-          <option value="C3">Framed Guarantee Box</option>
-          <option value="C4">Minimalist Direct-Call Strip</option>
-        </select>
+      <div class="grid-2">
+        <div>
+          <label>Services Grid</label>
+          <select id="selS" onchange="renderPreview()">
+            <option value="S1" selected>3-Column Cards</option>
+            <option value="S2">Numbered Grid</option>
+            <option value="S3">Highlight Matrix</option>
+            <option value="S4">Directory Rows</option>
+          </select>
+        </div>
+        <div>
+          <label>Call-To-Action</label>
+          <select id="selC" onchange="renderPreview()">
+            <option value="C1" selected>Full-Width Banner</option>
+            <option value="C2">Rounded Callout</option>
+            <option value="C3">Guarantee Frame</option>
+            <option value="C4">Direct-Call Strip</option>
+          </select>
+        </div>
       </div>
 
-      <div class="sec-label">03 // Launch Your Website</div>
-      <div class="grid-2">
-        <a class="btn btn-gold" id="btnBuy495" target="_blank">Launch • $495</a>
-        <a class="btn btn-glass" id="btnBuy129" target="_blank">$0 Down • $129/mo</a>
+      <div class="sec-label">3. Customer Conversion Add-Ons</div>
+      <div class="toggle-list">
+        <label class="chk-row"><span>⭐ 5-Star Customer Reviews Strip</span><input type="checkbox" id="chkReviews" checked onchange="renderPreview()" /></label>
+        <label class="chk-row"><span>📋 Instant Free Estimate Request Form</span><input type="checkbox" id="chkForm" checked onchange="renderPreview()" /></label>
+        <label class="chk-row"><span>🛡️ Licensed & Local Trust Bar</span><input type="checkbox" id="chkTrust" checked onchange="renderPreview()" /></label>
       </div>
-      <a class="btn btn-glass" id="btnBuy995" target="_blank" style="font-size:.75rem;">Multi-Page Local Growth • $995</a>
+
+      <div class="sec-label">4. Launch Your Website</div>
+      <div>
+        <label>Select Your Launch Package</label>
+        <select id="selPlan" onchange="updateCheckoutBtn()">
+          <option value="495" selected>Standard Trade Website — $495 One-Time</option>
+          <option value="129">All-In Monthly Care — $0 Down + $129/mo</option>
+          <option value="995">Local Growth Multi-Page — $995 One-Time</option>
+          <option value="2495">Bespoke Studio Edition — $2,495 One-Time</option>
+          <option value="299">Studio Monthly Partner — $0 Down + $299/mo</option>
+          <option value="4495">Market Dominator Suite — $4,495 One-Time</option>
+        </select>
+      </div>
+      <label class="chk-row"><span>🚀 Add Google Profile + 1-Tap 5-Star Review Tool (+$250)</span><input type="checkbox" id="chkGbp" /></label>
+      <button class="btn btn-gold" id="btnCheckout" onclick="launchCheckout()">Launch My Website ($495) →</button>
     </aside>
 
     <main class="stage">
@@ -157,16 +189,15 @@
       </div>
     </main>
   </div>
+  <div class="toast" id="toast"></div>
   <script>
-    document.getElementById('btnBuy495').href = 'https://square.link/u/Ni5ahRNx';
-    document.getElementById('btnBuy129').href = 'https://square.link/u/nokcY1Hg';
-    document.getElementById('btnBuy995').href = 'https://square.link/u/4Eq0Ncpq';
-
+    const LINKS = { '495':'https://square.link/u/Ni5ahRNx', '129':'https://square.link/u/nokcY1Hg', '995':'https://square.link/u/4Eq0Ncpq', '2495':'https://square.link/u/T1n86C92', '299':'https://square.link/u/ldwZgVUw', '4495':'https://square.link/u/EXm2HZKn' };
+    const LABELS = { '495':'Launch My Website () →', '129':'Start  Down (/mo) →', '995':'Launch Local Growth () →', '2495':'Launch Studio Build (,495) →', '299':'Start Studio (/mo) →', '4495':'Launch Market Dominator (,495) →' };
     const PALETTES = {
-      P01:{p:'#0f172a',a:'#d4af37'}, P02:{p:'#1e293b',a:'#38bdf8'}, P03:{p:'#14532d',a:'#d97706'},
-      P04:{p:'#18181b',a:'#dc2626'}, P05:{p:'#090d16',a:'#10b981'}, P06:{p:'#172554',a:'#f59e0b'},
-      P07:{p:'#134e4a',a:'#f97316'}, P08:{p:'#292524',a:'#ea580c'}, P09:{p:'#0f172a',a:'#2563eb'},
-      P10:{p:'#111827',a:'#65a30d'}
+      P01:{p:'#0f172a',a:'#d4af37'}, P02:{p:'#1e293b',a:'#2563eb'}, P03:{p:'#14532d',a:'#d97706'},
+      P04:{p:'#18181b',a:'#dc2626'}, P05:{p:'#090d16',a:'#059669'}, P06:{p:'#172554',a:'#d97706'},
+      P07:{p:'#134e4a',a:'#ea580c'}, P08:{p:'#292524',a:'#c2410c'}, P09:{p:'#0f172a',a:'#0284c7'},
+      P10:{p:'#111827',a:'#4d7c0f'}
     };
     const THEMES = {
       T1:{bg:'#faf8f5',card:'#ffffff',ink:'#1c1917',muted:'#57534e',font:'Georgia, serif'},
@@ -175,18 +206,39 @@
       T4:{bg:'#f4f4f5',card:'#ffffff',ink:'#18181b',muted:'#52525b',font:'"Trebuchet MS", sans-serif'}
     };
 
+    function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2500); }
+    function updateCheckoutBtn() { document.getElementById('btnCheckout').textContent = LABELS[document.getElementById('selPlan').value]; }
+    function launchCheckout() {
+      const plan = document.getElementById('selPlan').value;
+      if (document.getElementById('chkGbp').checked) window.open('https://square.link/u/J2YVjceA', '_blank');
+      window.open(LINKS[plan] || LINKS['495'], '_blank');
+    }
     function setVp(w, btn) {
       document.getElementById('previewFrame').style.width = w;
       document.querySelectorAll('.vp-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
-
     function shuffleAll() {
-      const pick = id => { const el = document.getElementById(id); el.selectedIndex = Math.floor(Math.random() * el.options.length); };
-      ['selH','selS','selP','selT','selC'].forEach(pick);
-      renderPreview();
+      ['selH','selS','selP','selT','selC'].forEach(id => { const el = document.getElementById(id); el.selectedIndex = Math.floor(Math.random() * el.options.length); });
+      renderPreview(); showToast('New design combination generated!');
     }
-
+    function shareDesign() {
+      const u = new URL(location.href);
+      u.searchParams.set('name', document.getElementById('inName').value);
+      u.searchParams.set('city', document.getElementById('inCity').value);
+      u.searchParams.set('phone', document.getElementById('inPhone').value);
+      u.searchParams.set('svc', document.getElementById('inServices').value);
+      ['selH','selS','selP','selT','selC'].forEach(id => u.searchParams.set(id, document.getElementById(id).value));
+      navigator.clipboard.writeText(u.toString()); showToast('Shareable design link copied!');
+    }
+    function loadFromUrl() {
+      const q = new URLSearchParams(location.search);
+      if (q.get('name')) document.getElementById('inName').value = q.get('name');
+      if (q.get('city')) document.getElementById('inCity').value = q.get('city');
+      if (q.get('phone')) document.getElementById('inPhone').value = q.get('phone');
+      if (q.get('svc')) document.getElementById('inServices').value = q.get('svc');
+      ['selH','selS','selP','selT','selC'].forEach(id => { if (q.get(id)) document.getElementById(id).value = q.get(id); });
+    }
     function renderPreview() {
       const name = document.getElementById('inName').value.trim() || 'Your Local Business';
       const city = document.getElementById('inCity').value.trim() || 'Monticello, NY';
@@ -197,40 +249,45 @@
       const pCode = document.getElementById('selP').value;
       let tCode = document.getElementById('selT').value;
       const c = document.getElementById('selC').value;
+      const showReviews = document.getElementById('chkReviews').checked;
+      const showForm = document.getElementById('chkForm').checked;
+      const showTrust = document.getElementById('chkTrust').checked;
 
       if ((h === 'H1' || h === 'H2') && tCode === 'T2') { tCode = 'T3'; document.getElementById('selT').value = 'T3'; }
       document.getElementById('dnaCode').textContent = h + '-' + s + '-' + c + '-' + tCode + '-' + pCode;
       document.getElementById('urlDisplay').textContent = 'https://' + name.toLowerCase().replace(/[^a-z0-9]+/g, '') + '.com';
 
       const pal = PALETTES[pCode], th = THEMES[tCode];
-      const ctaBtn = '<a href="tel:' + phone.replace(/[^0-9]/g,'') + '" style="display:inline-block;background:' + pal.a + ';color:#fff;padding:13px 24px;border-radius:8px;font-weight:700;text-decoration:none;font-size:14px;">Call ' + phone + '</a>';
+      const ctaBtn = '<a href="#estimate" style="display:inline-block;background:' + pal.a + ';color:#fff;padding:13px 24px;border-radius:8px;font-weight:700;text-decoration:none;font-size:14px;">Get a Free Estimate</a>';
 
-      let heroHtml = '';
-      if (h === 'H2') {
-        heroHtml = '<section style="background:' + pal.p + ';color:#fff;padding:56px 28px;"><div style="max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.3fr .85fr;gap:32px;align-items:center;"><div><span style="background:rgba(255,255,255,.14);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;">SERVING ' + city.toUpperCase() + '</span><h1 style="font-size:38px;margin:14px 0 12px;line-height:1.12;">' + name + '</h1><p style="color:#e2e8f0;font-size:16px;margin-bottom:22px;line-height:1.55;">Trusted, licensed & insured local specialists delivering upfront pricing and dependable craftsmanship in ' + city + '.</p>' + ctaBtn + '</div><div style="background:#fff;color:#0f172a;padding:24px;border-radius:12px;border-top:5px solid ' + pal.a + ';box-shadow:0 18px 36px rgba(0,0,0,.28);"><div style="color:#eab308;font-size:18px;margin-bottom:6px;">★★★★★</div><h3 style="margin:0 0 6px;font-size:18px;">Local ' + city + ' Dispatch</h3><p style="font-size:13px;color:#475569;margin-bottom:14px;">Fast response times, free written estimates, and 100% satisfaction guarantee.</p>' + ctaBtn + '</div></div></section>';
-      } else if (h === 'H1') {
-        heroHtml = '<section style="background:' + pal.p + ';color:#fff;padding:68px 28px;text-align:center;"><div style="max-width:760px;margin:0 auto;"><div style="color:' + pal.a + ';font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;">' + city + ' • Licensed & Insured</div><h1 style="font-size:44px;margin:12px 0 14px;line-height:1.1;">' + name + '</h1><p style="color:#cbd5e1;font-size:17px;margin-bottom:24px;">Top-rated local service professionals serving homeowners and businesses across ' + city + '.</p>' + ctaBtn + '</div></section>';
-      } else {
-        heroHtml = '<section style="background:' + pal.p + ';color:#fff;padding:60px 28px;"><div style="max-width:1040px;margin:0 auto;"><div style="color:' + pal.a + ';font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;">' + city + '</div><h1 style="font-size:42px;margin:10px 0 14px;max-width:680px;line-height:1.12;">' + name + '</h1><p style="color:#cbd5e1;font-size:16px;max-width:580px;margin-bottom:24px;">Reliable scheduling, honest quotes, and proven results for every project in ' + city + '.</p>' + ctaBtn + '</div></section>';
-      }
+      const heroHtml = h === 'H2'
+        ? '<section style="background:' + pal.p + ';color:#fff;padding:56px 28px;"><div style="max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.3fr .85fr;gap:32px;align-items:center;"><div><span style="background:rgba(255,255,255,.14);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;">SERVING ' + city.toUpperCase() + '</span><h1 style="font-size:38px;margin:14px 0 12px;line-height:1.12;">' + name + '</h1><p style="color:#e2e8f0;font-size:16px;margin-bottom:22px;line-height:1.55;">Trusted, licensed & insured local specialists delivering upfront pricing and dependable craftsmanship in ' + city + '.</p>' + ctaBtn + '</div><div style="background:#fff;color:#0f172a;padding:24px;border-radius:12px;border-top:5px solid ' + pal.a + ';box-shadow:0 18px 36px rgba(0,0,0,.28);"><div style="color:#eab308;font-size:18px;margin-bottom:6px;">★★★★★</div><h3 style="margin:0 0 6px;font-size:18px;">Local ' + city + ' Dispatch</h3><p style="font-size:13px;color:#475569;margin-bottom:14px;">Fast response times, free written estimates, and 100% satisfaction guarantee.</p><strong style="font-size:16px;color:' + pal.p + ';">Call ' + phone + '</strong></div></div></section>'
+        : '<section style="background:' + pal.p + ';color:#fff;padding:64px 28px;' + (h === 'H1' ? 'text-align:center;' : '') + '"><div style="max-width:1040px;margin:0 auto;"><div style="color:' + pal.a + ';font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;">' + city + ' • Licensed & Insured</div><h1 style="font-size:42px;margin:12px 0 14px;line-height:1.1;">' + name + '</h1><p style="color:#cbd5e1;font-size:16px;margin-bottom:24px;">Reliable scheduling, honest quotes, and proven results for every project in ' + city + '.</p>' + ctaBtn + '</div></section>';
+
+      const trustHtml = showTrust ? '<div style="background:' + th.card + ';border-bottom:1px solid rgba(148,163,184,.2);padding:14px 28px;"><div style="max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px;font-size:13px;font-weight:700;color:' + th.ink + ';"><span>✓ Fully Licensed & Insured</span><span>✓ Local ' + city + ' Team</span><span>✓ Free Upfront Estimates</span><span>✓ 5-Star Rated Service</span></div></div>' : '';
 
       const cards = (svcs.length ? svcs : ['Core Service 1','Core Service 2','Core Service 3']).map((item, idx) =>
         '<div style="background:' + th.card + ';border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:24px;"><div style="color:' + pal.a + ';font-weight:800;font-size:12px;margin-bottom:6px;">0' + (idx + 1) + '</div><h3 style="margin:0 0 8px;font-size:18px;">' + item + '</h3><p style="margin:0;font-size:14px;color:' + th.muted + ';line-height:1.55;">Professional ' + item.toLowerCase() + ' tailored to your property in ' + city + '.</p></div>'
       ).join('');
-
       const cols = (s === 'S2' || s === 'S4') ? '1fr 1fr' : 'repeat(auto-fit, minmax(250px, 1fr))';
-      const svcHtml = '<section style="max-width:1040px;margin:0 auto;padding:54px 28px;"><h2 style="font-size:28px;margin-bottom:8px;">Our Services in ' + city + '</h2><p style="color:' + th.muted + ';margin-bottom:26px;">Quality workmanship backed by local reputation.</p><div style="display:grid;grid-template-columns:' + cols + ';gap:18px;">' + cards + '</div></section>';
+      const svcHtml = '<section style="max-width:1040px;margin:0 auto;padding:52px 28px;"><h2 style="font-size:28px;margin-bottom:8px;">Our Services in ' + city + '</h2><p style="color:' + th.muted + ';margin-bottom:24px;">Quality workmanship backed by local reputation.</p><div style="display:grid;grid-template-columns:' + cols + ';gap:18px;">' + cards + '</div></section>';
 
-      const ctaHtml = c === 'C2'
-        ? '<section style="max-width:1040px;margin:0 auto 54px;padding:0 28px;"><div style="background:' + pal.p + ';color:#fff;border-radius:14px;padding:34px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;"><div><h2 style="margin:0 0 4px;font-size:24px;">Get a Free Estimate in ' + city + '</h2><p style="margin:0;color:#cbd5e1;font-size:14px;">Speak directly with ' + name + ' today.</p></div>' + ctaBtn + '</div></section>'
-        : '<section style="background:' + pal.p + ';color:#fff;padding:48px 28px;text-align:center;"><h2 style="font-size:28px;margin-bottom:10px;">Ready to Get Started With ' + name + '?</h2><p style="color:#cbd5e1;margin-bottom:20px;">Call now for fast scheduling and upfront pricing in ' + city + '.</p>' + ctaBtn + '</section>';
+      const revHtml = showReviews ? '<section style="max-width:1040px;margin:0 auto 48px;padding:0 28px;"><div style="background:' + th.card + ';border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:28px;"><div style="color:#eab308;font-size:18px;margin-bottom:6px;">★★★★★ 5.0 Local Rating</div><h3 style="font-size:20px;margin-bottom:14px;">What Homeowners in ' + city + ' Say</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;"><div style="padding:14px;border-radius:10px;background:rgba(148,163,184,.08);"><p style="font-size:13.5px;margin-bottom:8px;">"Showed up right on time, gave an honest written quote, and finished ahead of schedule. Highly recommend ' + name + '!"</p><strong style="font-size:12px;color:' + th.muted + ';">— M. Reynolds</strong></div><div style="padding:14px;border-radius:10px;background:rgba(148,163,184,.08);"><p style="font-size:13.5px;margin-bottom:8px;">"Clean, professional crew and great communication from start to finish. Best local contractor we have hired."</p><strong style="font-size:12px;color:' + th.muted + ';">— D. Kovacs</strong></div></div></div></section>' : '';
 
-      const doc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{background:' + th.bg + ';color:' + th.ink + ';font-family:' + th.font + ';line-height:1.5}</style></head><body><header style="background:' + th.card + ';padding:16px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(148,163,184,.2);"><strong style="font-size:17px;">' + name + '</strong><span style="font-weight:700;color:' + pal.a + ';font-size:14px;">' + phone + '</span></header>' + heroHtml + svcHtml + ctaHtml + '<footer style="padding:22px;text-align:center;font-size:12px;color:' + th.muted + ';">© ' + new Date().getFullYear() + ' ' + name + ' • ' + city + '</footer></body></html>';
+      const formHtml = showForm ? '<section id="estimate" style="max-width:720px;margin:0 auto 56px;padding:0 28px;"><div style="background:' + th.card + ';border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:30px;box-shadow:0 12px 30px rgba(0,0,0,.06);"><h3 style="font-size:24px;margin-bottom:6px;">Request Your Free Estimate</h3><p style="font-size:14px;color:' + th.muted + ';margin-bottom:18px;">Fill out the quick form below or call ' + name + ' directly at ' + phone + '.</p><div style="display:grid;gap:12px;"><input placeholder="Your Full Name" style="padding:12px;border:1px solid rgba(148,163,184,.35);border-radius:8px;" /><input placeholder="Phone Number" style="padding:12px;border:1px solid rgba(148,163,184,.35);border-radius:8px;" /><textarea rows="3" placeholder="Tell us about your project..." style="padding:12px;border:1px solid rgba(148,163,184,.35);border-radius:8px;"></textarea><button type="button" style="background:' + pal.a + ';color:#fff;border:none;padding:14px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;">Send Estimate Request</button></div></div></section>' : '';
+
+      const ctaHtml = '<section style="background:' + pal.p + ';color:#fff;padding:48px 28px;text-align:center;"><h2 style="font-size:28px;margin-bottom:10px;">Ready to Get Started With ' + name + '?</h2><p style="color:#cbd5e1;margin-bottom:20px;">Call ' + phone + ' for fast scheduling in ' + city + '.</p>' + ctaBtn + '</section>';
+
+      const doc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{background:' + th.bg + ';color:' + th.ink + ';font-family:' + th.font + ';line-height:1.5}</style></head><body><header style="background:' + th.card + ';padding:16px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(148,163,184,.2);"><strong style="font-size:17px;">' + name + '</strong><span style="font-weight:700;color:' + pal.a + ';font-size:14px;">' + phone + '</span></header>' + heroHtml + trustHtml + svcHtml + revHtml + formHtml + ctaHtml + '<footer style="padding:22px;text-align:center;font-size:12px;color:' + th.muted + ';">© ' + new Date().getFullYear() + ' ' + name + ' • ' + city + '</footer></body></html>';
       document.getElementById('previewFrame').srcdoc = doc;
     }
 
+    document.addEventListener('keydown', e => {
+      if (e.shiftKey && (e.key === 'B' || e.key === 'b') && !['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) location.href = 'boh.html';
+    });
+
+    loadFromUrl();
     renderPreview();
   </script>
 </body>
 </html>
-
