@@ -197,7 +197,7 @@
   <div class="toast" id="toast"></div>
   <script>
     const LINKS = { '495':'https://square.link/u/Ni5ahRNx', '129':'https://square.link/u/nokcY1Hg', '995':'https://square.link/u/4Eq0Ncpq', '2495':'https://square.link/u/T1n86C92', '299':'https://square.link/u/ldwZgVUw', '4495':'https://square.link/u/EXm2HZKn' };
-    const LABELS = { '495':'Launch My Website () →', '129':'Start  Down (/mo) →', '995':'Launch Local Growth () →', '2495':'Launch Studio Build (,495) →', '299':'Start Studio (/mo) →', '4495':'Launch Market Dominator (,495) →' };
+    const LABELS = { '495':'Launch My Website () →', '129':'Start  Down (/mo) →', '995':'Launch Local Growth () →', '2495':'Launch Studio Build ($2,495) →', '299':'Start Studio (/mo) →', '4495':'Launch Market Dominator ($4,495) →' };
         const PHOTOS = {
       timber:     ['https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80'],
       remodel:    ['https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80','https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80'],
@@ -368,7 +368,7 @@
           tag('h3', 'margin:0 0 6px;font-size:18px;', 'Local ' + city + ' Dispatch') +
           tag('p', 'font-size:13px;color:#475569;margin-bottom:14px;', 'Fast response times, free written estimates, and 100% satisfaction guarantee.') +
           tag('strong', 'font-size:16px;color:' + pal.p + ';', 'Call ' + phone));
-        hero = tag('section', 'background:' + pal.p + ';color:#fff;padding:56px 28px;', tag('div', 'max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.3fr .85fr;gap:32px;align-items:center;', left + card));
+        hero = tag('section', 'background:' + pal.p + ';color:#fff;padding:56px 28px;', tag('div', 'max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;align-items:center;', left + card));
       } else if (h === 'H3') {
         hero = tag('section', 'background:' + pal.p + ';color:#fff;padding:60px 28px;',
           tag('div', 'max-width:1040px;margin:0 auto;',
@@ -400,7 +400,7 @@
           tag('div', 'color:' + pal.a + ';font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;', 'STUDIO SPECIFICATIONS') +
           tag('p', 'font-size:13.5px;color:#e2e8f0;margin-bottom:12px;', '✓ Licensed, Bonded & Insured<br>✓ Written Project Timeline<br>✓ 5.0 ★ Local Client Rating') +
           tag('strong', 'color:' + pal.a + ';', 'Call ' + phone));
-        hero = tag('section', 'background:linear-gradient(135deg,' + pal.p + 'ee 0%,' + pal.p + 'bb 100%),url(' + imgs[0] + ') center/cover;color:#f8fafc;padding:64px 28px;border-bottom:3px solid ' + pal.a + ';', tag('div', 'max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.25fr .9fr;gap:32px;align-items:center;', l5 + r5));
+        hero = tag('section', 'background:linear-gradient(135deg,' + pal.p + 'ee 0%,' + pal.p + 'bb 100%),url(' + imgs[0] + ') center/cover;color:#f8fafc;padding:64px 28px;border-bottom:3px solid ' + pal.a + ';', tag('div', 'max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;align-items:center;', l5 + r5));
       }
       const trust = tag('div', 'background:' + th.card + ';border-bottom:1px solid rgba(148,163,184,.2);padding:14px 28px;',
         tag('div', 'max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px;font-size:13px;font-weight:700;color:' + th.ink + ';',
@@ -421,7 +421,7 @@
         tag('div', 'border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:28px;background:' + th.card + ';',
           tag('div', 'color:' + pal.a + ';font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;', 'STUDIO PORTFOLIO SHOWCASE') +
           tag('h3', 'font-family:Georgia,serif;font-size:24px;margin-bottom:16px;', 'Featured ' + city + ' Projects') +
-          tag('div', 'display:grid;grid-template-columns:repeat(3,1fr);gap:14px;',
+          tag('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;',
             tag('div', 'height:175px;border-radius:10px;background:linear-gradient(to top,rgba(0,0,0,.78),transparent),url(' + imgs[0] + ') center/cover;display:flex;align-items:flex-end;padding:14px;color:#fff;font-size:12.5px;font-weight:700;', 'Signature Build • ' + city) +
             tag('div', 'height:120px;border-radius:10px;background:linear-gradient(to top,rgba(0,0,0,.78),transparent),url(' + imgs[1] + ') center/cover;display:flex;align-items:flex-end;padding:12px;color:#fff;font-size:12px;font-weight:700;', 'Full Renovation • Hudson Valley') +
             tag('div', 'height:120px;border-radius:10px;background:linear-gradient(to top,rgba(0,0,0,.78),transparent),url(' + imgs[2] + ') center/cover;display:flex;align-items:flex-end;padding:12px;color:' + pal.a + ';font-size:12px;font-weight:700;', 'Signature Craftsmanship')))) : '';
@@ -437,7 +437,7 @@
         tag('div', 'background:' + th.card + ';border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:28px;',
           tag('div', 'color:#eab308;font-size:16px;margin-bottom:6px;', '★★★★★ 5.0 Local Rating') +
           tag('h3', 'margin:0 0 14px;font-size:20px;', 'What Homeowners in ' + city + ' Say') +
-          tag('div', 'display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px;color:' + th.muted + ';',
+          tag('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;font-size:14px;color:' + th.muted + ';',
             tag('p', '', '"Showed up right on time, gave an honest written quote, and finished ahead of schedule. Highly recommend ' + name + '!" — <strong style="color:' + th.ink + ';">M. Reynolds</strong>') +
             tag('p', '', '"Clean, professional crew and great communication from start to finish. Best local contractor we have hired." — <strong style="color:' + th.ink + ';">D. Kovacs</strong>'))));
 
@@ -473,6 +473,7 @@
   </script>
 </body>
 </html>
+
 
 
 
