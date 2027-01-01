@@ -26,9 +26,24 @@
 
     /* 3-Pane Full Viewport Grid */
     .shell { display: grid; grid-template-columns: 250px 1fr 400px; height: 100vh; }
+        .mob-back { display: none; }
     @media (max-width: 980px) {
       html, body { overflow: auto; }
-      .shell { grid-template-columns: 1fr; height: auto; }
+      .shell { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
+      .rail { border-right: none; border-bottom: 1px solid var(--border); padding: .85rem 1rem; }
+      .clock-box, .nav-label { display: none; }
+      .nav-group { grid-template-columns: repeat(2, 1fr); margin-bottom: .6rem; }
+      .stream { height: auto; border-right: none; overflow: visible; }
+      .inspector {
+        position: fixed; inset: 0; z-index: 200; height: 100dvh;
+        transform: translateX(100%); transition: transform .22s ease;
+        background: rgba(10, 13, 22, 0.96) !important;
+      }
+      .inspector.open { transform: translateX(0); }
+      .mob-back {
+        display: flex; align-items: center; justify-content: space-between;
+        padding-bottom: .85rem; margin-bottom: .9rem; border-bottom: 1px solid var(--border);
+      }
     }
 
     /* Left Rail */
@@ -270,7 +285,8 @@
       renderInspector();
     }
 
-    function selectTicket(rowNum) { selectedRow = rowNum; renderStream(); }
+    function selectTicket(rowNum) { selectedRow = rowNum; renderStream(); document.getElementById('inspectorPane').classList.add('open'); }
+    function closeInspector() { document.getElementById('inspectorPane').classList.remove('open'); }
 
     function renderInspector() {
       const pane = document.getElementById("inspectorPane");
@@ -288,7 +304,7 @@
         ? 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent('Update Live: ' + biz + ' (' + tid + ')') + '&body=' + encodeURIComponent('Hi ' + biz + ' team,\n\nYour requested website update (' + tid + ') is complete and live.\n\nBest,\nNorthline Web Builders')
         : '';
 
-      pane.innerHTML =
+      pane.innerHTML = '<div class="mob-back"><button class="btn btn-ghost" onclick="closeInspector()">← Back to Tickets</button><span style="font-family:var(--mono);font-size:.68rem;color:var(--muted);">EXECUTION BRIEF</span></div>' +
         '<div class="insp-top">' +
           '<div class="insp-id">' + esc(tid) + ' • PRIORITY: ' + prio + '</div>' +
           '<div class="insp-title">' + esc(biz) + '</div>' +
@@ -331,4 +347,5 @@
   </script>
 </body>
 </html>
+
 

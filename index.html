@@ -32,9 +32,24 @@
 
     /* 3-Pane Glass Shell */
     .shell { position: relative; z-index: 1; display: grid; grid-template-columns: 260px 1fr 430px; height: 100vh; }
+        .mob-back { display: none; }
     @media (max-width: 1040px) {
       html, body { overflow: auto; }
-      .shell { grid-template-columns: 1fr; height: auto; }
+      .shell { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
+      .rail { border-right: none; border-bottom: 1px solid var(--border); padding: .85rem 1rem; }
+      .nav-group { grid-template-columns: repeat(2, 1fr); margin-bottom: .65rem; }
+      .tier-card, .nav-label { display: none; }
+      .stream { height: auto; border-right: none; overflow: visible; }
+      .inspector {
+        position: fixed; inset: 0; z-index: 200; height: 100dvh;
+        transform: translateX(100%); transition: transform .22s ease;
+        background: rgba(10, 13, 22, 0.96) !important;
+      }
+      .inspector.open { transform: translateX(0); }
+      .mob-back {
+        display: flex; align-items: center; justify-content: space-between;
+        padding-bottom: .85rem; margin-bottom: .9rem; border-bottom: 1px solid var(--border);
+      }
     }
 
     /* Left Glass Rail */
@@ -263,7 +278,8 @@
 
       renderInspector();
     }
-    function selectBuild(slug) { selectedSlug = slug; renderStream(); }
+    function selectBuild(slug) { selectedSlug = slug; renderStream(); document.getElementById('inspectorPane').classList.add('open'); }
+    function closeInspector() { document.getElementById('inspectorPane').classList.remove('open'); }
 
     function renderInspector() {
       const pane = document.getElementById('inspectorPane');
@@ -273,7 +289,7 @@
       const isSent = !!getSent()[x.slug];
       const pitch = getPitch(x);
 
-      pane.innerHTML = `
+      pane.innerHTML = `<div class="mob-back"><button class="btn btn-glass" onclick="closeInspector()">← Back to List</button><span style="font-family:var(--mono);font-size:.68rem;color:var(--muted);">INSPECTOR</span></div>
         <div class="preview-frame"><img src="${x.preview_png}?t=${Date.now()}" alt="${x.business_name}" onerror="this.style.display='none'" /></div>
         <div class="insp-title">${x.business_name}</div>
         <div class="insp-tags">
@@ -339,3 +355,4 @@
   </script>
 </body>
 </html>
+
