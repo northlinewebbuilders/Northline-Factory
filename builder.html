@@ -60,9 +60,16 @@
         <button class="btn" id="tabStd" onclick="setEdition('std')" style="background:#fff;color:#0f172a;padding:.52rem .5rem;font-size:.76rem;">Standard Trade</button>
         <button class="btn" id="tabStu" onclick="setEdition('studio')" style="background:transparent;color:#475569;padding:.52rem .5rem;font-size:.76rem;">★ Bespoke Studio</button>
       </div>
-      <div class="grid-2">
-        <button class="btn btn-soft" onclick="shuffleAll()">🎲 Shuffle Design</button>
-        <button class="btn btn-soft" onclick="shareDesign()">🔗 Share Design</button>
+      <div style="background:rgba(255,255,255,.92);border:1px solid rgba(15,23,42,.1);border-radius:11px;padding:.65rem .8rem;">
+        <label style="color:#926614;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin-bottom:.35rem;">Select Your Launch Package</label>
+        <select id="selPlan" onchange="updateCheckoutBtn();renderPreview()">
+          <option value="495" selected>Standard Trade Website — $495 One-Time</option>
+          <option value="129">All-In Monthly Care — $0 Down + $129/mo</option>
+          <option value="995">Local Growth Multi-Page — $995 One-Time</option>
+          <option value="2495">Bespoke Studio Edition — $2,495 One-Time</option>
+          <option value="299">Studio Monthly Partner — $0 Down + $299/mo</option>
+          <option value="4495">Market Dominator Suite — $4,495 One-Time</option>
+        </select>
       </div>
       <details class="acc" open><summary>1. Your Business Info</summary><div class="acc-body">
       <div><label>Business Name</label><input id="inName" value="Hudson Valley Timber & Build" oninput="renderPreview()" /></div>
@@ -473,6 +480,7 @@
   </script>
 </body>
 </html>
+
 
 
 
