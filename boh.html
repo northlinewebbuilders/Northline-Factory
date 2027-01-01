@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northline | Back of House</title>
+  <style>
+    :root { --bg:#090b10; --panel:#111520; --border:#1e2536; --text:#e6ebf5; --muted:#8b95ab; --accent:#38bdf8; --green:#22c55e; --amber:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:Inter,system-ui,-apple-system,sans-serif; }
+    body { background:var(--bg); color:var(--text); min-height:100vh; }
+    .lock { position:fixed; inset:0; background:#07090d; display:flex; align-items:center; justify-content:center; z-index:999; }
+    .lock-box { background:var(--panel); border:1px solid var(--border); padding:2rem; border-radius:14px; width:320px; text-align:center; }
+    .lock-box h2 { font-size:1.1rem; margin-bottom:.5rem; }
+    .lock-box p { color:var(--muted); font-size:.85rem; margin-bottom:1rem; }
+    .lock-box input { width:100%; padding:.7rem; border-radius:8px; border:1px solid var(--border); background:#0b0e16; color:#fff; text-align:center; font-size:1.1rem; letter-spacing:.25em; margin-bottom:.75rem; }
+    .btn { background:var(--accent); color:#041019; border:none; padding:.6rem 1rem; border-radius:8px; font-weight:600; cursor:pointer; font-size:.85rem; text-decoration:none; display:inline-flex; align-items:center; gap:.4rem; }
+    .btn-ghost { background:#161c2b; color:var(--text); border:1px solid var(--border); }
+    .btn-sm { padding:.4rem .75rem; font-size:.78rem; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding:1.25rem 2rem; border-bottom:1px solid var(--border); background:#0c0f17; }
+    .brand { font-weight:700; letter-spacing:.04em; font-size:1rem; }
+    .brand span { color:var(--accent); }
+    .dock { display:flex; flex-wrap:wrap; gap:.6rem; }
+    main { max-width:1200px; margin:0 auto; padding:1.75rem 2rem; }
+    .grid-top { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin-bottom:2rem; }
+    .stat { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.25rem; }
+    .stat small { color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; }
+    .stat strong { display:block; font-size:1.65rem; margin-top:.3rem; }
+    .section-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:.75rem; }
+    .filters { display:flex; gap:.5rem; }
+    .pill { background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:.4rem .85rem; border-radius:999px; cursor:pointer; font-size:.8rem; }
+    .pill.active { border-color:var(--accent); color:var(--text); }
+    .tasks { display:grid; gap:.9rem; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:1.25rem; display:grid; gap:.65rem; }
+    .card-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
+    .badge { padding:.22rem .65rem; border-radius:999px; font-size:.72rem; font-weight:600; }
+    .badge-New { background:rgba(56,189,248,.15); color:var(--accent); }
+    .badge-InProgress { background:rgba(245,158,11,.15); color:var(--amber); }
+    .badge-Done { background:rgba(34,197,94,.15); color:var(--green); }
+    .meta { color:var(--muted); font-size:.8rem; }
+    .details { background:#0b0e16; border:1px solid var(--border); padding:.85rem; border-radius:8px; font-size:.88rem; line-height:1.45; white-space:pre-wrap; }
+    .actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.25rem; }
+    .toast { position:fixed; bottom:1.25rem; right:1.25rem; background:#161c2b; border:1px solid var(--accent); padding:.65rem 1rem; border-radius:8px; font-size:.82rem; display:none; }
+  </style>
+</head>
+<body>
+  <div class="lock" id="lockScreen">
+    <div class="lock-box">
+      <h2>Northline Back of House</h2>
+      <p>Enter founder PIN to unlock client operations</p>
+      <input type="password" id="pinInput" maxlength="8" placeholder="••••" autofocus />
+      <button class="btn" style="width:100%;justify-content:center;" onclick="unlock()">Unlock BOH</button>
+    </div>
+  </div>
+  <header>
+    <div class="brand">NORTHLINE <span>// BACK OF HOUSE</span></div>
+    <div class="dock">
+      <button class="btn btn-ghost btn-sm" onclick="copyText('PASTE_YOUR_CLIENT_UPDATE_GOOGLE_FORM_URL_HERE','Client Update Form URL copied')">Copy Update Form Link</button>
+      <a class="btn btn-ghost btn-sm" href="https://google.com" target="_blank">Open Master Sheet ↗</a>
+      <button class="btn btn-ghost btn-sm" onclick="loadTasks()">Refresh Queue</button>
+      <a class="btn btn-sm" href="index.html">← Front of House</a>
+    </div>
+  </header>
+  <main>
+    <div class="grid-top">
+      <div class="stat"><small>New Requests</small><strong id="countNew">0</strong></div>
+      <div class="stat"><small>In Progress</small><strong id="countProg">0</strong></div>
+      <div class="stat"><small>Completed</small><strong id="countDone">0</strong></div>
+      <div class="stat"><small>Total Logged Tasks</small><strong id="countTotal">0</strong></div>
+    </div>
+    <div class="section-head">
+      <h3>Client Update Queue</h3>
+      <div class="filters">
+        <button class="pill active" onclick="setFilter('ALL',this)">All</button>
+        <button class="pill" onclick="setFilter('New',this)">New</button>
+        <button class="pill" onclick="setFilter('In Progress',this)">In Progress</button>
+        <button class="pill" onclick="setFilter('Done',this)">Done</button>
+      </div>
+    </div>
+    <div class="tasks" id="taskList"><div class="meta">Loading Client_Tasks...</div></div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script>
+    const PIN = "2026";
+    const API_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+    let allTasks = [];
+    let currentFilter = "ALL";
+
+    if (sessionStorage.getItem("nl_boh_unlocked") === "1") {
+      document.getElementById("lockScreen").style.display = "none";
+      loadTasks();
+    }
+    document.getElementById("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
+
+    function unlock() {
+      if (document.getElementById("pinInput").value === PIN) {
+        sessionStorage.setItem("nl_boh_unlocked", "1");
+        document.getElementById("lockScreen").style.display = "none";
+        loadTasks();
+      } else { toast("Incorrect PIN"); }
+    }
+
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 2400);
+    }
+
+    function copyText(txt, label) { navigator.clipboard.writeText(txt); toast(label); }
+
+    async function loadTasks() {
+      const list = document.getElementById("taskList");
+      if (!API_URL.startsWith("http")) {
+        list.innerHTML = '<div class="card">Paste your Apps Script Web App URL into boh.html to load live Client_Tasks.</div>';
+        return;
+      }
+      try {
+        const res = await fetch(API_URL);
+        allTasks = await res.json();
+        updateStats(); renderTasks();
+      } catch (err) {
+        list.innerHTML = '<div class="card">Could not fetch Client_Tasks. Verify Web App access is set to Anyone.</div>';
+      }
+    }
+
+    function updateStats() {
+      document.getElementById("countNew").textContent = allTasks.filter(t => t.Status === "New").length;
+      document.getElementById("countProg").textContent = allTasks.filter(t => t.Status === "In Progress").length;
+      document.getElementById("countDone").textContent = allTasks.filter(t => t.Status === "Done").length;
+      document.getElementById("countTotal").textContent = allTasks.length;
+    }
+
+    function setFilter(f, el) {
+      currentFilter = f;
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active"); renderTasks();
+    }
+
+    function renderTasks() {
+      const list = document.getElementById("taskList");
+      const filtered = currentFilter === "ALL" ? allTasks : allTasks.filter(t => t.Status === currentFilter);
+      if (!filtered.length) { list.innerHTML = '<div class="meta">No tasks in this view.</div>'; return; }
+      list.innerHTML = filtered.slice().reverse().map(t => {
+        const badgeClass = "badge-" + String(t.Status || "New").replace(/\s+/g, "");
+        const fileBtn = t["Photo / File Link"] && t["Photo / File Link"] !== "None"
+          ? '<a class="btn btn-ghost btn-sm" href="' + t["Photo / File Link"] + '" target="_blank">View Uploads ↗</a>' : '';
+        return '<div class="card">' +
+          '<div class="card-top"><div><strong>' + (t["Business Name"] || "Unnamed Client") + '</strong> <span class="meta">• ' + (t["Task ID"] || "") + '</span></div>' +
+          '<span class="badge ' + badgeClass + '">' + (t.Status || "New") + '</span></div>' +
+          '<div class="meta">' + (t["Update Type"] || "") + ' | Section: ' + (t["Page / Section"] || "General") + ' | ' + (t["Contact Email"] || "") + '</div>' +
+          '<div class="details">' + (t["Update Details"] || "") + '</div>' +
+          '<div class="actions">' + fileBtn +
+            '<button class="btn btn-ghost btn-sm" onclick="setStatus(' + t.rowNumber + ',\'In Progress\')">Mark In Progress</button>' +
+            '<button class="btn btn-sm" onclick="setStatus(' + t.rowNumber + ',\'Done\')">Mark Done</button>' +
+          '</div></div>';
+      }).join("");
+    }
+
+    async function setStatus(rowNumber, status) {
+      toast("Updating status...");
+      await fetch(API_URL, { method: "POST", body: JSON.stringify({ rowNumber, status }) });
+      const item = allTasks.find(t => t.rowNumber === rowNumber);
+      if (item) item.Status = status;
+      updateStats(); renderTasks(); toast("Updated to " + status);
+    }
+  </script>
+</body>
+</html>
