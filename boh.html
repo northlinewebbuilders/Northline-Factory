@@ -4,126 +4,154 @@
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NORTHLINE // MOTHERSHIP BOH</title>
+  <title>Northline // Studio Operations</title>
   <style>
-    :root { --bg:#05070c; --hull:#0c111d; --bay:#111829; --border:#1e2942; --text:#e6f0ff; --muted:#7f91b5; --plasma:#00f0ff; --alien:#39ff14; --amber:#ffb020; --crimson:#ff3b5c; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Inter,system-ui,sans-serif; }
-    body { background:radial-gradient(circle at 50% 0%,#0d162c 0%,var(--bg) 65%); color:var(--text); min-height:100vh; }
-    .lock { position:fixed; inset:0; background:#04060a; display:flex; align-items:center; justify-content:center; z-index:999; }
-    .lock-box { background:var(--hull); border:1px solid var(--plasma); box-shadow:0 0 35px rgba(0,240,255,.15); padding:2rem; border-radius:16px; width:330px; text-align:center; }
-    .lock-box h2 { font-size:1.05rem; letter-spacing:.12em; text-transform:uppercase; color:var(--plasma); margin-bottom:.4rem; }
-    .lock-box p { color:var(--muted); font-size:.82rem; margin-bottom:1.1rem; }
-    .lock-box input { width:100%; padding:.75rem; border-radius:8px; border:1px solid var(--border); background:#060911; color:var(--alien); text-align:center; font-size:1.2rem; letter-spacing:.35em; margin-bottom:.8rem; }
-    .btn { background:var(--plasma); color:#031018; border:none; padding:.55rem .95rem; border-radius:8px; font-weight:700; cursor:pointer;image-rendering:pixelated; font-size:.8rem; text-decoration:none; display:inline-flex; align-items:center; gap:.4rem; }
-    .btn-ghost { background:#131b2e; color:var(--text); border:1px solid var(--border); }
-    .btn-ghost:hover { border-color:var(--plasma); }
-    .btn-sm { padding:.38rem .72rem; font-size:.75rem; }
-    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 2rem; border-bottom:1px solid var(--border); background:rgba(12,17,29,.9); }
-    .brand { font-weight:800; letter-spacing:.08em; font-size:.95rem; display:flex; align-items:center; gap:.6rem; }
-    .brand span { color:var(--alien); }
-    .dock { display:flex; flex-wrap:wrap; gap:.55rem; }
-    main { max-width:1260px; margin:0 auto; padding:1.5rem 2rem; }
-    .mothership { background:var(--hull); border:1px solid var(--border); border-radius:16px; padding:1.25rem; margin-bottom:1.75rem; box-shadow:inset 0 0 40px rgba(0,240,255,.04); }
-    .deck-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:.5rem; }
-    .deck-title { font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--plasma); font-weight:700; }
-    .overlord { font-size:.75rem; color:var(--alien); background:rgba(57,255,20,.08); border:1px solid rgba(57,255,20,.25); padding:.25rem .7rem; border-radius:999px; }
-    .bays { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
-    .bay { background:var(--bay); border:1px solid var(--border); border-radius:12px; padding:1rem; position:relative; overflow:hidden; }
-    .bay::after { content:""; position:absolute; bottom:0; left:-100%; width:200%; height:3px; background:repeating-linear-gradient(90deg,var(--plasma) 0 12px,transparent 12px 24px); animation:conveyor 2.5s linear infinite; opacity:.65; }
-    @keyframes conveyor { 0% { transform:translateX(0); } 100% { transform:translateX(24px); } }
-    .bay-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:.5rem; }
-    .bay-id { font-size:.7rem; letter-spacing:.1em; color:var(--muted); font-weight:700; }
-    .orb { width:10px; height:10px; border-radius:50%; background:var(--alien); box-shadow:0 0 10px var(--alien); }
-    .orb.amber { background:var(--amber); box-shadow:0 0 10px var(--amber); }
-    .orb.plasma { background:var(--plasma); box-shadow:0 0 10px var(--plasma); }
-    .bay h4 { font-size:.95rem; margin-bottom:.25rem; }
-    .bay p { font-size:.78rem; color:var(--muted); line-height:1.4; margin-bottom:.65rem; }
-    .bay-stat { font-size:.75rem; font-weight:700; color:var(--plasma); background:rgba(0,240,255,.07); padding:.3rem .6rem; border-radius:6px; display:inline-block; }
-    .grid-top { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.9rem; margin-bottom:1.5rem; }
-    .stat { background:var(--hull); border:1px solid var(--border); border-radius:12px; padding:.95rem 1.15rem; }
-    .stat small { color:var(--muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; }
-    .stat strong { display:block; font-size:1.55rem; margin-top:.25rem; }
-    .section-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:.75rem; }
-    .filters { display:flex; gap:.45rem; flex-wrap:wrap; }
-    .pill { background:var(--hull); border:1px solid var(--border); color:var(--muted); padding:.38rem .8rem; border-radius:999px; cursor:pointer;image-rendering:pixelated; font-size:.78rem; }
-    .pill.active { border-color:var(--plasma); color:var(--text); }
-    .tasks { display:grid; gap:.85rem; }
-    .card { background:var(--hull); border:1px solid var(--border); border-radius:12px; padding:1.15rem; display:grid; gap:.6rem; }
-    .card-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
-    .badges { display:flex; gap:.4rem; align-items:center; }
-    .badge { padding:.2rem .6rem; border-radius:999px; font-size:.7rem; font-weight:700; letter-spacing:.04em; }
-    .badge-New { background:rgba(0,240,255,.15); color:var(--plasma); }
-    .badge-InProgress { background:rgba(255,176,32,.15); color:var(--amber); }
-    .badge-Done { background:rgba(57,255,20,.15); color:var(--alien); }
-    .prio-URGENT { background:rgba(255,59,92,.2); color:var(--crimson); border:1px solid rgba(255,59,92,.4); }
-    .prio-STANDARD { background:rgba(0,240,255,.1); color:var(--plasma); }
-    .prio-LOW { background:rgba(127,145,181,.15); color:var(--muted); }
-    .meta { color:var(--muted); font-size:.78rem; }
-    .details { background:#070b14; border:1px solid var(--border); padding:.8rem; border-radius:8px; font-size:.86rem; line-height:1.45; white-space:pre-wrap; }
-    .actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.2rem; }
-    .toast { position:fixed; bottom:1.25rem; right:1.25rem; background:#131b2e; border:1px solid var(--plasma); padding:.6rem 1rem; border-radius:8px; font-size:.8rem; display:none; z-index:1000; }
+    :root {
+      --bg: #08090c; --surface: #0f1218; --surface-2: #151922;
+      --border: #222733; --border-hi: #323a4c; --text: #f1f5f9;
+      --muted: #8b95a8; --accent: #38bdf8; --emerald: #10b981;
+      --amber: #f59e0b; --rose: #f43f5e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; }
+    .lock { position: fixed; inset: 0; background: rgba(8,9,12,.96); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; z-index: 999; }
+    .lock-card { background: var(--surface); border: 1px solid var(--border-hi); border-radius: 14px; padding: 2rem; width: 340px; box-shadow: 0 24px 60px rgba(0,0,0,.65); }
+    .lock-tag { font-family: var(--mono); font-size: .7rem; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; margin-bottom: .5rem; }
+    .lock-card h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: .35rem; }
+    .lock-card p { font-size: .82rem; color: var(--muted); margin-bottom: 1.25rem; }
+    .lock-card input { width: 100%; background: var(--bg); border: 1px solid var(--border-hi); color: var(--text); font-family: var(--mono); font-size: 1.25rem; letter-spacing: .3em; text-align: center; padding: .75rem; border-radius: 8px; margin-bottom: .85rem; outline: none; }
+    .lock-card input:focus { border-color: var(--accent); }
+    .btn { background: var(--text); color: var(--bg); border: none; padding: .52rem .9rem; border-radius: 7px; font-size: .78rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--border-hi); }
+    .btn-accent { background: var(--accent); color: #041019; }
+    .btn-sm { padding: .36rem .68rem; font-size: .74rem; }
+    header { border-bottom: 1px solid var(--border); background: var(--surface); padding: .9rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; font-weight: 600; font-size: .92rem; }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .brand span { color: var(--muted); font-family: var(--mono); font-size: .78rem; font-weight: 400; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    main { max-width: 1240px; margin: 0 auto; padding: 1.75rem 2rem 3rem; }
+    .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .85rem; margin-bottom: 1.75rem; }
+    .stage { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.15rem; }
+    .stage-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .45rem; }
+    .stage-num { font-family: var(--mono); font-size: .68rem; color: var(--muted); letter-spacing: .08em; }
+    .pill-status { font-family: var(--mono); font-size: .66rem; padding: .16rem .5rem; border-radius: 4px; background: rgba(16,185,129,.12); color: var(--emerald); }
+    .pill-status.warn { background: rgba(245,158,11,.14); color: var(--amber); }
+    .pill-status.crit { background: rgba(244,63,94,.16); color: var(--rose); }
+    .stage h3 { font-size: .92rem; font-weight: 600; margin-bottom: .25rem; }
+    .stage p { font-size: .77rem; color: var(--muted); line-height: 1.4; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .85rem; margin-bottom: 1.75rem; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .95rem 1.15rem; }
+    .kpi-label { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 500; }
+    .kpi-val { font-family: var(--mono); font-size: 1.65rem; font-weight: 700; margin-top: .25rem; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
+    .toolbar h2 { font-size: .95rem; font-weight: 600; }
+    .tabs { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .tab { background: transparent; border: 1px solid transparent; color: var(--muted); padding: .35rem .75rem; border-radius: 6px; font-size: .78rem; font-weight: 500; cursor: pointer; }
+    .tab.active { background: var(--surface-2); border-color: var(--border-hi); color: var(--text); }
+    .queue { display: grid; gap: .75rem; }
+    .task { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 1.15rem 1.25rem; display: grid; gap: .65rem; }
+    .task.prio-URGENT { border-left-color: var(--rose); }
+    .task.prio-LOW { border-left-color: var(--muted); }
+    .task.status-Done { opacity: .72; border-left-color: var(--emerald); }
+    .task-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .5rem; }
+    .task-title { font-size: .98rem; font-weight: 600; }
+    .task-id { font-family: var(--mono); font-size: .74rem; color: var(--muted); margin-left: .4rem; }
+    .tags { display: flex; gap: .4rem; align-items: center; }
+    .tag { font-family: var(--mono); font-size: .68rem; font-weight: 600; padding: .18rem .55rem; border-radius: 4px; text-transform: uppercase; }
+    .tag-URGENT { background: rgba(244,63,94,.16); color: var(--rose); }
+    .tag-STANDARD { background: rgba(56,189,248,.12); color: var(--accent); }
+    .tag-LOW { background: rgba(139,149,168,.14); color: var(--muted); }
+    .tag-New { background: rgba(56,189,248,.14); color: var(--accent); }
+    .tag-InProgress { background: rgba(245,158,11,.15); color: var(--amber); }
+    .tag-Done { background: rgba(16,185,129,.14); color: var(--emerald); }
+    .task-meta { font-size: .78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .75rem; }
+    .task-body { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: .8rem .95rem; font-size: .85rem; line-height: 1.5; color: #cbd5e1; white-space: pre-wrap; }
+    .task-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; padding-top: .2rem; }
+    .foot-left, .foot-right { display: flex; gap: .45rem; flex-wrap: wrap; }
+    .toast { position: fixed; bottom: 1.25rem; right: 1.25rem; background: var(--surface-2); border: 1px solid var(--border-hi); color: var(--text); padding: .6rem 1rem; border-radius: 8px; font-size: .78rem; box-shadow: 0 10px 30px rgba(0,0,0,.5); display: none; z-index: 1000; }
   </style>
 </head>
 <body>
   <div class="lock" id="lockScreen">
-    <div class="lock-box">
-      <h2>🛸 MOTHERSHIP // BOH</h2>
-      <p>Transmit clearance code to unlock command bays</p>
+    <div class="lock-card">
+      <div class="lock-tag">Northline // Restricted</div>
+      <h2>Studio Operations Console</h2>
+      <p>Enter founder clearance PIN to authenticate session.</p>
       <input type="password" id="pinInput" maxlength="12" placeholder="••••" autofocus />
-      <button class="btn" style="width:100%;justify-content:center;" onclick="unlock()">ENGAGE AIRLOCK</button>
+      <button class="btn btn-accent" style="width:100%;justify-content:center;" onclick="unlock()">Unlock Operations</button>
     </div>
   </div>
+
   <header>
-    <div class="brand">🛸 NORTHLINE <span>// MOTHERSHIP DECK</span></div>
-    <div class="dock">
+    <div class="brand"><span class="dot-live"></span> NORTHLINE STUDIO <span>// OPS CONSOLE</span></div>
+    <div class="nav-actions">
       <button class="btn btn-ghost btn-sm" onclick="copyText('https://docs.google.com/forms/d/e/1FAIpQLSdhC5FL2mi0wy4uEhGwA5f0PhX5u77pFNMsbe0L-7HUpPTwgg/viewform','Client Update Form URL copied')">Copy Update Form</button>
-      <a class="btn btn-ghost btn-sm" href="https://docs.google.com/spreadsheets/d/1J_lhYEhUZf549VfnGr66E1JO3fanXbKDJHWYLuLWWxE/edit#gid=0" target="_blank">Master Sheet ↗</a>
-      <button class="btn btn-ghost btn-sm" onclick="loadTasks()">Scan Bays</button>
+      <a class="btn btn-ghost btn-sm" href="https://google.com" target="_blank">Master Sheet ↗</a>
+      <button class="btn btn-ghost btn-sm" onclick="loadTasks()">Sync Queue</button>
       <a class="btn btn-sm" href="index.html">← Front of House</a>
     </div>
   </header>
+
   <main>
-    <section class="mothership">
-      <div class="deck-head">
-        <div class="deck-title">🛸 MOTHERSHIP FACTORY FLOOR // LIVE CREW & CONVEYOR TELEMETRY</div>
-        <div class="overlord" id="overlordStatus">OVERLORD CORE: ONLINE</div>
+    <section class="pipeline">
+      <div class="stage">
+        <div class="stage-head"><span class="stage-num">01 // ACQUISITION</span><span class="pill-status">ACTIVE</span></div>
+        <h3>Hudson Valley Scout</h3>
+        <p>Automated Sullivan, Orange & Rockland trade discovery & email verification.</p>
       </div>
-      <div style="position:relative;width:100%;border-radius:12px;overflow:hidden;border:1px solid #1e2942;background:#060912;">
-        <canvas id="factoryCanvas" width="590" height="190" style="width:100%;height:auto;display:block;cursor:pointer;image-rendering:pixelated;"></canvas>
+      <div class="stage">
+        <div class="stage-head"><span class="stage-num">02 // PRODUCTION</span><span class="pill-status">READY</span></div>
+        <h3>Template & Studio Forge</h3>
+        <p>$495 Standard & $2,495+ Studio builds with desktop/mobile preview capture.</p>
+      </div>
+      <div class="stage">
+        <div class="stage-head"><span class="stage-num">03 // GOVERNANCE</span><span class="pill-status">PROTECTED</span></div>
+        <h3>Watchdog & Security</h3>
+        <p>Outreach drip cap, duplicate guard, server-side PIN & XSS sanitization.</p>
+      </div>
+      <div class="stage">
+        <div class="stage-head"><span class="stage-num">04 // FULFILLMENT</span><span class="pill-status" id="stage4Pill">SYNCED</span></div>
+        <h3>Client Update Desk</h3>
+        <p>Live post-launch revisions, photo swaps & GBP review tool deployments.</p>
       </div>
     </section>
-    <div class="grid-top">
-      <div class="stat"><small>Incoming Signals (New)</small><strong id="countNew">0</strong></div>
-      <div class="stat"><small>In Cloning Vat</small><strong id="countProg">0</strong></div>
-      <div class="stat"><small>Beamed Complete</small><strong id="countDone">0</strong></div>
-      <div class="stat"><small>Total Cargo Logs</small><strong id="countTotal">0</strong></div>
-    </div>
-    <div class="section-head">
-      <h3>Client Fulfillment Queue</h3>
-      <div class="filters">
-        <button class="pill active" onclick="setFilter('ALL',this)">All</button>
-        <button class="pill" onclick="setFilter('New',this)">New</button>
-        <button class="pill" onclick="setFilter('In Progress',this)">In Progress</button>
-        <button class="pill" onclick="setFilter('Done',this)">Done</button>
+
+    <section class="kpis">
+      <div class="kpi"><div class="kpi-label">New Requests</div><div class="kpi-val" id="countNew">0</div></div>
+      <div class="kpi"><div class="kpi-label">In Progress</div><div class="kpi-val" id="countProg">0</div></div>
+      <div class="kpi"><div class="kpi-label">Completed</div><div class="kpi-val" id="countDone">0</div></div>
+      <div class="kpi"><div class="kpi-label">Total Logged</div><div class="kpi-val" id="countTotal">0</div></div>
+    </section>
+
+    <div class="toolbar">
+      <h2>Client Fulfillment Queue</h2>
+      <div class="tabs">
+        <button class="tab active" onclick="setFilter('ALL',this)">All</button>
+        <button class="tab" onclick="setFilter('New',this)">New</button>
+        <button class="tab" onclick="setFilter('In Progress',this)">In Progress</button>
+        <button class="tab" onclick="setFilter('Done',this)">Done</button>
       </div>
     </div>
-    <div class="tasks" id="taskList"><div class="meta">Awaiting airlock clearance...</div></div>
+
+    <div class="queue" id="taskList"><div class="task-meta">Authenticating...</div></div>
   </main>
   <div class="toast" id="toast"></div>
-  
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbz7e7rygCXz_le-Bcj-Hx4-orfran0FFcPguP3hJgqtq4qrpE82thxn8ivWUeFhKroOyw/exec";
     let userPin = sessionStorage.getItem("nl_boh_pin") || "";
     let allTasks = [];
     let currentFilter = "ALL";
-    window.factoryState = { newCount: 0, progCount: 0, doneCount: 0, urgentCount: 0 };
 
     if (userPin) { loadTasks(false); }
     document.getElementById("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
 
     async function unlock() {
       const entered = document.getElementById("pinInput").value.trim();
-      if (!entered) { toast("Enter clearance code"); return; }
+      if (!entered) { toast("Enter PIN"); return; }
       userPin = entered;
       await loadTasks(true);
     }
@@ -135,7 +163,7 @@
     function toast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg; t.style.display = "block";
-      setTimeout(() => t.style.display = "none", 2600);
+      setTimeout(() => t.style.display = "none", 2500);
     }
 
     function copyText(txt, label) { navigator.clipboard.writeText(txt); toast(label); }
@@ -154,7 +182,7 @@
         if (data.error === "Unauthorized") {
           sessionStorage.removeItem("nl_boh_pin");
           userPin = "";
-          if (fromUnlock) toast("Access Denied: Invalid Code");
+          if (fromUnlock) toast("Invalid PIN");
           return;
         }
         sessionStorage.setItem("nl_boh_pin", userPin);
@@ -163,27 +191,30 @@
         updateStats();
         renderTasks();
       } catch (err) {
-        toast("Link error: " + err.message);
+        toast("Sync error: " + err.message);
       }
     }
-
     function updateStats() {
       const n = allTasks.filter(t => t.Status === "New").length;
       const p = allTasks.filter(t => t.Status === "In Progress").length;
       const d = allTasks.filter(t => t.Status === "Done").length;
+      const u = allTasks.filter(t => t.Status !== "Done" && getPriority(t["Update Details"]) === "URGENT").length;
+
       document.getElementById("countNew").textContent = n;
       document.getElementById("countProg").textContent = p;
       document.getElementById("countDone").textContent = d;
       document.getElementById("countTotal").textContent = allTasks.length;
-      window.factoryState = {
-        newCount: n, progCount: p, doneCount: d,
-        urgentCount: allTasks.filter(t => t.Status !== "Done" && getPriority(t["Update Details"]) === "URGENT").length
-      };
+
+      const s4 = document.getElementById("stage4Pill");
+      if (u > 0) { s4.textContent = u + " URGENT"; s4.className = "pill-status crit"; }
+      else if (n > 0) { s4.textContent = n + " NEW"; s4.className = "pill-status warn"; }
+      else if (p > 0) { s4.textContent = p + " ACTIVE"; s4.className = "pill-status"; }
+      else { s4.textContent = "CLEAR"; s4.className = "pill-status"; }
     }
 
     function setFilter(f, el) {
       currentFilter = f;
-      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
       el.classList.add("active");
       renderTasks();
     }
@@ -191,155 +222,59 @@
     function renderTasks() {
       const list = document.getElementById("taskList");
       const filtered = currentFilter === "ALL" ? allTasks : allTasks.filter(t => t.Status === currentFilter);
-      if (!filtered.length) { list.innerHTML = '<div class="meta">No cargo signals in this bay.</div>'; return; }
-      list.innerHTML = filtered.slice().reverse().map(t => {
-        const badgeClass = "badge-" + String(t.Status || "New").replace(/\s+/g, "");
+      if (!filtered.length) { list.innerHTML = '<div class="task-meta">No tasks in this view.</div>'; return; }
+
+      const sorted = filtered.slice().reverse().sort((a, b) => {
+        if (a.Status === "Done" && b.Status !== "Done") return 1;
+        if (a.Status !== "Done" && b.Status === "Done") return -1;
+        const rank = { URGENT: 0, STANDARD: 1, LOW: 2 };
+        return rank[getPriority(a["Update Details"])] - rank[getPriority(b["Update Details"])];
+      });
+
+      list.innerHTML = sorted.map(t => {
+        const status = t.Status || "New";
+        const badgeClass = "tag-" + String(status).replace(/\s+/g, "");
         const prio = getPriority(t["Update Details"]);
+        const biz = t["Business Name"] || "Client";
+        const tid = t["Task ID"] || "";
+        const email = t["Contact Email"] || "";
         const fileUrl = String(t["Photo / File Link"] || "");
         const fileBtn = fileUrl.startsWith("https://")
-          ? '<a class="btn btn-ghost btn-sm" href="' + esc(fileUrl) + '" target="_blank">Inspect Cargo ↗</a>' : '';
-        return '<div class="card">' +
-          '<div class="card-top">' +
-            '<div><strong>' + esc(t["Business Name"] || "Unnamed Client") + '</strong> <span class="meta">• ' + esc(t["Task ID"] || "") + '</span></div>' +
-            '<div class="badges"><span class="badge prio-' + prio + '">' + prio + '</span><span class="badge ' + badgeClass + '">' + esc(t.Status || "New") + '</span></div>' +
+          ? '<a class="btn btn-ghost btn-sm" href="' + esc(fileUrl) + '" target="_blank">Attachments ↗</a>' : '';
+        const mailHref = email
+          ? 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent('Update Complete: ' + biz + ' (' + tid + ')') + '&body=' + encodeURIComponent('Hi ' + biz + ' team,\n\nYour requested website update (' + tid + ') is now live.\n\nBest,\nNorthline Web Builders')
+          : '';
+        const mailBtn = mailHref ? '<a class="btn btn-ghost btn-sm" href="' + mailHref + '">Reply to Client ✉</a>' : '';
+
+        return '<div class="task prio-' + prio + ' status-' + status.replace(/\s+/g, "") + '">' +
+          '<div class="task-top">' +
+            '<div><span class="task-title">' + esc(biz) + '</span><span class="task-id">' + esc(tid) + '</span></div>' +
+            '<div class="tags"><span class="tag tag-' + prio + '">' + prio + '</span><span class="tag ' + badgeClass + '">' + esc(status) + '</span></div>' +
           '</div>' +
-          '<div class="meta">' + esc(t["Update Type"] || "") + ' | Bay: ' + esc(t["Page / Section"] || "General") + ' | ' + esc(t["Contact Email"] || "") + '</div>' +
-          '<div class="details">' + esc(t["Update Details"] || "") + '</div>' +
-          '<div class="actions">' + fileBtn +
-            '<button class="btn btn-ghost btn-sm" onclick="setStatus(' + t.rowNumber + ',\'In Progress\')">Move to Vat</button>' +
-            '<button class="btn btn-sm" onclick="setStatus(' + t.rowNumber + ',\'Done\')">Beam Complete</button>' +
-          '</div></div>';
+          '<div class="task-meta">' +
+            '<span>Type: <strong>' + esc(t["Update Type"] || "General") + '</strong></span>' +
+            '<span>Section: <strong>' + esc(t["Page / Section"] || "Sitewide") + '</strong></span>' +
+            '<span>Contact: ' + esc(email) + '</span>' +
+          '</div>' +
+          '<div class="task-body">' + esc(t["Update Details"] || "") + '</div>' +
+          '<div class="task-foot">' +
+            '<div class="foot-left">' + fileBtn + mailBtn + '</div>' +
+            '<div class="foot-right">' +
+              '<button class="btn btn-ghost btn-sm" onclick="setStatus(' + t.rowNumber + ',\'In Progress\')">In Progress</button>' +
+              '<button class="btn btn-accent btn-sm" onclick="setStatus(' + t.rowNumber + ',\'Done\')">Mark Done</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
       }).join("");
     }
 
     async function setStatus(rowNumber, status) {
-      toast("Transmitting bay update...");
+      toast("Saving status...");
       await fetch(API_URL, { method: "POST", body: JSON.stringify({ key: userPin, rowNumber, status }) });
       const item = allTasks.find(t => t.rowNumber === rowNumber);
       if (item) item.Status = status;
-      updateStats(); renderTasks(); toast("Bay status: " + status);
+      updateStats(); renderTasks(); toast("Marked " + status);
     }
-    (function initMothershipFloor() {
-      const c = document.getElementById("factoryCanvas");
-      if (!c) return;
-      const ctx = c.getContext("2d");
-      ctx.imageSmoothingEnabled = false;
-      let tick = 0;
-
-      const rooms = [
-        { id: "BAY 01", name: "LEAD ABDUCTOR", x: 10,  y: 10,  w: 185, h: 78, color: "#39ff14", type: "recon" },
-        { id: "BAY 02", name: "SITE SYNTH",    x: 395, y: 10,  w: 185, h: 78, color: "#00f0ff", type: "synth" },
-        { id: "BAY 03", name: "WATCHDOG",      x: 10,  y: 102, w: 185, h: 78, color: "#c084fc", type: "shield" },
-        { id: "BAY 04", name: "CARGO BAY",     x: 395, y: 102, w: 185, h: 78, color: "#ffb020", type: "cargo" }
-      ];
-
-      c.addEventListener("click", e => {
-        const rect = c.getBoundingClientRect();
-        const mx = (e.clientX - rect.left) * (c.width / rect.width);
-        const my = (e.clientY - rect.top) * (c.height / rect.height);
-        if (mx > 395 && my > 102) { const pills = document.querySelectorAll(".pill"); if (pills[1]) pills[1].click(); }
-      });
-
-      function px(x, y, w, h, col) { ctx.fillStyle = col; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
-
-      function drawPixelAlien(x, y, off, suitCol, typing) {
-        const bob = Math.floor(Math.sin((tick + off) * 0.14) * 1.4);
-        const arm = typing ? Math.floor(Math.sin((tick + off) * 0.45) * 1.6) : 0;
-        px(x - 4, y + 11, 3, 4, "#0f172a"); px(x + 1, y + 11, 3, 4, "#0f172a");
-        px(x - 5, y + 4 + bob, 10, 7, suitCol); px(x - 2, y + 5 + bob, 4, 5, "#1e293b");
-        px(x - 7, y + 5 + bob + arm, 2, 4, "#4ade80"); px(x + 5, y + 5 + bob - arm, 2, 4, "#4ade80");
-        px(x - 5, y - 5 + bob, 10, 9, "#4ade80"); px(x - 6, y - 3 + bob, 12, 5, "#4ade80");
-        px(x - 4, y - 2 + bob, 3, 3, "#05070c"); px(x + 1, y - 2 + bob, 3, 3, "#05070c");
-        px(x - 3, y - 2 + bob, 1, 1, "#ffffff"); px(x + 2, y - 2 + bob, 1, 1, "#ffffff");
-      }
-
-      function drawWorkstation(r) {
-        px(r.x, r.y, r.w, r.h, "#0b111e");
-        px(r.x + 2, r.y + 2, r.w - 4, 14, "#131c31");
-        for (let tx = r.x + 6; tx < r.x + r.w - 6; tx += 16) { px(tx, r.y + 52, 1, r.h - 54, "#151f36"); }
-        px(r.x + 2, r.y + 52, r.w - 4, 1, "#1e2d4a");
-        ctx.fillStyle = r.color; ctx.font = "bold 7px monospace"; ctx.textAlign = "left";
-        ctx.fillText(r.id + " // " + r.name, r.x + 6, r.y + 11);
-
-        if (r.type === "recon") {
-          px(r.x + 14, r.y + 24, 34, 20, "#1e293b");
-          px(r.x + 16, r.y + 26, 14, 14, "#062c16"); px(r.x + 32, r.y + 26, 14, 14, "#062c16");
-          const blip = (tick >> 3) % 10;
-          px(r.x + 18 + blip, r.y + 30, 2, 2, "#39ff14"); px(r.x + 34, r.y + 28 + (blip % 8), 8, 1, "#39ff14");
-          px(r.x + 10, r.y + 44, 46, 5, "#334155");
-          drawPixelAlien(r.x + 66, r.y + 42, 0, "#15803d", true);
-        } else if (r.type === "synth") {
-          px(r.x + 14, r.y + 20, 26, 38, "#1e293b"); px(r.x + 17, r.y + 24, 20, 30, "#083344");
-          px(r.x + 21, r.y + (50 - ((tick >> 1) % 24)), 2, 2, "#00f0ff");
-          px(r.x + 29, r.y + (50 - (((tick + 12) >> 1) % 24)), 3, 3, "#67e8f9");
-          px(r.x + 46, r.y + 24, 18, 34, "#1e293b");
-          drawPixelAlien(r.x + 80, r.y + 42, 15, "#0369a1", true);
-        } else if (r.type === "shield") {
-          px(r.x + 12, r.y + 24, 44, 18, "#1e293b");
-          px(r.x + 14, r.y + 26, 12, 12, "#2e1065"); px(r.x + 28, r.y + 26, 12, 12, "#2e1065"); px(r.x + 42, r.y + 26, 12, 12, "#2e1065");
-          px(r.x + 10, r.y + 42, 50, 5, "#334155");
-          drawPixelAlien(r.x + 68, r.y + 42, 30, "#6b21a8", true);
-        } else if (r.type === "cargo") {
-          for (let hx = 0; hx < 5; hx++) { px(r.x + 12 + hx * 8, r.y + 58, 4, 4, hx % 2 === 0 ? r.color : "#1e293b"); }
-          if (r.active) { ctx.fillStyle = "rgba(255,176,32,0.16)"; ctx.fillRect(r.x + 14, r.y + 18, 36, 40); }
-          const crateY = r.active ? 38 + Math.floor(Math.sin(tick * 0.15) * 3) : 44;
-          px(r.x + 24, r.y + crateY, 14, 14, r.color); px(r.x + 26, r.y + crateY + 2, 10, 10, "#0b111e");
-          drawPixelAlien(r.x + 66, r.y + 42, 45, "#b45309", r.active);
-        }
-
-        ctx.fillStyle = "#94a3b8"; ctx.font = "6px monospace";
-        ctx.fillText(r.sub1, r.x + 92, r.y + 34); ctx.fillText(r.sub2, r.x + 92, r.y + 44);
-        px(r.x + 92, r.y + 52, 84, 13, "rgba(255,255,255,0.06)");
-        ctx.fillStyle = r.color; ctx.font = "bold 7px monospace";
-        ctx.fillText(r.status, r.x + 96, r.y + 61);
-        ctx.strokeStyle = r.color; ctx.lineWidth = 1; ctx.strokeRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1);
-      }
-
-      function drawBelt(x1, y1, x2, y2, col) {
-        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-        ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
-        ctx.lineDashOffset = -(tick >> 1) % 8; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
-      }
-
-      function frame() {
-        tick++;
-        const st = window.factoryState || { newCount: 0, progCount: 0, doneCount: 0, urgentCount: 0 };
-        px(0, 0, c.width, c.height, "#060912");
-        for (let bx = 0; bx < c.width; bx += 20) { px(bx, 0, 1, c.height, "#0c1322"); }
-        for (let by = 0; by < c.height; by += 20) { px(0, by, c.width, 1, "#0c1322"); }
-
-        rooms[0].sub1 = "SULLIVAN/ORANGE"; rooms[0].sub2 = "AUTO SCRAPER"; rooms[0].status = "ACTIVE SCAN";
-        rooms[1].sub1 = "$495 STD / $2,495"; rooms[1].sub2 = "HTML + PREVIEW"; rooms[1].status = "VAT READY";
-        rooms[2].sub1 = "DRIP + DUP GUARD"; rooms[2].sub2 = "SHIFT+B AIRLOCK"; rooms[2].status = "SHIELD UP";
-
-        const b4 = rooms[3]; b4.sub1 = "CLIENT_TASKS API"; b4.sub2 = "CLICK TO FILTER";
-        if (st.urgentCount > 0) { b4.color = "#ff3b5c"; b4.status = st.urgentCount + " URGENT!"; b4.active = true; }
-        else if (st.newCount > 0) { b4.color = "#ffb020"; b4.status = st.newCount + " NEW SIGNAL"; b4.active = true; }
-        else if (st.progCount > 0) { b4.color = "#00f0ff"; b4.status = st.progCount + " IN VAT"; b4.active = true; }
-        else { b4.color = "#39ff14"; b4.status = "ALL BEAMED"; b4.active = false; }
-
-        drawBelt(195, 48, 252, 78, "#39ff14"); drawBelt(338, 78, 395, 48, "#00f0ff");
-        drawBelt(195, 140, 252, 112, "#c084fc"); drawBelt(338, 112, 395, 140, b4.color);
-
-        const belts = [[195,48,252,78,"#39ff14"],[338,78,395,48,"#00f0ff"],[195,140,252,112,"#c084fc"],[338,112,395,140,b4.color]];
-        for (let i = 0; i < 4; i++) {
-          const prog = ((tick * 0.008) + i * 0.25) % 1;
-          const p = belts[i];
-          px(p[0] + (p[2] - p[0]) * prog - 3, p[1] + (p[3] - p[1]) * prog - 3, 6, 6, p[4]);
-        }
-
-        px(248, 62, 94, 66, "#0e172a"); ctx.strokeStyle = "#00f0ff"; ctx.lineWidth = 1; ctx.strokeRect(248.5, 62.5, 93, 65);
-        px(252, 66, 86, 12, "#162440"); ctx.fillStyle = "#00f0ff"; ctx.font = "bold 7px monospace"; ctx.textAlign = "center";
-        ctx.fillText("OVERLORD BRIDGE", 295, 74);
-        px(283, 84, 24, 22, "#1e293b"); drawPixelAlien(295, 94, 8, "#eab308", true); px(292, 86, 6, 2, "#facc15");
-        px(254, 112, 82, 12, "#060912"); ctx.fillStyle = "#39ff14"; ctx.font = "bold 7px monospace";
-        ctx.fillText("DONE:" + st.doneCount + " ACT:" + (st.newCount + st.progCount), 295, 120);
-
-        rooms.forEach(r => drawWorkstation(r));
-        requestAnimationFrame(frame);
-      }
-      frame();
-    })();
   </script>
 </body>
 </html>
