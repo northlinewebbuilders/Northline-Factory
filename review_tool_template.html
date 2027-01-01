@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>5-Star Review Requester • Northline Web Builders</title>
+  <title>5-Star Review Requester â€¢ Northline Web Builders</title>
   <style>
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #020617; color: #f8fafc; padding: 20px 14px; }
     .card { max-width: 440px; margin: 20px auto; background: #0f172a; border: 1px solid rgba(56,189,248,0.3); border-radius: 18px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
@@ -41,7 +41,7 @@
     const BIZ_NAME = params.get('biz') || 'Our Team';
     const REVIEW_URL = params.get('url') || 'https://g.page';
 
-    document.getElementById('biz-title').textContent = BIZ_NAME + ' • Review Tool';
+    document.getElementById('biz-title').textContent = BIZ_NAME + ' â€¢ Review Tool';
     document.getElementById('qr-img').src = 'https://qrserver.com' + encodeURIComponent(REVIEW_URL);
 
     function sendReviewSms() {
@@ -55,5 +55,22 @@
       window.location.href = 'sms:' + digits + '?&body=' + encodeURIComponent(msg);
     }
   </script>
+<script id="nl-sq-router">
+document.addEventListener('click', function(e) {
+  const el = e.target.closest('button, a, [onclick]');
+  if (!el) return;
+  const txt = (el.innerText || el.textContent || '').replace(/,/g, '');
+  if (!/tier\s*[123]/i.test(txt)) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const gbp = document.getElementById('nl-opt-gbp');
+  if (gbp && gbp.checked) window.open('https://square.link/u/J2YVjceA', '_blank');
+  if (txt.includes('4495')) { window.open('https://square.link/u/EXm2HZKn', '_blank'); return; }
+  if (txt.includes('299'))  { window.open('https://square.link/u/ldwZgVUw', '_blank'); return; }
+  if (txt.includes('2495')) { window.open('https://square.link/u/T1n86C92', '_blank'); return; }
+  if (txt.includes('129'))  { window.open('https://square.link/u/nokcY1Hg', '_blank'); return; }
+  if (txt.includes('495'))  { window.open('https://square.link/u/Ni5ahRNx', '_blank'); return; }
+}, true);
+</script>
 </body>
 </html>
