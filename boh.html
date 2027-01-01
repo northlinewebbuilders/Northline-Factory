@@ -14,7 +14,7 @@
     .lock-box h2 { font-size:1.05rem; letter-spacing:.12em; text-transform:uppercase; color:var(--plasma); margin-bottom:.4rem; }
     .lock-box p { color:var(--muted); font-size:.82rem; margin-bottom:1.1rem; }
     .lock-box input { width:100%; padding:.75rem; border-radius:8px; border:1px solid var(--border); background:#060911; color:var(--alien); text-align:center; font-size:1.2rem; letter-spacing:.35em; margin-bottom:.8rem; }
-    .btn { background:var(--plasma); color:#031018; border:none; padding:.55rem .95rem; border-radius:8px; font-weight:700; cursor:pointer; font-size:.8rem; text-decoration:none; display:inline-flex; align-items:center; gap:.4rem; }
+    .btn { background:var(--plasma); color:#031018; border:none; padding:.55rem .95rem; border-radius:8px; font-weight:700; cursor:pointer;image-rendering:pixelated; font-size:.8rem; text-decoration:none; display:inline-flex; align-items:center; gap:.4rem; }
     .btn-ghost { background:#131b2e; color:var(--text); border:1px solid var(--border); }
     .btn-ghost:hover { border-color:var(--plasma); }
     .btn-sm { padding:.38rem .72rem; font-size:.75rem; }
@@ -45,7 +45,7 @@
     .stat strong { display:block; font-size:1.55rem; margin-top:.25rem; }
     .section-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:.75rem; }
     .filters { display:flex; gap:.45rem; flex-wrap:wrap; }
-    .pill { background:var(--hull); border:1px solid var(--border); color:var(--muted); padding:.38rem .8rem; border-radius:999px; cursor:pointer; font-size:.78rem; }
+    .pill { background:var(--hull); border:1px solid var(--border); color:var(--muted); padding:.38rem .8rem; border-radius:999px; cursor:pointer;image-rendering:pixelated; font-size:.78rem; }
     .pill.active { border-color:var(--plasma); color:var(--text); }
     .tasks { display:grid; gap:.85rem; }
     .card { background:var(--hull); border:1px solid var(--border); border-radius:12px; padding:1.15rem; display:grid; gap:.6rem; }
@@ -89,7 +89,7 @@
         <div class="overlord" id="overlordStatus">OVERLORD CORE: ONLINE</div>
       </div>
       <div style="position:relative;width:100%;border-radius:12px;overflow:hidden;border:1px solid #1e2942;background:#060912;">
-        <canvas id="factoryCanvas" width="1180" height="330" style="width:100%;height:auto;display:block;cursor:pointer;"></canvas>
+        <canvas id="factoryCanvas" width="590" height="190" style="width:100%;height:auto;display:block;cursor:pointer;image-rendering:pixelated;"></canvas>
       </div>
     </section>
     <div class="grid-top">
@@ -173,104 +173,118 @@
       document.getElementById("countProg").textContent = p;
       document.getElementById("countDone").textContent = d;
       document.getElementById("countTotal").textContent = allTasks.length;
-
-      window.factoryState = { newCount: n, progCount: p, doneCount: d, urgentCount: allTasks.filter(t => t.Status !== "Done" && getPriority(t["Update Details"]) === "URGENT").length };
-    }
-
-    function setFilter(f, el) {
-      currentFilter = f;
-      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
-      el.classList.add("active"); renderTasks();
-    }
-
-    function renderTasks() {
-      const list = document.getElementById("taskList");
-      const filtered = currentFilter === "ALL" ? allTasks : allTasks.filter(t => t.Status === currentFilter);
-      if (!filtered.length) { list.innerHTML = '<div class="meta">No cargo signals in this bay.</div>'; return; }
-      list.innerHTML = filtered.slice().reverse().map(t => {
-        const badgeClass = "badge-" + String(t.Status || "New").replace(/\s+/g, "");
-        const prio = getPriority(t["Update Details"]);
-        const fileUrl = String(t["Photo / File Link"] || "");
-        const fileBtn = fileUrl.startsWith("https://")
-          ? '<a class="btn btn-ghost btn-sm" href="' + esc(fileUrl) + '" target="_blank">Inspect Cargo ↗</a>' : '';
-        return '<div class="card">' +
-          '<div class="card-top">' +
-            '<div><strong>' + esc(t["Business Name"] || "Unnamed Client") + '</strong> <span class="meta">• ' + esc(t["Task ID"] || "") + '</span></div>' +
-            '<div class="badges"><span class="badge prio-' + prio + '">' + prio + '</span><span class="badge ' + badgeClass + '">' + esc(t.Status || "New") + '</span></div>' +
-          '</div>' +
-          '<div class="meta">' + esc(t["Update Type"] || "") + ' | Bay: ' + esc(t["Page / Section"] || "General") + ' | ' + esc(t["Contact Email"] || "") + '</div>' +
-          '<div class="details">' + esc(t["Update Details"] || "") + '</div>' +
-          '<div class="actions">' + fileBtn +
-            '<button class="btn btn-ghost btn-sm" onclick="setStatus(' + t.rowNumber + ',\'In Progress\')">Move to Vat</button>' +
-            '<button class="btn btn-sm" onclick="setStatus(' + t.rowNumber + ',\'Done\')">Beam Complete</button>' +
-          '</div></div>';
-      }).join("");
-    }
-
-    async function setStatus(rowNumber, status) {
-      toast("Transmitting bay update...");
-      await fetch(API_URL, { method: "POST", body: JSON.stringify({ key: userPin, rowNumber, status }) });
-      const item = allTasks.find(t => t.rowNumber === rowNumber);
-      if (item) item.Status = status;
-      updateStats(); renderTasks(); toast("Bay status: " + status);
-    }
     window.factoryState = { newCount: 0, progCount: 0, doneCount: 0, urgentCount: 0 };
     (function initMothershipFloor() {
       const c = document.getElementById("factoryCanvas");
       if (!c) return;
       const ctx = c.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
       let tick = 0;
 
       const rooms = [
-        { id: "BAY 01", name: "LEAD ABDUCTOR", sub: "Sullivan / Orange / Rockland", x: 60,  y: 42,  w: 225, h: 105, color: "#39ff14", status: "SCANNING" },
-        { id: "BAY 02", name: "SITE SYNTHESIZER", sub: "$495 Std & $2,495+ Studio", x: 895, y: 42,  w: 225, h: 105, color: "#00f0ff", status: "READY" },
-        { id: "BAY 03", name: "WATCHDOG SHIELD", sub: "Drip Cap & Shift+B Airlock", x: 60,  y: 190, w: 225, h: 105, color: "#a855f7", status: "LOCKED" },
-        { id: "BAY 04", name: "CARGO TELEPORT", sub: "Live Client_Tasks Queue", x: 895, y: 190, w: 225, h: 105, color: "#ffb020", status: "SYNCED" }
+        { id: "BAY 01", name: "LEAD ABDUCTOR", x: 10,  y: 10,  w: 185, h: 78, color: "#39ff14", type: "recon" },
+        { id: "BAY 02", name: "SITE SYNTH",    x: 395, y: 10,  w: 185, h: 78, color: "#00f0ff", type: "synth" },
+        { id: "BAY 03", name: "WATCHDOG",      x: 10,  y: 102, w: 185, h: 78, color: "#c084fc", type: "shield" },
+        { id: "BAY 04", name: "CARGO BAY",     x: 395, y: 102, w: 185, h: 78, color: "#ffb020", type: "cargo" }
       ];
-
-      const pods = Array.from({ length: 10 }, (_, i) => ({ t: i / 10, lane: i % 2 }));
 
       c.addEventListener("click", e => {
         const rect = c.getBoundingClientRect();
         const mx = (e.clientX - rect.left) * (c.width / rect.width);
         const my = (e.clientY - rect.top) * (c.height / rect.height);
-        if (mx > 895 && my > 190) {
+        if (mx > 395 && my > 102) {
           const pills = document.querySelectorAll(".pill");
           if (pills[1]) pills[1].click();
         }
       });
 
-      function drawAlien(x, y, phase, color) {
-        const bob = Math.sin(tick * 0.1 + phase) * 3;
-        ctx.save();
-        ctx.translate(x, y + bob);
-        // Body
-        ctx.fillStyle = "#1b2838";
-        ctx.fillRect(-7, 4, 14, 12);
-        // Head
-        ctx.fillStyle = "#4ade80";
-        ctx.beginPath();
-        ctx.ellipse(0, -4, 9, 10, 0, 0, Math.PI * 2);
-        ctx.fill();
-        // Eyes
-        ctx.fillStyle = "#05070c";
-        ctx.beginPath(); ctx.ellipse(-3.5, -4, 2.5, 4, -0.25, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(3.5, -4, 2.5, 4, 0.25, 0, Math.PI * 2); ctx.fill();
-        // Antenna glow
-        ctx.strokeStyle = color; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(0, -20); ctx.stroke();
-        ctx.fillStyle = color;
-        ctx.beginPath(); ctx.arc(0, -21, 2.5, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
+      function px(x, y, w, h, col) { ctx.fillStyle = col; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
+
+      function drawPixelAlien(x, y, tickOffset, suitCol, typing) {
+        const bob = Math.floor(Math.sin((tick + tickOffset) * 0.14) * 1.4);
+        const arm = typing ? Math.floor(Math.sin((tick + tickOffset) * 0.45) * 1.6) : 0;
+        px(x - 4, y + 11, 3, 4, "#0f172a"); px(x + 1, y + 11, 3, 4, "#0f172a");
+        px(x - 5, y + 4 + bob, 10, 7, suitCol);
+        px(x - 2, y + 5 + bob, 4, 5, "#1e293b");
+        px(x - 7, y + 5 + bob + arm, 2, 4, "#4ade80");
+        px(x + 5, y + 5 + bob - arm, 2, 4, "#4ade80");
+        px(x - 5, y - 5 + bob, 10, 9, "#4ade80");
+        px(x - 6, y - 3 + bob, 12, 5, "#4ade80");
+        px(x - 3, y - 6 + bob, 6, 1, "#86efac");
+        px(x - 4, y - 2 + bob, 3, 3, "#05070c");
+        px(x + 1, y - 2 + bob, 3, 3, "#05070c");
+        px(x - 3, y - 2 + bob, 1, 1, "#ffffff");
+        px(x + 2, y - 2 + bob, 1, 1, "#ffffff");
       }
 
-      function drawConveyor(x1, y1, x2, y2, color, speed) {
-        ctx.strokeStyle = "#162038"; ctx.lineWidth = 10;
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      function drawWorkstation(r) {
+        px(r.x, r.y, r.w, r.h, "#0b111e");
+        px(r.x + 2, r.y + 2, r.w - 4, 14, "#131c31");
+        for (let tx = r.x + 6; tx < r.x + r.w - 6; tx += 16) { px(tx, r.y + 52, 1, r.h - 54, "#151f36"); }
+        px(r.x + 2, r.y + 52, r.w - 4, 1, "#1e2d4a");
+        ctx.fillStyle = r.color; ctx.font = "bold 7px monospace"; ctx.textAlign = "left";
+        ctx.fillText(r.id + " // " + r.name, r.x + 6, r.y + 11);
 
+        if (r.type === "recon") {
+          px(r.x + 14, r.y + 24, 34, 20, "#1e293b");
+          px(r.x + 16, r.y + 26, 14, 14, "#062c16");
+          px(r.x + 32, r.y + 26, 14, 14, "#062c16");
+          const blip = (tick >> 3) % 10;
+          px(r.x + 18 + blip, r.y + 30, 2, 2, "#39ff14");
+          px(r.x + 34, r.y + 28 + (blip % 8), 8, 1, "#39ff14");
+          px(r.x + 10, r.y + 44, 46, 5, "#334155");
+          px(r.x + 14, r.y + 49, 4, 14, "#1e293b"); px(r.x + 48, r.y + 49, 4, 14, "#1e293b");
+          drawPixelAlien(r.x + 66, r.y + 42, 0, "#15803d", true);
+        }
+        else if (r.type === "synth") {
+          px(r.x + 14, r.y + 20, 26, 38, "#1e293b");
+          px(r.x + 17, r.y + 24, 20, 30, "#083344");
+          const b1 = 50 - ((tick >> 1) % 24);
+          const b2 = 50 - (((tick + 12) >> 1) % 24);
+          px(r.x + 21, r.y + b1, 2, 2, "#00f0ff");
+          px(r.x + 29, r.y + b2, 3, 3, "#67e8f9");
+          px(r.x + 46, r.y + 24, 18, 34, "#1e293b");
+          for (let ly = 0; ly < 4; ly++) { px(r.x + 49, r.y + 28 + ly * 7, 12, 3, ((tick >> 3) + ly) % 2 === 0 ? "#00f0ff" : "#0f172a"); }
+          drawPixelAlien(r.x + 80, r.y + 42, 15, "#0369a1", true);
+        }
+        else if (r.type === "shield") {
+          px(r.x + 12, r.y + 24, 44, 18, "#1e293b");
+          px(r.x + 14, r.y + 26, 12, 12, "#2e1065");
+          px(r.x + 28, r.y + 26, 12, 12, "#2e1065");
+          px(r.x + 42, r.y + 26, 12, 12, "#2e1065");
+          px(r.x + 16, r.y + 30, 8, 2, "#c084fc");
+          px(r.x + 30, r.y + 28, 8, 6, "#a855f7");
+          px(r.x + 10, r.y + 42, 50, 5, "#334155");
+          drawPixelAlien(r.x + 68, r.y + 42, 30, "#6b21a8", true);
+        }
+        else if (r.type === "cargo") {
+          for (let hx = 0; hx < 5; hx++) { px(r.x + 12 + hx * 8, r.y + 58, 4, 4, hx % 2 === 0 ? r.color : "#1e293b"); }
+          if (r.active) {
+            ctx.fillStyle = r.color === "#ff3b5c" ? "rgba(255,59,92,0.18)" : "rgba(255,176,32,0.16)";
+            ctx.fillRect(r.x + 14, r.y + 18, 36, 40);
+          }
+          const crateY = r.active ? 38 + Math.floor(Math.sin(tick * 0.15) * 3) : 44;
+          px(r.x + 24, r.y + crateY, 14, 14, r.color);
+          px(r.x + 26, r.y + crateY + 2, 10, 10, "#0b111e");
+          px(r.x + 28, r.y + crateY + 5, 6, 4, r.color);
+          drawPixelAlien(r.x + 66, r.y + 42, 45, "#b45309", r.active);
+        }
+
+        ctx.fillStyle = "#94a3b8"; ctx.font = "6px monospace";
+        ctx.fillText(r.sub1, r.x + 92, r.y + 34);
+        ctx.fillText(r.sub2, r.x + 92, r.y + 44);
+        px(r.x + 92, r.y + 52, 84, 13, "rgba(255,255,255,0.06)");
+        ctx.fillStyle = r.color; ctx.font = "bold 7px monospace";
+        ctx.fillText(r.status, r.x + 96, r.y + 61);
+        ctx.strokeStyle = r.color; ctx.lineWidth = 1;
+        ctx.strokeRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1);
+      }
+      function drawBelt(x1, y1, x2, y2, col) {
+        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
         ctx.save();
-        ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.setLineDash([8, 10]);
-        ctx.lineDashOffset = -(tick * speed) % 18;
+        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+        ctx.lineDashOffset = -(tick >> 1) % 8;
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
         ctx.restore();
       }
@@ -278,82 +292,57 @@
       function frame() {
         tick++;
         const st = window.factoryState || { newCount: 0, progCount: 0, doneCount: 0, urgentCount: 0 };
-        ctx.clearRect(0, 0, c.width, c.height);
+        px(0, 0, c.width, c.height, "#060912");
 
-        // Background grid
-        ctx.strokeStyle = "rgba(30,41,66,0.35)"; ctx.lineWidth = 1;
-        for (let gx = 0; gx < c.width; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, c.height); ctx.stroke(); }
-        for (let gy = 0; gy < c.height; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(c.width, gy); ctx.stroke(); }
+        for (let bx = 0; bx < c.width; bx += 20) { px(bx, 0, 1, c.height, "#0c1322"); }
+        for (let by = 0; by < c.height; by += 20) { px(0, by, c.width, 1, "#0c1322"); }
 
-        // Dynamic Bay 04 alert color
+        rooms[0].sub1 = "SULLIVAN/ORANGE"; rooms[0].sub2 = "AUTO SCRAPER"; rooms[0].status = "ACTIVE SCAN";
+        rooms[1].sub1 = "$495 STD / $2,495"; rooms[1].sub2 = "HTML + PREVIEW"; rooms[1].status = "VAT READY";
+        rooms[2].sub1 = "DRIP + DUP GUARD"; rooms[2].sub2 = "SHIFT+B AIRLOCK"; rooms[2].status = "SHIELD UP";
+
         const b4 = rooms[3];
-        if (st.urgentCount > 0) { b4.color = "#ff3b5c"; b4.status = st.urgentCount + " URGENT!"; }
-        else if (st.newCount > 0) { b4.color = "#ffb020"; b4.status = st.newCount + " NEW SIGNAL"; }
-        else if (st.progCount > 0) { b4.color = "#00f0ff"; b4.status = st.progCount + " IN VAT"; }
-        else { b4.color = "#39ff14"; b4.status = "ALL BEAMED"; }
+        b4.sub1 = "CLIENT_TASKS API"; b4.sub2 = "CLICK TO FILTER";
+        if (st.urgentCount > 0) { b4.color = "#ff3b5c"; b4.status = st.urgentCount + " URGENT!"; b4.active = true; }
+        else if (st.newCount > 0) { b4.color = "#ffb020"; b4.status = st.newCount + " NEW SIGNAL"; b4.active = true; }
+        else if (st.progCount > 0) { b4.color = "#00f0ff"; b4.status = st.progCount + " IN VAT"; b4.active = true; }
+        else { b4.color = "#39ff14"; b4.status = "ALL BEAMED"; b4.active = false; }
 
-        // Conveyors to/from Central Overlord Core (590, 165)
-        drawConveyor(285, 95, 515, 145, "#39ff14", 0.9);
-        drawConveyor(665, 145, 895, 95, "#00f0ff", 1.1);
-        drawConveyor(285, 242, 515, 185, "#a855f7", 0.8);
-        drawConveyor(665, 185, 895, 242, b4.color, st.newCount > 0 ? 1.8 : 0.9);
+        drawBelt(195, 48, 252, 78, "#39ff14");
+        drawBelt(338, 78, 395, 48, "#00f0ff");
+        drawBelt(195, 140, 252, 112, "#c084fc");
+        drawBelt(338, 112, 395, 140, b4.color);
 
-        // Moving cargo pods
-        pods.forEach((p, idx) => {
-          p.t = (p.t + (st.newCount > 0 ? 0.0045 : 0.0025)) % 1;
-          const isLeft = idx % 2 === 0;
-          const isTop = idx < 5;
-          const sx = isLeft ? 285 : 665, sy = isTop ? (isLeft ? 95 : 145) : (isLeft ? 242 : 185);
-          const ex = isLeft ? 515 : 895, ey = isTop ? (isLeft ? 145 : 95) : (isLeft ? 185 : 242);
-          const px = sx + (ex - sx) * p.t;
-          const py = sy + (ey - sy) * p.t;
-          ctx.fillStyle = isTop ? "#00f0ff" : b4.color;
-          ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 10;
-          ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
-          ctx.shadowBlur = 0;
-        });
+        for (let i = 0; i < 4; i++) {
+          const prog = ((tick * 0.008) + i * 0.25) % 1;
+          const pts = [
+            [195, 48, 252, 78, "#39ff14"],
+            [338, 78, 395, 48, "#00f0ff"],
+            [195, 140, 252, 112, "#c084fc"],
+            [338, 112, 395, 140, b4.color]
+          ][i];
+          const cx = pts[0] + (pts[2] - pts[0]) * prog;
+          const cy = pts[1] + (pts[3] - pts[1]) * prog;
+          px(cx - 3, cy - 3, 6, 6, pts[4]);
+          px(cx - 1, cy - 1, 2, 2, "#ffffff");
+        }
 
-        // Central Overlord Mothership Core
-        const pulse = 58 + Math.sin(tick * 0.06) * 4;
-        ctx.strokeStyle = "rgba(0,240,255,0.22)"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(590, 165, pulse + 12, 0, Math.PI * 2); ctx.stroke();
+        px(248, 62, 94, 66, "#0e172a");
+        ctx.strokeStyle = "#00f0ff"; ctx.lineWidth = 1;
+        ctx.strokeRect(248.5, 62.5, 93, 65);
+        px(252, 66, 86, 12, "#162440");
+        ctx.fillStyle = "#00f0ff"; ctx.font = "bold 7px monospace"; ctx.textAlign = "center";
+        ctx.fillText("OVERLORD BRIDGE", 295, 74);
 
-        ctx.fillStyle = "#0e1628"; ctx.strokeStyle = "#00f0ff"; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.ellipse(590, 168, 76, 30, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        px(283, 84, 24, 22, "#1e293b");
+        drawPixelAlien(295, 94, 8, "#eab308", true);
+        px(292, 86, 6, 2, "#facc15");
 
-        ctx.fillStyle = "rgba(57,255,20,0.18)"; ctx.strokeStyle = "#39ff14"; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(590, 154, 34, Math.PI, 0); ctx.fill(); ctx.stroke();
+        px(254, 112, 82, 12, "#060912");
+        ctx.fillStyle = "#39ff14"; ctx.font = "bold 7px monospace";
+        ctx.fillText("DONE:" + st.doneCount + " ACT:" + (st.newCount + st.progCount), 295, 120);
 
-        ctx.fillStyle = "#e6f0ff"; ctx.font = "bold 11px Segoe UI, sans-serif"; ctx.textAlign = "center";
-        ctx.fillText("OVERLORD CORE", 590, 173);
-        ctx.fillStyle = "#39ff14"; ctx.font = "bold 10px Segoe UI, sans-serif";
-        ctx.fillText("DONE: " + st.doneCount + " | ACTIVE: " + (st.newCount + st.progCount), 590, 214);
-
-        // Draw 4 Bays + Alien Crew
-        rooms.forEach((r, i) => {
-          ctx.fillStyle = "#0c1220"; ctx.strokeStyle = r.color; ctx.lineWidth = 1.8;
-          ctx.beginPath(); ctx.roundRect(r.x, r.y, r.w, r.h, 10); ctx.fill(); ctx.stroke();
-
-          ctx.textAlign = "left";
-          ctx.fillStyle = "#7f91b5"; ctx.font = "bold 10px Segoe UI, sans-serif";
-          ctx.fillText(r.id, r.x + 12, r.y + 20);
-
-          ctx.fillStyle = "#e6f0ff"; ctx.font = "bold 13px Segoe UI, sans-serif";
-          ctx.fillText(r.name, r.x + 12, r.y + 40);
-
-          ctx.fillStyle = "#8da2c9"; ctx.font = "11px Segoe UI, sans-serif";
-          ctx.fillText(r.sub, r.x + 12, r.y + 58);
-
-          // Status pill
-          ctx.fillStyle = "rgba(255,255,255,0.06)";
-          ctx.fillRect(r.x + 12, r.y + 70, 125, 22);
-          ctx.fillStyle = r.color; ctx.font = "bold 10px Segoe UI, sans-serif";
-          ctx.fillText(r.status, r.x + 20, r.y + 84);
-
-          // Alien crew member operating station
-          drawAlien(r.x + r.w - 30, r.y + 66, i * 1.7, r.color);
-        });
-
+        rooms.forEach(r => drawWorkstation(r));
         requestAnimationFrame(frame);
       }
       frame();
@@ -361,6 +350,9 @@
   </script>
 </body>
 </html>
+
+
+
 
 
 
