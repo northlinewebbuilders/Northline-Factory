@@ -80,23 +80,22 @@
   </main>
   <div class="toast" id="toast"></div>
   <script>
-    const PIN = "2026";
+    let userPin = sessionStorage.getItem("nl_boh_pin") || "";
     const API_URL = "https://script.google.com/macros/s/AKfycbzoB9FA6y4sJXwVvrK6ImVDFdnB6ywT0ljwz00skA8xUuH8YNLr5E09qXx3VdtZaoKxSQ/exec";
     let allTasks = [];
     let currentFilter = "ALL";
 
-    if (sessionStorage.getItem("nl_boh_unlocked") === "1") {
+    if (userPin) {
       document.getElementById("lockScreen").style.display = "none";
       loadTasks();
     }
     document.getElementById("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
 
-    function unlock() {
-      if (document.getElementById("pinInput").value === PIN) {
-        sessionStorage.setItem("nl_boh_unlocked", "1");
-        document.getElementById("lockScreen").style.display = "none";
-        loadTasks();
-      } else { toast("Incorrect PIN"); }
+    async function unlock() {
+      const entered = document.getElementById("pinInput").value.trim();
+      if (!entered) { toast("Enter PIN"); return; }
+      userPin = entered;
+      await loadTasks(true);
     }
 
     function toast(msg) {
@@ -107,18 +106,23 @@
 
     function copyText(txt, label) { navigator.clipboard.writeText(txt); toast(label); }
 
-    async function loadTasks() {
+    async function loadTasks(fromUnlock = false) {
       const list = document.getElementById("taskList");
-      if (!API_URL.startsWith("http")) {
-        list.innerHTML = '<div class="card">Paste your Apps Script Web App URL into boh.html to load live Client_Tasks.</div>';
-        return;
-      }
       try {
-        const res = await fetch(API_URL);
-        allTasks = await res.json();
+        const res = await fetch(API_URL + "?key=" + encodeURIComponent(userPin));
+        const data = await res.json();
+        if (data.error === "Unauthorized") {
+          sessionStorage.removeItem("nl_boh_pin");
+          userPin = "";
+          if (fromUnlock) toast("Incorrect PIN");
+          return;
+        }
+        sessionStorage.setItem("nl_boh_pin", userPin);
+        document.getElementById("lockScreen").style.display = "none";
+        allTasks = data;
         updateStats(); renderTasks();
       } catch (err) {
-        list.innerHTML = '<div class="card">Could not fetch Client_Tasks. Verify Web App access is set to Anyone.</div>';
+        list.innerHTML = '<div class="card">Could not fetch Client_Tasks.</div>';
       }
     }
 
@@ -157,7 +161,7 @@
 
     async function setStatus(rowNumber, status) {
       toast("Updating status...");
-      await fetch(API_URL, { method: "POST", body: JSON.stringify({ rowNumber, status }) });
+      await fetch(API_URL, { method: "POST", body: JSON.stringify({ key: userPin, rowNumber, status }) });
       const item = allTasks.find(t => t.rowNumber === rowNumber);
       if (item) item.Status = status;
       updateStats(); renderTasks(); toast("Updated to " + status);
@@ -165,6 +169,7 @@
   </script>
 </body>
 </html>
+
 
 
 
