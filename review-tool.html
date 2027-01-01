@@ -97,7 +97,7 @@
       const biz = document.getElementById('bizName').value.trim() || 'Our Team';
       const url = document.getElementById('revUrl').value.trim() || 'https://google.com';
       document.getElementById('cardBiz').textContent = biz;
-      document.getElementById('qrImg').src = 'https://qrserver.com' + encodeURIComponent(url);
+      document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(url);
       document.getElementById('smsBox').textContent = `Hi! Thanks for choosing ${biz} today. If we earned 5 stars, would you tap this link to leave us a quick Google review? It takes 15 seconds and helps our local team a ton:\n${url}`;
     }
 
@@ -116,3 +116,4 @@
   </script>
 </body>
 </html>
+
