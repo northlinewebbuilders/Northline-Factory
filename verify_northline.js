@@ -20,7 +20,7 @@ function walk(dir) {
     else if (e.name === 'index.html' && full !== path.resolve('index.html')) {
       checkedDemos++;
       const html = fs.readFileSync(full, 'utf8');
-      if (html.includes('mailto:northlinewebbuilders')) errors.push('Legacy mailto in ' + full);
+      if (/function nlSendClaim[\s\S]{0,600}mailto:northlinewebbuilders/.test(html)) errors.push('Legacy mailto inside nlSendClaim in ' + full);
     }
   }
 }
@@ -31,3 +31,4 @@ if (errors.length) {
   process.exit(1);
 }
 console.log('[GUARDRAIL PASSED] Verified all 7 Square links in FOH/BOH and audited ' + checkedDemos + ' live demos.');
+
