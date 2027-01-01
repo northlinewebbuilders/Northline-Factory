@@ -59,6 +59,19 @@
       </div>
       <div class="sec-label">1. Your Business Info</div>
       <div><label>Business Name</label><input id="inName" value="Hudson Valley Timber & Build" oninput="renderPreview()" /></div>
+      <div>
+        <label>Industry / Trade Specialty</label>
+        <select id="selInd" onchange="renderPreview()">
+          <option value="timber" selected>Custom Timber, Framing & Builders</option>
+          <option value="remodel">Luxury Remodeling, Kitchens & Baths</option>
+          <option value="roofing">Architectural Roofing & Siding</option>
+          <option value="excavation">Excavation, Septic & Site Work</option>
+          <option value="hvac">HVAC, Heating & Mechanical</option>
+          <option value="electric">Electrical & Architectural Lighting</option>
+          <option value="paving">Asphalt Paving, Stone & Masonry</option>
+          <option value="tree">Tree Care, Crane & Land Clearing</option>
+        </select>
+      </div>
       <div class="grid-2">
         <div><label>Town / Service Area</label><input id="inCity" value="Monticello, NY" oninput="renderPreview()" /></div>
         <div><label>Phone Number</label><input id="inPhone" value="(845) 555-0194" oninput="renderPreview()" /></div>
@@ -94,6 +107,12 @@
             <option value="P10">Graphite & Lime</option>
             <option value="SP1">★ Studio: Champagne & Obsidian</option>
             <option value="SP2">★ Studio: Titanium & Emerald</option>
+            <option value="SP3">★ Studio: Cognac Leather & Slate</option>
+            <option value="SP4">★ Studio: Warm Limestone & Bronze</option>
+            <option value="SP5">★ Studio: Midnight Sapphire & Platinum</option>
+            <option value="SP6">★ Studio: Deep Forest & Brushed Brass</option>
+            <option value="SP7">★ Studio: Charcoal & Terracotta</option>
+            <option value="SP8">★ Studio: Alabaster & Onyx</option>
           </select>
         </div>
         <div>
@@ -103,7 +122,10 @@
             <option value="T1">Warm Alabaster + Classic</option>
             <option value="T2">Dark Studio + Contrast</option>
             <option value="T4">Soft Stone + Editorial</option>
-            <option value="ST1">★ Studio: Editorial Serif</option>
+            <option value="ST1">★ Studio: Dark Editorial Serif</option>
+            <option value="ST2">★ Studio: Ivory Gallery Serif</option>
+            <option value="ST3">★ Studio: Obsidian Architectural Sans</option>
+            <option value="ST4">★ Studio: Warm Stone Monogram</option>
           </select>
         </div>
       </div>
@@ -169,18 +191,28 @@
   <script>
     const LINKS = { '495':'https://square.link/u/Ni5ahRNx', '129':'https://square.link/u/nokcY1Hg', '995':'https://square.link/u/4Eq0Ncpq', '2495':'https://square.link/u/T1n86C92', '299':'https://square.link/u/ldwZgVUw', '4495':'https://square.link/u/EXm2HZKn' };
     const LABELS = { '495':'Launch My Website () →', '129':'Start  Down (/mo) →', '995':'Launch Local Growth () →', '2495':'Launch Studio Build (,495) →', '299':'Start Studio (/mo) →', '4495':'Launch Market Dominator (,495) →' };
+        const PHOTOS = {
+      timber:     ['https://unsplash.com'],
+      remodel:    ['https://unsplash.com'],
+      roofing:    ['https://unsplash.com'],
+      excavation: ['https://unsplash.com'],
+      hvac:       ['https://unsplash.com'],
+      electric:   ['https://unsplash.com'],
+      paving:     ['https://unsplash.com'],
+      tree:       ['https://unsplash.com']
+    };
     const PALETTES = {
       P01:{p:'#0f172a',a:'#d4af37'}, P02:{p:'#1e293b',a:'#2563eb'}, P03:{p:'#14532d',a:'#d97706'},
       P04:{p:'#18181b',a:'#dc2626'}, P05:{p:'#090d16',a:'#059669'}, P06:{p:'#172554',a:'#d97706'},
       P07:{p:'#134e4a',a:'#ea580c'}, P08:{p:'#292524',a:'#c2410c'}, P09:{p:'#0f172a',a:'#0284c7'},
-      P10:{p:'#111827',a:'#4d7c0f'}, SP1:{p:'#090b10',a:'#d4af37'}, SP2:{p:'#06201b',a:'#10b981'}
+      P10:{p:'#111827',a:'#4d7c0f'}, SP1:{p:'#090b10',a:'#d4af37'}, SP2:{p:'#06201b',a:'#10b981'}, SP3:{p:'#1c1917',a:'#b45309'}, SP4:{p:'#292524',a:'#a16207'}, SP5:{p:'#0a1128',a:'#38bdf8'}, SP6:{p:'#052e16',a:'#ca8a04'}, SP7:{p:'#18181b',a:'#c2410c'}, SP8:{p:'#111827',a:'#d4af37'}
     };
     const THEMES = {
       T1:{bg:'#faf8f5',card:'#ffffff',ink:'#1c1917',muted:'#57534e',font:'Georgia, serif'},
       T2:{bg:'#090d16',card:'#111827',ink:'#f8fafc',muted:'#94a3b8',font:'system-ui, sans-serif'},
       T3:{bg:'#f1f5f9',card:'#ffffff',ink:'#0f172a',muted:'#475569',font:'system-ui, sans-serif'},
       T4:{bg:'#f4f4f5',card:'#ffffff',ink:'#18181b',muted:'#52525b',font:'"Trebuchet MS", sans-serif'},
-      ST1:{bg:'#0b0e17',card:'#131826',ink:'#f8fafc',muted:'#94a3b8',font:'Georgia, serif'}
+      ST1:{bg:'#0b0e17',card:'#131826',ink:'#f8fafc',muted:'#94a3b8',font:'Georgia, serif'}, ST2:{bg:'#faf8f5',card:'#ffffff',ink:'#1c1917',muted:'#57534e',font:'Georgia, serif'}, ST3:{bg:'#090b10',card:'#111520',ink:'#f8fafc',muted:'#94a3b8',font:'system-ui, sans-serif'}, ST4:{bg:'#f5f3ef',card:'#ffffff',ink:'#292524',muted:'#57534e',font:'Georgia, serif'}
     };
 
     let edition = 'std';
@@ -209,8 +241,8 @@
         if (s.selectedOptions[0] && s.selectedOptions[0].hidden) s.value = fb;
       };
       filterSel('selH', v => isStu ? ['H5','H6','H7','H8'].includes(v) : ['H1','H2','H3','H4'].includes(v), isStu ? 'H5' : 'H2');
-      filterSel('selP', v => isStu ? ['SP1','SP2','P01','P05','P06'].includes(v) : !['SP1','SP2'].includes(v), isStu ? 'SP1' : 'P07');
-      filterSel('selT', v => isStu ? ['ST1','T2','T1'].includes(v) : v !== 'ST1', isStu ? 'ST1' : 'T3');
+      filterSel('selP', v => isStu ? v.startsWith('SP') : !v.startsWith('SP'), isStu ? 'SP1' : 'P07');
+      filterSel('selT', v => isStu ? v.startsWith('ST') : !v.startsWith('ST'), isStu ? 'ST1' : 'T3');
       filterSel('selPlan', v => isStu ? ['2495','299','4495'].includes(v) : ['495','129','995'].includes(v), isStu ? '2495' : '495');
       updateCheckoutBtn();
       renderPreview();
@@ -254,7 +286,7 @@
       const city = document.getElementById('inCity').value.trim() || 'Monticello, NY';
       const phone = document.getElementById('inPhone').value.trim() || '(845) 555-0100';
       const svcs = document.getElementById('inServices').value.split(',').map(x => x.trim()).filter(Boolean);
-      const h = document.getElementById('selH').value;
+      const h = document.getElementById('selH').value; const imgs = PHOTOS[document.getElementById('selInd').value] || PHOTOS.timber;
       const s = document.getElementById('selS').value;
       const pCode = document.getElementById('selP').value;
       let tCode = document.getElementById('selT').value;
@@ -314,7 +346,7 @@
           tag('div', 'max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;',
             tag('div', '', tag('span', 'font-size:12px;color:#cbd5e1;letter-spacing:.1em;text-transform:uppercase;', 'ESTABLISHED IN ' + city.toUpperCase()) + tag('h1', 'font-size:44px;margin:8px 0 0;line-height:1.08;', name)) + tag('div', '', btn)));
       } else if (h === 'H6') {
-        hero = tag('section', 'background:radial-gradient(circle at top right,' + pal.p + ',#05070c 72%);color:#f8fafc;padding:74px 28px;text-align:center;border-bottom:2px solid #d4af37;',
+        hero = tag('section', 'background:linear-gradient(rgba(5,7,12,.76),rgba(5,7,12,.86)),url(' + imgs[0] + ') center/cover;color:#f8fafc;padding:74px 28px;text-align:center;border-bottom:2px solid #d4af37;',
           tag('div', 'max-width:820px;margin:0 auto;',
             tag('div', 'color:#f3d678;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px;', 'BESPOKE ARCHITECTURAL SHOWCASE • ' + city.toUpperCase()) +
             tag('h1', 'font-family:Georgia,serif;font-size:46px;line-height:1.08;margin-bottom:16px;', name) +
@@ -334,7 +366,7 @@
           tag('div', 'color:#f3d678;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;', 'STUDIO SPECIFICATIONS') +
           tag('p', 'font-size:13.5px;color:#e2e8f0;margin-bottom:12px;', '✓ Licensed, Bonded & Insured<br>✓ Written Project Timeline<br>✓ 5.0 ★ Local Client Rating') +
           tag('strong', 'color:#f3d678;', 'Call ' + phone));
-        hero = tag('section', 'background:linear-gradient(135deg,#07090f 0%,' + pal.p + ' 100%);color:#f8fafc;padding:64px 28px;border-bottom:2px solid #d4af37;', tag('div', 'max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.25fr .9fr;gap:32px;align-items:center;', l5 + r5));
+        hero = tag('section', 'background:linear-gradient(135deg,rgba(7,9,15,.88) 0%,rgba(15,23,42,.75) 100%),url(' + imgs[0] + ') center/cover;color:#f8fafc;padding:64px 28px;border-bottom:2px solid #d4af37;', tag('div', 'max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.25fr .9fr;gap:32px;align-items:center;', l5 + r5));
       }
       const trust = tag('div', 'background:' + th.card + ';border-bottom:1px solid rgba(148,163,184,.2);padding:14px 28px;',
         tag('div', 'max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px;font-size:13px;font-weight:700;color:' + th.ink + ';',
@@ -356,9 +388,9 @@
           tag('div', 'color:#d4af37;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;', 'STUDIO PORTFOLIO SHOWCASE') +
           tag('h3', 'font-family:Georgia,serif;font-size:24px;margin-bottom:16px;', 'Featured ' + city + ' Projects') +
           tag('div', 'display:grid;grid-template-columns:repeat(3,1fr);gap:14px;',
-            tag('div', 'height:120px;border-radius:10px;background:linear-gradient(135deg,#1e293b,#0f172a);display:flex;align-items:flex-end;padding:12px;color:#fff;font-size:12px;font-weight:700;', 'Custom Build • ' + city) +
-            tag('div', 'height:120px;border-radius:10px;background:linear-gradient(135deg,#134e4a,#06201b);display:flex;align-items:flex-end;padding:12px;color:#fff;font-size:12px;font-weight:700;', 'Full Renovation • Hudson Valley') +
-            tag('div', 'height:120px;border-radius:10px;background:linear-gradient(135deg,#292524,#090b10);display:flex;align-items:flex-end;padding:12px;color:#f3d678;font-size:12px;font-weight:700;', 'Signature Craftsmanship')))) : '';
+            tag('div', 'height:175px;border-radius:10px;background:linear-gradient(to top,rgba(0,0,0,.78),transparent),url(' + imgs[0] + ') center/cover;display:flex;align-items:flex-end;padding:14px;color:#fff;font-size:12.5px;font-weight:700;', 'Signature Build • ' + city) +
+            tag('div', 'height:120px;border-radius:10px;background:linear-gradient(to top,rgba(0,0,0,.78),transparent),url(' + imgs[1] + ') center/cover;display:flex;align-items:flex-end;padding:12px;color:#fff;font-size:12px;font-weight:700;', 'Full Renovation • Hudson Valley') +
+            tag('div', 'height:120px;border-radius:10px;background:linear-gradient(to top,rgba(0,0,0,.78),transparent),url(' + imgs[2] + ') center/cover;display:flex;align-items:flex-end;padding:12px;color:#f3d678;font-size:12px;font-weight:700;', 'Signature Craftsmanship')))) : '';
 
       const towns = ['Monticello','Middletown','Liberty','Newburgh','Monroe','New City'].map(t => tag('span', 'padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);', t)).join('');
       const countySec = hasCounty ? tag('section', 'max-width:1040px;margin:0 auto 48px;padding:0 28px;',
@@ -407,3 +439,4 @@
   </script>
 </body>
 </html>
+
