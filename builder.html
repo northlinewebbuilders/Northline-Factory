@@ -61,7 +61,7 @@
       <div><label>Business Name</label><input id="inName" value="Hudson Valley Timber & Build" oninput="renderPreview()" /></div>
       <div>
         <label>Industry / Trade Specialty</label>
-        <select id="selInd" onchange="renderPreview()">
+        <select id="selInd" onchange="applyIndustryDefaults();renderPreview()">
           <option value="timber" selected>Custom Timber, Framing & Builders</option>
           <option value="remodel">Luxury Remodeling, Kitchens & Baths</option>
           <option value="roofing">Architectural Roofing & Siding</option>
@@ -181,7 +181,7 @@
         <div class="url-bar" id="urlDisplay">https://hudsonvalleytimberbuild.com</div>
         <div class="vp-btns">
           <button class="vp-btn active" onclick="setVp('100%', this)">Desktop 🖥</button>
-          <button class="vp-btn" onclick="setVp('390px', this)">Mobile 📱</button>
+          <button class="vp-btn" onclick="setVp('390px', this)">Mobile 📱</button><button class="vp-btn" id="btnFs" onclick="toggleFullStage()">Expand ⛶</button>
         </div>
       </div>
       <div class="frame-wrap"><iframe id="previewFrame"></iframe></div>
@@ -216,6 +216,33 @@
     };
 
     let edition = 'std';
+        const TRADE_SVCS = {
+      timber:     'Custom Timber Framing, Deck & Porch Builds, Full Home Remodeling',
+      remodel:    'Custom Kitchen Remodeling, Luxury Bathroom Suites, Whole-Home Renovations',
+      roofing:    'Architectural Shingle & Metal Roofs, Storm Damage Repair, Seamless Gutters',
+      excavation: 'Site Prep & Land Clearing, Septic System Installation, Foundation Excavation',
+      hvac:       'High-Efficiency Heat Pumps, 24/7 Furnace & Boiler Repair, Central Air Installation',
+      electric:   '200-Amp Panel Upgrades, Whole-Home Generators, Architectural & Landscape Lighting',
+      paving:     'Asphalt Driveway Paving, Sealcoating & Striping, Custom Stone & Masonry',
+      tree:       'Hazardous Tree Removal, Crane-Assisted Rigging, Land Clearing & Stump Grinding'
+    };
+    let userEditedSvcs = false;
+    document.getElementById('inServices').addEventListener('input', () => { userEditedSvcs = true; });
+    function applyIndustryDefaults() {
+      if (!userEditedSvcs) {
+        const ind = document.getElementById('selInd').value;
+        if (TRADE_SVCS[ind]) document.getElementById('inServices').value = TRADE_SVCS[ind];
+      }
+    }
+    let isFullStage = false;
+    function toggleFullStage() {
+      isFullStage = !isFullStage;
+      const app = document.querySelector('.app'), sb = document.querySelector('.sidebar'), btn = document.getElementById('btnFs');
+      sb.style.display = isFullStage ? 'none' : 'grid';
+      app.style.gridTemplateColumns = isFullStage ? '1fr' : '390px 1fr';
+      btn.textContent = isFullStage ? 'Edit Controls ✎' : 'Expand ⛶';
+      btn.classList.toggle('active', isFullStage);
+    }
     function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2400); }
     function updateCheckoutBtn() { document.getElementById('btnCheckout').textContent = LABELS[document.getElementById('selPlan').value]; }
     function launchCheckout() {
@@ -439,5 +466,6 @@
   </script>
 </body>
 </html>
+
 
 
