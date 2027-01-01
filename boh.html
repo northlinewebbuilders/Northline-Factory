@@ -87,6 +87,21 @@
     .action-stack { display: grid; gap: .5rem; }
     .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
     .toast { position: fixed; bottom: 1rem; right: 1rem; background: var(--pane); border: 1px solid var(--border-hi); color: var(--text); padding: .55rem .95rem; border-radius: 7px; font-size: .76rem; display: none; z-index: 1000; }
+      body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.10), transparent 42%);
+    }
+    .shell { position: relative; z-index: 1; }
+    .rail, .inspector, .stream-head {
+      background: rgba(14, 18, 28, 0.68) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    .stream { background: rgba(8, 10, 16, 0.45) !important; border-color: rgba(255, 255, 255, 0.08) !important; }
+    .meta-cell, .brief-box, .clock-box { background: rgba(255, 255, 255, 0.035) !important; border-color: rgba(255, 255, 255, 0.08) !important; }
   </style>
 </head>
 <body>
@@ -316,3 +331,4 @@
   </script>
 </body>
 </html>
+

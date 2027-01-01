@@ -3,325 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NORTHLINE // UFO DROP ZONE</title>
+  <title>Northline Web Builders // Studio Workbench</title>
   <style>
+    :root {
+      --bg: #06080d;
+      --glass: rgba(14, 18, 28, 0.68);
+      --glass-hi: rgba(22, 28, 43, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(56, 189, 248, 0.35);
+      --text: #f1f5f9;
+      --muted: #8894ab;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(ellipse at top, #0f172a 0%, #020617 75%);
-      color: #f8fafc; min-height: 100vh; overflow-x: hidden;
+    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.12), transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.06), transparent 55%);
     }
-        .stars {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-image:
-        radial-gradient(1px 1px at 8% 12%, #fff 100%, transparent),
-        radial-gradient(1px 1px at 19% 34%, #e2e8f0 100%, transparent),
-        radial-gradient(1.5px 1.5px at 27% 8%, #a5f3fc 100%, transparent),
-        radial-gradient(1px 1px at 36% 48%, #fff 100%, transparent),
-        radial-gradient(1.5px 1.5px at 44% 19%, #fde68a 100%, transparent),
-        radial-gradient(1px 1px at 53% 62%, #fff 100%, transparent),
-        radial-gradient(1px 1px at 61% 14%, #6ee7b7 100%, transparent),
-        radial-gradient(1.5px 1.5px at 69% 41%, #fff 100%, transparent),
-        radial-gradient(1px 1px at 77% 78%, #bae6fd 100%, transparent),
-        radial-gradient(1.5px 1.5px at 85% 23%, #fff 100%, transparent),
-        radial-gradient(1px 1px at 92% 55%, #fde68a 100%, transparent),
-        radial-gradient(1px 1px at 14% 82%, #6ee7b7 100%, transparent),
-        radial-gradient(1px 1px at 48% 88%, #fff 100%, transparent),
-        radial-gradient(1.5px 1.5px at 81% 91%, #a5f3fc 100%, transparent);
-      background-size: 220px 220px;
-      opacity: 0.9;
-      animation: twinkle 5s ease-in-out infinite alternate;
+
+    /* 3-Pane Glass Shell */
+    .shell { position: relative; z-index: 1; display: grid; grid-template-columns: 260px 1fr 430px; height: 100vh; }
+    @media (max-width: 1040px) {
+      html, body { overflow: auto; }
+      .shell { grid-template-columns: 1fr; height: auto; }
     }
-    @keyframes twinkle { 0% { opacity: 0.72; } 100% { opacity: 1; } }
-    .sky-stage {
-      position: relative; z-index: 2; text-align: center;
-      padding: 26px 16px 18px; border-bottom: 1px solid rgba(52, 211, 153, 0.2);
-      background: linear-gradient(180deg, rgba(16,185,129,0.08) 0%, transparent 100%);
+
+    /* Left Glass Rail */
+    .rail {
+      background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; padding: 1.15rem; overflow-y: auto;
     }
-    .ufo-wrap { display: inline-block; animation: hoverUfo 3.6s ease-in-out infinite; }
-    @keyframes hoverUfo { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-9px) rotate(1.5deg); } }
-    .beam {
-      width: 110px; height: 48px; margin: -6px auto 4px;
-      background: linear-gradient(180deg, rgba(52,211,153,0.45) 0%, transparent 100%);
-      clip-path: polygon(28% 0%, 72% 0%, 100% 100%, 0% 100%);
+    .brand { display: flex; align-items: center; justify-content: space-between; padding-bottom: .9rem; border-bottom: 1px solid var(--border); }
+    .brand-left { display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: .88rem; letter-spacing: .02em; }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .sfx-btn { background: rgba(255,255,255,.05); border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: .64rem; padding: .22rem .48rem; border-radius: 5px; cursor: pointer; }
+
+    .search-wrap { margin: .9rem 0; }
+    .search-wrap input {
+      width: 100%; background: rgba(6, 8, 13, 0.65); border: 1px solid var(--border); color: var(--text);
+      padding: .55rem .75rem; border-radius: 8px; font-size: .78rem; outline: none;
     }
-    .hud-title { font-size: 20px; font-weight: 900; letter-spacing: 0.04em; }
-    .hud-title span { color: #34d399; }
-    .hud-bar { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-    .pill {
-      background: rgba(16,185,129,0.14); border: 1px solid rgba(52,211,153,0.4);
-      color: #6ee7b7; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 999px;
+    .search-wrap input:focus { border-color: var(--border-hi); }
+
+    .nav-label { font-family: var(--mono); font-size: .64rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin: .6rem 0 .35rem .45rem; }
+    .nav-group { display: grid; gap: .25rem; margin-bottom: 1rem; }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; color: var(--muted); padding: .48rem .65rem;
+      border-radius: 8px; font-size: .79rem; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left;
     }
-    .tab-btn {
-      background: rgba(30, 41, 59, 0.55); border: 1px solid #334155; color: #cbd5e1;
-      font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    .nav-btn:hover { background: rgba(255,255,255,.04); color: var(--text); }
+    .nav-btn.active { background: var(--glass-hi); border-color: var(--border-hi); color: var(--text); box-shadow: 0 4px 20px rgba(0,0,0,.25); }
+    .cnt { font-family: var(--mono); font-size: .68rem; background: rgba(0,0,0,.35); padding: .1rem .42rem; border-radius: 4px; color: var(--muted); }
+
+    .tier-card {
+      background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 9px; padding: .7rem .8rem; font-size: .74rem; line-height: 1.45; color: var(--muted);
     }
-    .tab-btn.active { background: #34d399; color: #020617; border-color: #34d399; }
-    .grid {
-      position: relative; z-index: 2; max-width: 1180px; margin: 0 auto;
-      padding: 22px 16px 64px; display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px;
+    .tier-card strong { color: var(--text); display: block; font-size: .76rem; margin-bottom: .2rem; }
+
+    /* Center Stream */
+    .stream { display: flex; flex-direction: column; border-right: 1px solid var(--border); height: 100vh; overflow: hidden; background: rgba(8, 10, 16, 0.45); }
+    .stream-head {
+      padding: .95rem 1.25rem; border-bottom: 1px solid var(--border); background: var(--glass);
+      backdrop-filter: blur(16px); display: flex; justify-content: space-between; align-items: center; gap: .75rem;
     }
-        .crate {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-    .crate:hover {
-      transform: translateY(-4px);
-      border-color: rgba(52, 211, 153, 0.55);
+    .stream-head h1 { font-size: .9rem; font-weight: 600; }
+    .kbd-hint { font-family: var(--mono); font-size: .68rem; color: var(--muted); }
+    .stream-list { flex: 1; overflow-y: auto; }
+    .row { padding: .85rem 1.25rem; border-bottom: 1px solid var(--border); cursor: pointer; display: grid; gap: .32rem; transition: background .12s; }
+    .row:hover { background: rgba(255,255,255,.035); }
+    .row.selected { background: rgba(56, 189, 248, 0.09); box-shadow: inset 3px 0 0 var(--accent); }
+    .row.sent { opacity: .62; }
+    .row-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+    .row-biz { font-size: .88rem; font-weight: 600; display: flex; align-items: center; gap: .5rem; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .dot.ht { background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+    .row-sub { font-size: .75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge { font-family: var(--mono); font-size: .63rem; font-weight: 600; padding: .14rem .45rem; border-radius: 4px; text-transform: uppercase; }
+    .b-ht { background: rgba(168,85,247,.18); color: #d8b4fe; border: 1px solid rgba(168,85,247,.3); }
+    .b-std { background: rgba(56,189,248,.14); color: var(--accent); }
+    .b-sent { background: rgba(16,185,129,.16); color: var(--emerald); }
+
+    /* Right Glass Preview Inspector */
+    .inspector {
+      background: var(--glass); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      display: flex; flex-direction: column; height: 100vh; overflow-y: auto; padding: 1.25rem;
     }
-    .crate.sent { border-color: rgba(148, 163, 184, 0.35); }
-    .thumb-wrap { position: relative; aspect-ratio: 16/10; background: transparent; overflow: hidden; display: block; }
-    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 1 !important; }
-    .dna-tag {
-      position: absolute; top: 10px; left: 10px; background: rgba(2,6,23,0.85);
-      border: 1px solid rgba(52,211,153,0.4); color: #6ee7b7; font-size: 10px;
-      font-weight: 800; padding: 4px 9px; border-radius: 999px;
+    .insp-empty { margin: auto; text-align: center; color: var(--muted); font-size: .82rem; }
+    .preview-frame {
+      width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-hi);
+      background: #05070c; margin-bottom: 1rem; position: relative; box-shadow: 0 12px 32px rgba(0,0,0,.45);
     }
-    .qa-tag {
-      position: absolute; top: 10px; right: 10px; background: #10b981;
-      color: #020617; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
-    }
-    .crate.sent .qa-tag { background: #64748b; color: #fff; }
-    .crate-body { padding: 16px; background: transparent; }
-    .meta { font-size: 11px; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.06em; }
-    .biz { font-size: 18px; font-weight: 800; color: #fff; margin: 4px 0; }
-    .contact { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
-    .row-main { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .row-sub { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .preview-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .insp-title { font-size: 1.12rem; font-weight: 700; margin-bottom: .35rem; }
+    .insp-tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .9rem; }
+    .insp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-bottom: .95rem; }
+    .meta-cell { background: rgba(255,255,255,.035); border: 1px solid var(--border); border-radius: 8px; padding: .5rem .68rem; }
+    .meta-cell small { display: block; font-size: .63rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .meta-cell span { font-size: .77rem; font-weight: 500; word-break: break-word; }
+    .pitch-box { background: rgba(6, 8, 13, 0.65); border: 1px solid var(--border); border-radius: 8px; padding: .8rem; font-size: .79rem; line-height: 1.5; color: #cbd5e1; white-space: pre-wrap; margin-bottom: 1rem; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 12px; padding: 11px 8px; border-radius: 10px;
-      text-decoration: none; cursor: pointer; border: none;
+      background: var(--text); color: #05070c; border: none; padding: .52rem .85rem; border-radius: 8px;
+      font-size: .78rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
     }
-    .btn-open { background: linear-gradient(135deg, #10b981, #059669); color: #020617; }
-    .btn-mail { background: #f59e0b; color: #020617; }
-    .btn-sms { background: #0284c7; color: #fff; }
-    .btn-ghost { background: rgba(30, 41, 59, 0.55); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.14); color: #f8fafc; }
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
-      background: #10b981; color: #020617; font-weight: 900; font-size: 13px;
-      padding: 12px 22px; border-radius: 999px; transition: transform 0.3s ease; z-index: 50;
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-    .meteor {
-      position: fixed; width: 90px; height: 2px; pointer-events: none; z-index: 1;
-      background: linear-gradient(90deg, #6ee7b7, transparent);
-      opacity: 0; animation: shoot 7s linear infinite;
-    }
-    @keyframes shoot {
-      0% { transform: translate(110vw, 10vh) rotate(-25deg); opacity: 0; }
-      5% { opacity: 0.9; }
-      18% { transform: translate(-20vw, 55vh) rotate(-25deg); opacity: 0; }
-      100% { opacity: 0; }
-    }
-    .ufo-patrol { display: inline-block; animation: patrol 9s ease-in-out infinite; cursor: pointer; }
-    @keyframes patrol { 0%, 100% { transform: translateX(-28px); } 50% { transform: translateX(28px); } }
-    .ufo-flash .beam { background: linear-gradient(180deg, rgba(251,191,36,0.85) 0%, transparent 100%) !important; transform: scaleX(1.35); transition: all .2s; }
-    .crate.beaming {
-      animation: beamUp 0.55s ease-in forwards !important;
-      box-shadow: 0 0 35px rgba(52, 211, 153, 0.85) !important;
-    }
-    @keyframes beamUp {
-      0% { transform: scale(1); }
-      45% { transform: translateY(-18px) scale(1.03); filter: brightness(1.4); }
-      100% { transform: translateY(0) scale(1); }
-    }
+    .btn-glass { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--border); }
+    .btn-glass:hover { border-color: var(--border-hi); background: rgba(255,255,255,.1); }
+    .btn-accent { background: var(--accent); color: #041019; }
+    .action-stack { display: grid; gap: .5rem; }
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .toast { position: fixed; bottom: 1rem; right: 1rem; background: var(--glass-hi); backdrop-filter: blur(14px); border: 1px solid var(--border-hi); color: var(--text); padding: .55rem .95rem; border-radius: 8px; font-size: .76rem; display: none; z-index: 1000; }
   </style>
 </head>
 <body>
-  <div class="stars"></div><div class="meteor"></div><div class="meteor" style="animation-delay:3.4s;top:18%;"></div>
-  <div class="sky-stage">
-    <div class="ufo-patrol" id="ufo" onclick="zapUfo()"><div class="ufo-wrap">
-      <svg width="110" height="48" viewBox="0 0 120 54" fill="none">
-        <ellipse cx="60" cy="22" rx="24" ry="14" fill="#38bdf8" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="2"/>
-        <ellipse cx="60" cy="30" rx="54" ry="14" fill="#1e293b" stroke="#34d399" stroke-width="2.5"/>
-        <circle cx="34" cy="30" r="3" fill="#fbbf24"/><circle cx="60" cy="33" r="3" fill="#34d399"/><circle cx="86" cy="30" r="3" fill="#fbbf24"/>
-      </svg>
-      <div class="beam"></div>
-    </div>
-    <div class="hud-title">NORTHLINE <span>//</span> DROP ZONE</div>
-    <div class="hud-bar">
-      <span id="badge" class="pill">Scanning...</span>
-      <button class="tab-btn active" onclick="setFilter('all', this)">All</button>
-      <button class="tab-btn" onclick="setFilter('ready', this)">Ready</button>
-      <button class="tab-btn" onclick="setFilter('sent', this)">Pitched</button><button class="tab-btn" onclick="toggleSfx(this)">SFX: ON</button>
-    </div>
-    <div style="max-width:440px;margin:14px auto 0;padding:0 16px;">
-      <input id="search" type="search" oninput="render()" placeholder="Search business, trade, or town (e.g. Monticello)..."
-        style="width:100%;padding:11px 16px;border-radius:999px;border:1px solid #334155;background:rgba(15,23,42,.9);color:#f8fafc;font-size:13px;outline:none;" />
-    </div>
+  <div class="shell">
+    <aside class="rail">
+      <div>
+        <div class="brand">
+          <div class="brand-left"><span class="pulse"></span> NORTHLINE STUDIO</div>
+          <button class="sfx-btn" id="sfxBtn" onclick="toggleSfx(this)">SFX: ON</button>
+        </div>
+
+        <div class="search-wrap">
+          <input id="search" type="search" oninput="renderStream()" placeholder="Search business, trade, town..." />
+        </div>
+
+        <div class="nav-label">Demo Pipeline</div>
+        <div class="nav-group">
+          <button class="nav-btn active" onclick="setFilter('all',this)">All Builds <span class="cnt" id="cAll">0</span></button>
+          <button class="nav-btn" onclick="setFilter('high_ticket',this)">High-Ticket ($2,495+) <span class="cnt" id="cHt">0</span></button>
+          <button class="nav-btn" onclick="setFilter('unsent',this)">Ready to Pitch <span class="cnt" id="cUnsent">0</span></button>
+          <button class="nav-btn" onclick="setFilter('sent',this)">Pitched / Sent <span class="cnt" id="cSent">0</span></button>
+        </div>
+
+        <div class="nav-label">Studio Tiers</div>
+        <div class="tier-card">
+          <strong>Standard Trade • $495</strong>
+          or $0 down + $129/mo<br/><br/>
+          <strong>High-Ticket Studio • $2,495+</strong>
+          or $0 down + $299/mo • $4,495 Dominator • +$250 GBP Review Tool
+        </div>
+      </div>
+
+      <div style="font-family:var(--mono);font-size:.66rem;color:var(--muted);text-align:center;padding-top:.75rem;border-top:1px solid var(--border);">
+        HUDSON VALLEY • CATSKILLS
+      </div>
+    </aside>
+
+    <section class="stream">
+      <div class="stream-head">
+        <h1 id="viewTitle">All Builds</h1>
+        <span class="kbd-hint">↑ / ↓ or J / K to browse</span>
+      </div>
+      <div class="stream-list" id="streamList"></div>
+    </section>
+
+    <aside class="inspector" id="inspectorPane">
+      <div class="insp-empty">Loading manifest.json...</div>
+    </aside>
   </div>
-  <main id="grid" class="grid"></main>
-  <div id="toast" class="toast">Copied!</div>
-  <script>
-    let sfxOn = localStorage.getItem('nl_sfx') !== 'off';
-    function blip(freq = 520, endFreq = 880, dur = 0.18) {
-      if (!sfxOn) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + dur);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + dur);
-      } catch (e) {}
-    }
-    function toggleSfx(btn) {
-      sfxOn = !sfxOn; localStorage.setItem('nl_sfx', sfxOn ? 'on' : 'off');
-      btn.textContent = sfxOn ? 'SFX: ON' : 'SFX: OFF';
-      if (sfxOn) blip(440, 880, 0.15);
-    }
-    function zapUfo() {
-      const u = document.getElementById('ufo');
-      u.classList.add('ufo-flash'); blip(320, 960, 0.25);
-      showToast('Tractor beam calibrated!');
-      setTimeout(() => u.classList.remove('ufo-flash'), 400);
-    }
-    let allItems = [], filter = 'all';
-    const getSent = () => JSON.parse(localStorage.getItem('nl_sent') || '{}');
-    function showToast(m) {
-      const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2200);
-    }
-    function setFilter(f, btn) {
-      filter = f;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      render();
-    }
-    function toggleSent(slug, silent = false) {
-      const s = getSent();
-      if (s[slug] && !silent) delete s[slug]; else s[slug] = true;
-      localStorage.setItem('nl_sent', JSON.stringify(s)); zapUfo();
-      render();
-    }
-    async function shareImage(i) {
-      const x = allItems[i];
-      const txt = `Hi ${x.business_name} team — I put together a quick homepage concept for your business in ${x.city}. No pressure at all, just wanted to show you what a modern mobile-ready refresh could look like! (Live interactive version available if you want to check it out.)`;
-      try { await navigator.clipboard.writeText(txt); } catch (e) {}
-      try {
-        const res = await fetch(x.preview_png + '?t=' + Date.now());
-        const blob = await res.blob();
-        const file = new File([blob], `${x.slug}.png`, { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          toggleSent(x.slug, true);
-          await navigator.share({ files: [file], title: x.business_name, text: txt });
-          return;
-        }
-      } catch (e) {}
-      window.open(x.preview_png, '_blank');
-      showToast('Image opened + pitch copied!');
-    }
-    function copyPhone(p) {
-      navigator.clipboard.writeText(p);
-      showToast('Phone copied: ' + p);
-    }
-    function getPitch(x) {
-  if (pType === 'high_ticket') {
-    return `Hey ${x.business_name}, I'm local here in the 845—I looked at your current online setup (${x.audit_reason || 'mobile conversion gap'}) and mocked up a high-converting site built specifically to capture more ${x.city} estimate requests: ${x.live_url}\n\nOne extra booked job covers it many times over—take a look on your phone and let me know if you want to hop on a 2-minute call.`;
-  }
-  const digits = (x.phone || '').replace(/\D/g, '');
-  const isHTTrade = x.pitch_type === "high_ticket" || /high-ticket|builder|excavat|septic|roof|hvac|paving|asphalt|tree|crane|well|solar|foundation/i.test(`${x.business_name} ${x.category}`); const pType = isHTTrade ? "high_ticket" : (x.pitch_type || (!digits ? "no_phone" : "no_site"));
-  if (pType === 'social_only') {
-    return `Hey ${x.business_name}, I'm local here in the 845—saw your work in ${x.city} and built a clean, mobile-ready website preview for you so you aren't relying only on Facebook/word-of-mouth: ${x.live_url}\n\nTake a quick look on your phone and let me know what you think.`;
-  }
-  if (pType === 'no_phone') {
-    return `Hey ${x.business_name}—I'm local in the Catskills and built this free preview site for you so customers searching in ${x.city} can find you easily: ${x.live_url}\n\nWant me to hook this up to a .com for you?`;
-  }
-  return `Hey ${x.business_name}, I'm local here in Sullivan County and noticed you didn't have a website up yet. I went ahead and mocked up a fast, mobile-ready site for your business so you can see how it looks: ${x.live_url}\n\nZero pressure—if you like it and want me to put it live on your own domain, just text me back or tap "Claim This Site" at the bottom.`;
-}
 
-function getBestTime(x) {
-  if (x.opening_hours) {
-    const m = x.opening_hours.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
-    if (m) {
-      let hr = parseInt(m[3], 10);
-      const ampm = hr >= 12 ? 'PM' : 'AM';
-      if (hr > 12) hr -= 12;
-      if (hr === 0) hr = 12;
-      return `Best: ${hr}:${m[4]} ${ampm} (post-close) • ${x.opening_hours}`;
-    }
-    return `Hours: ${x.opening_hours}`;
-  }
-  const cat = (x.category || '').toLowerCase();
-  if (/plumb|hvac|heat|electr|auto|transm/.test(cat)) {
-    return 'Best Window: 7:30–8:30 AM or 5:30–7:00 PM';
-  }
-  return 'Best Window: 4:30–6:30 PM (after jobsite wrap-up)';
-}
-
-function copyPitch(i) {
-  const x = allItems[i];
-  const txt = getPitch(x);
-  navigator.clipboard.writeText(txt);
-  showToast('Smart pitch copied for ' + x.business_name);
-}
-    function render() {
-      const sent = getSent();
-      const sentCount = allItems.filter(x => sent[x.slug]).length;
-      document.getElementById('badge').textContent = `${allItems.length - sentCount} Ready • ${sentCount} Pitched`;
-      const q = (document.getElementById("search")?.value || "").toLowerCase().trim(); const visible = allItems.filter(x => (filter === "all" ? true : filter === "sent" ? sent[x.slug] : !sent[x.slug]) && (!q || `${x.business_name} ${x.category} ${x.city} ${x.phone}`.toLowerCase().includes(q)));
-      document.getElementById('grid').innerHTML = visible.map(x => {
-        const idx = allItems.indexOf(x);
-        const isSent = !!sent[x.slug];
-        const pitch = `Hi ${x.business_name} team, I built a fast website preview for your business in ${x.city}: ${x.live_url} — Let me know if you'd like to claim it!`;
-        const digits = (x.phone || '').replace(/\D/g, '');
-        const mailUrl = `mailto:${x.email || ''}?subject=${encodeURIComponent('Website Preview for ' + x.business_name)}&body=${encodeURIComponent(pitch)}`;
-        const smsUrl = `sms:${digits}?&body=${encodeURIComponent(pitch)}`;
-        return `
-        <div class="crate ${isSent ? 'sent' : ''}">
-          <a href="${x.live_url}" target="_blank" class="thumb-wrap">
-            <img src="${x.preview_png}?t=${Date.now()}" alt="${x.business_name}" />
-            <span class="dna-tag">${x.template || 'CUSTOM'}</span>
-            <span class="qa-tag">${isSent ? 'PITCHED ✓' : 'LANDED'}</span>
-          </a>
-          <div class="crate-body">
-            ${(x.pitch_type === "high_ticket" || /high-ticket|builder|excavat|septic|roof|hvac|paving|asphalt|tree|crane|well|solar|foundation/i.test(`${x.business_name} ${x.category}`)) ? `<div style="margin-bottom:6px;"><span style="display:inline-block;background:linear-gradient(90deg,#f59e0b,#d97706);color:#020617;font-size:10px;font-weight:900;letter-spacing:0.08em;padding:3px 9px;border-radius:99px;">&#128142; HIGH-TICKET TARGET</span></div>` : ""}<div class="meta">${x.pitch_type === 'high_ticket' ? '<span style="color:#fbbf24;font-weight:800;">💎 HIGH-TICKET</span> &bull; ' : ''}${x.category} &bull; ${x.city} &bull; <a href="https://google.com{encodeURIComponent(x.business_name + ' ' + x.city + ' reviews')}" target="_blank" style="color:#38bdf8;text-decoration:none;">Reviews ↗</a></div><div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">⏰ ${getBestTime(x)}</div>
-            <div class="biz">${x.business_name}</div>
-            <div class="contact"><span onclick="copyPhone('${x.phone}')" style="color:#38bdf8;font-weight:700;cursor:pointer;text-decoration:underline;">${x.phone}</span> &bull; ${x.email || 'No email'}</div>
-            <div class="row-main">
-              <a href="${x.live_url}" target="_blank" class="btn btn-open">Inspect Site</a>
-              <button onclick="shareImage(${idx})" class="btn btn-mail">Share Image</button>
-            </div>
-            <div class="row-sub">
-              ${digits ? `<a href="${smsUrl}" onclick="toggleSent('${x.slug}', true)" class="btn btn-sms">1-Tap Text</a>` : (x.email ? `<a href="${mailUrl}" onclick="toggleSent('${x.slug}', true)" class="btn btn-sms">1-Tap Email</a>` : `<button onclick="copyPitch(${idx});toggleSent('${x.slug}', true)" class="btn btn-sms">Copy DM</button>`)}
-              <button class="btn btn-ghost" onclick="copyPitch(${idx})">Copy</button>
-              <button class="btn btn-ghost" onclick="toggleSent('${x.slug}')">${isSent ? 'Undo' : 'Mark Sent'}</button>
-            </div>
-          </div>
-        </div>`;
-      }).join('');
-    }
-    fetch('./manifest.json?t=' + Date.now()).then(r => r.json()).then(d => { allItems = d.slice().reverse(); render(); });
-  </script>
-
-<script>document.addEventListener("keydown",e=>{if(e.shiftKey&&(e.key==="B"||e.key==="b")&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName))location.href="boh.html";});</script>
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  <div class="toast" id="toast"></div>
