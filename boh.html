@@ -4,147 +4,154 @@
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Northline // Studio Operations</title>
+  <title>Northline // Studio Workbench</title>
   <style>
     :root {
-      --bg: #08090c; --surface: #0f1218; --surface-2: #151922;
-      --border: #222733; --border-hi: #323a4c; --text: #f1f5f9;
-      --muted: #8b95a8; --accent: #38bdf8; --emerald: #10b981;
+      --bg: #07080b; --rail: #0c0e14; --pane: #10131b; --hover: #161b26;
+      --border: #1e2433; --border-hi: #2e374d; --text: #f1f5f9;
+      --muted: #7c879e; --accent: #38bdf8; --emerald: #10b981;
       --amber: #f59e0b; --rose: #f43f5e;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; }
-    .lock { position: fixed; inset: 0; background: rgba(8,9,12,.96); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; z-index: 999; }
-    .lock-card { background: var(--surface); border: 1px solid var(--border-hi); border-radius: 14px; padding: 2rem; width: 340px; box-shadow: 0 24px 60px rgba(0,0,0,.65); }
-    .lock-tag { font-family: var(--mono); font-size: .7rem; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; margin-bottom: .5rem; }
-    .lock-card h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: .35rem; }
-    .lock-card p { font-size: .82rem; color: var(--muted); margin-bottom: 1.25rem; }
-    .lock-card input { width: 100%; background: var(--bg); border: 1px solid var(--border-hi); color: var(--text); font-family: var(--mono); font-size: 1.25rem; letter-spacing: .3em; text-align: center; padding: .75rem; border-radius: 8px; margin-bottom: .85rem; outline: none; }
-    .lock-card input:focus { border-color: var(--accent); }
-    .btn { background: var(--text); color: var(--bg); border: none; padding: .52rem .9rem; border-radius: 7px; font-size: .78rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; }
-    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; }
+
+    .lock { position: fixed; inset: 0; background: rgba(7,8,11,.97); backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; z-index: 999; }
+    .lock-card { background: var(--pane); border: 1px solid var(--border-hi); border-radius: 12px; padding: 2rem; width: 330px; }
+    .lock-tag { font-family: var(--mono); font-size: .68rem; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; margin-bottom: .4rem; }
+    .lock-card h2 { font-size: 1.1rem; margin-bottom: .3rem; }
+    .lock-card p { font-size: .8rem; color: var(--muted); margin-bottom: 1.15rem; }
+    .lock-card input { width: 100%; background: var(--bg); border: 1px solid var(--border-hi); color: var(--text); font-family: var(--mono); font-size: 1.25rem; letter-spacing: .3em; text-align: center; padding: .7rem; border-radius: 7px; margin-bottom: .8rem; outline: none; }
+
+    /* 3-Pane Full Viewport Grid */
+    .shell { display: grid; grid-template-columns: 250px 1fr 400px; height: 100vh; }
+    @media (max-width: 980px) {
+      html, body { overflow: auto; }
+      .shell { grid-template-columns: 1fr; height: auto; }
+    }
+
+    /* Left Rail */
+    .rail { background: var(--rail); border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; padding: 1.15rem; }
+    .brand { display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: .88rem; letter-spacing: .02em; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .clock-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: .65rem .8rem; margin: .9rem 0; }
+    .clock-box small { display: block; font-family: var(--mono); font-size: .64rem; color: var(--muted); letter-spacing: .08em; }
+    .clock-box strong { font-family: var(--mono); font-size: .92rem; color: var(--accent); }
+
+    .nav-group { display: grid; gap: .25rem; margin-bottom: 1.25rem; }
+    .nav-label { font-family: var(--mono); font-size: .64rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin: .5rem 0 .35rem .5rem; }
+    .nav-btn { background: transparent; border: 1px solid transparent; color: var(--muted); padding: .5rem .65rem; border-radius: 7px; font-size: .8rem; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left; text-decoration: none; }
+    .nav-btn:hover { background: var(--hover); color: var(--text); }
+    .nav-btn.active { background: var(--pane); border-color: var(--border-hi); color: var(--text); }
+    .cnt { font-family: var(--mono); font-size: .7rem; background: var(--bg); padding: .1rem .42rem; border-radius: 4px; color: var(--muted); }
+    .cnt.crit { background: rgba(244,63,94,.18); color: var(--rose); }
+    .cnt.warn { background: rgba(245,158,11,.18); color: var(--amber); }
+
+    /* Center Stream */
+    .stream { display: flex; flex-direction: column; border-right: 1px solid var(--border); height: 100vh; overflow: hidden; }
+    .stream-head { padding: .95rem 1.25rem; border-bottom: 1px solid var(--border); background: var(--pane); display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+    .stream-head h1 { font-size: .92rem; font-weight: 600; }
+    .kbd-hint { font-family: var(--mono); font-size: .68rem; color: var(--muted); }
+    .stream-list { flex: 1; overflow-y: auto; }
+    .row { padding: .85rem 1.25rem; border-bottom: 1px solid var(--border); cursor: pointer; display: grid; gap: .32rem; transition: background .12s; }
+    .row:hover { background: var(--hover); }
+    .row.selected { background: #141a26; box-shadow: inset 3px 0 0 var(--accent); }
+    .row.done { opacity: .58; }
+    .row-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+    .row-biz { font-size: .88rem; font-weight: 600; display: flex; align-items: center; gap: .5rem; }
+    .pdot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .pdot.URGENT { background: var(--rose); box-shadow: 0 0 8px var(--rose); }
+    .pdot.LOW { background: var(--muted); }
+    .row-sub { font-size: .76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge { font-family: var(--mono); font-size: .64rem; font-weight: 600; padding: .14rem .45rem; border-radius: 4px; text-transform: uppercase; }
+    .b-New { background: rgba(56,189,248,.15); color: var(--accent); }
+    .b-InProgress { background: rgba(245,158,11,.15); color: var(--amber); }
+    .b-Done { background: rgba(16,185,129,.15); color: var(--emerald); }
+
+    /* Right Inspector */
+    .inspector { background: var(--rail); display: flex; flex-direction: column; height: 100vh; overflow-y: auto; padding: 1.25rem; }
+    .insp-empty { margin: auto; text-align: center; color: var(--muted); font-size: .82rem; }
+    .insp-top { padding-bottom: 1rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
+    .insp-id { font-family: var(--mono); font-size: .7rem; color: var(--accent); margin-bottom: .3rem; }
+    .insp-title { font-size: 1.15rem; font-weight: 700; margin-bottom: .5rem; }
+    .insp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: 1rem; }
+    .meta-cell { background: var(--pane); border: 1px solid var(--border); border-radius: 7px; padding: .55rem .7rem; }
+    .meta-cell small { display: block; font-size: .65rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .meta-cell span { font-size: .78rem; font-weight: 500; word-break: break-word; }
+    .brief-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: .9rem; font-size: .84rem; line-height: 1.55; color: #cbd5e1; white-space: pre-wrap; margin-bottom: 1.15rem; }
+    .btn { background: var(--text); color: var(--bg); border: none; padding: .5rem .85rem; border-radius: 7px; font-size: .78rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; }
+    .btn-ghost { background: var(--pane); color: var(--text); border: 1px solid var(--border); }
     .btn-ghost:hover { border-color: var(--border-hi); }
     .btn-accent { background: var(--accent); color: #041019; }
-    .btn-sm { padding: .36rem .68rem; font-size: .74rem; }
-    header { border-bottom: 1px solid var(--border); background: var(--surface); padding: .9rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-    .brand { display: flex; align-items: center; gap: .65rem; font-weight: 600; font-size: .92rem; }
-    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
-    .brand span { color: var(--muted); font-family: var(--mono); font-size: .78rem; font-weight: 400; }
-    .nav-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-    main { max-width: 1240px; margin: 0 auto; padding: 1.75rem 2rem 3rem; }
-    .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .85rem; margin-bottom: 1.75rem; }
-    .stage { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.15rem; }
-    .stage-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .45rem; }
-    .stage-num { font-family: var(--mono); font-size: .68rem; color: var(--muted); letter-spacing: .08em; }
-    .pill-status { font-family: var(--mono); font-size: .66rem; padding: .16rem .5rem; border-radius: 4px; background: rgba(16,185,129,.12); color: var(--emerald); }
-    .pill-status.warn { background: rgba(245,158,11,.14); color: var(--amber); }
-    .pill-status.crit { background: rgba(244,63,94,.16); color: var(--rose); }
-    .stage h3 { font-size: .92rem; font-weight: 600; margin-bottom: .25rem; }
-    .stage p { font-size: .77rem; color: var(--muted); line-height: 1.4; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .85rem; margin-bottom: 1.75rem; }
-    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .95rem 1.15rem; }
-    .kpi-label { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 500; }
-    .kpi-val { font-family: var(--mono); font-size: 1.65rem; font-weight: 700; margin-top: .25rem; }
-    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
-    .toolbar h2 { font-size: .95rem; font-weight: 600; }
-    .tabs { display: flex; gap: .4rem; flex-wrap: wrap; }
-    .tab { background: transparent; border: 1px solid transparent; color: var(--muted); padding: .35rem .75rem; border-radius: 6px; font-size: .78rem; font-weight: 500; cursor: pointer; }
-    .tab.active { background: var(--surface-2); border-color: var(--border-hi); color: var(--text); }
-    .queue { display: grid; gap: .75rem; }
-    .task { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 1.15rem 1.25rem; display: grid; gap: .65rem; }
-    .task.prio-URGENT { border-left-color: var(--rose); }
-    .task.prio-LOW { border-left-color: var(--muted); }
-    .task.status-Done { opacity: .72; border-left-color: var(--emerald); }
-    .task-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .5rem; }
-    .task-title { font-size: .98rem; font-weight: 600; }
-    .task-id { font-family: var(--mono); font-size: .74rem; color: var(--muted); margin-left: .4rem; }
-    .tags { display: flex; gap: .4rem; align-items: center; }
-    .tag { font-family: var(--mono); font-size: .68rem; font-weight: 600; padding: .18rem .55rem; border-radius: 4px; text-transform: uppercase; }
-    .tag-URGENT { background: rgba(244,63,94,.16); color: var(--rose); }
-    .tag-STANDARD { background: rgba(56,189,248,.12); color: var(--accent); }
-    .tag-LOW { background: rgba(139,149,168,.14); color: var(--muted); }
-    .tag-New { background: rgba(56,189,248,.14); color: var(--accent); }
-    .tag-InProgress { background: rgba(245,158,11,.15); color: var(--amber); }
-    .tag-Done { background: rgba(16,185,129,.14); color: var(--emerald); }
-    .task-meta { font-size: .78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .75rem; }
-    .task-body { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: .8rem .95rem; font-size: .85rem; line-height: 1.5; color: #cbd5e1; white-space: pre-wrap; }
-    .task-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; padding-top: .2rem; }
-    .foot-left, .foot-right { display: flex; gap: .45rem; flex-wrap: wrap; }
-    .toast { position: fixed; bottom: 1.25rem; right: 1.25rem; background: var(--surface-2); border: 1px solid var(--border-hi); color: var(--text); padding: .6rem 1rem; border-radius: 8px; font-size: .78rem; box-shadow: 0 10px 30px rgba(0,0,0,.5); display: none; z-index: 1000; }
+    .action-stack { display: grid; gap: .5rem; }
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .toast { position: fixed; bottom: 1rem; right: 1rem; background: var(--pane); border: 1px solid var(--border-hi); color: var(--text); padding: .55rem .95rem; border-radius: 7px; font-size: .76rem; display: none; z-index: 1000; }
   </style>
 </head>
 <body>
   <div class="lock" id="lockScreen">
     <div class="lock-card">
       <div class="lock-tag">Northline // Restricted</div>
-      <h2>Studio Operations Console</h2>
-      <p>Enter founder clearance PIN to authenticate session.</p>
+      <h2>Studio Workbench</h2>
+      <p>Enter clearance PIN to mount operations deck.</p>
       <input type="password" id="pinInput" maxlength="12" placeholder="••••" autofocus />
-      <button class="btn btn-accent" style="width:100%;justify-content:center;" onclick="unlock()">Unlock Operations</button>
+      <button class="btn btn-accent" style="width:100%;" onclick="unlock()">Authenticate</button>
     </div>
   </div>
 
-  <header>
-    <div class="brand"><span class="dot-live"></span> NORTHLINE STUDIO <span>// OPS CONSOLE</span></div>
-    <div class="nav-actions">
-      <button class="btn btn-ghost btn-sm" onclick="copyText('https://docs.google.com/forms/d/e/1FAIpQLSdhC5FL2mi0wy4uEhGwA5f0PhX5u77pFNMsbe0L-7HUpPTwgg/viewform','Client Update Form URL copied')">Copy Update Form</button>
-      <a class="btn btn-ghost btn-sm" href="https://google.com" target="_blank">Master Sheet ↗</a>
-      <button class="btn btn-ghost btn-sm" onclick="loadTasks()">Sync Queue</button>
-      <a class="btn btn-sm" href="index.html">← Front of House</a>
-    </div>
-  </header>
+  <div class="shell">
+    <aside class="rail">
+      <div>
+        <div class="brand"><span class="pulse"></span> NORTHLINE WORKBENCH</div>
+        <div class="clock-box"><small>MONTICELLO, NY // EST</small><strong id="nyClock">--:--:--</strong></div>
 
-  <main>
-    <section class="pipeline">
-      <div class="stage">
-        <div class="stage-head"><span class="stage-num">01 // ACQUISITION</span><span class="pill-status">ACTIVE</span></div>
-        <h3>Hudson Valley Scout</h3>
-        <p>Automated Sullivan, Orange & Rockland trade discovery & email verification.</p>
+        <div class="nav-label">Triage Views</div>
+        <div class="nav-group">
+          <button class="nav-btn active" onclick="setFilter('ALL',this)">All Tickets <span class="cnt" id="cAll">0</span></button>
+          <button class="nav-btn" onclick="setFilter('URGENT',this)">Urgent Priority <span class="cnt crit" id="cUrg">0</span></button>
+          <button class="nav-btn" onclick="setFilter('New',this)">New Incoming <span class="cnt warn" id="cNew">0</span></button>
+          <button class="nav-btn" onclick="setFilter('In Progress',this)">In Progress <span class="cnt" id="cProg">0</span></button>
+          <button class="nav-btn" onclick="setFilter('Done',this)">Completed <span class="cnt" id="cDone">0</span></button>
+        </div>
+
+        <div class="nav-label">Studio Vault</div>
+        <div class="nav-group">
+          <button class="nav-btn" onclick="copyText('https://docs.google.com/forms/d/e/1FAIpQLSdhC5FL2mi0wy4uEhGwA5f0PhX5u77pFNMsbe0L-7HUpPTwgg/viewform','Client Update Form URL copied')">Copy Update Form ⧉</button>
+          <a class="nav-btn" href="https://docs.google.com/spreadsheets/d/1J_lhYEhUZf549VfnGr66E1JO3fanXbKDJHWYLuLWWxE/edit#gid=0" target="_blank">Master Google Sheet ↗</a>
+          <button class="nav-btn" onclick="loadTasks()">Force Sync Queue ↻</button>
+        </div>
       </div>
-      <div class="stage">
-        <div class="stage-head"><span class="stage-num">02 // PRODUCTION</span><span class="pill-status">READY</span></div>
-        <h3>Template & Studio Forge</h3>
-        <p>$495 Standard & $2,495+ Studio builds with desktop/mobile preview capture.</p>
+
+      <a class="btn btn-ghost" href="index.html">← Front of House</a>
+    </aside>
+
+    <section class="stream">
+      <div class="stream-head">
+        <h1 id="viewTitle">All Tickets</h1>
+        <span class="kbd-hint">↑ / ↓ or J / K to navigate</span>
       </div>
-      <div class="stage">
-        <div class="stage-head"><span class="stage-num">03 // GOVERNANCE</span><span class="pill-status">PROTECTED</span></div>
-        <h3>Watchdog & Security</h3>
-        <p>Outreach drip cap, duplicate guard, server-side PIN & XSS sanitization.</p>
-      </div>
-      <div class="stage">
-        <div class="stage-head"><span class="stage-num">04 // FULFILLMENT</span><span class="pill-status" id="stage4Pill">SYNCED</span></div>
-        <h3>Client Update Desk</h3>
-        <p>Live post-launch revisions, photo swaps & GBP review tool deployments.</p>
-      </div>
+      <div class="stream-list" id="streamList"></div>
     </section>
 
-    <section class="kpis">
-      <div class="kpi"><div class="kpi-label">New Requests</div><div class="kpi-val" id="countNew">0</div></div>
-      <div class="kpi"><div class="kpi-label">In Progress</div><div class="kpi-val" id="countProg">0</div></div>
-      <div class="kpi"><div class="kpi-label">Completed</div><div class="kpi-val" id="countDone">0</div></div>
-      <div class="kpi"><div class="kpi-label">Total Logged</div><div class="kpi-val" id="countTotal">0</div></div>
-    </section>
+    <aside class="inspector" id="inspectorPane">
+      <div class="insp-empty">Select a ticket from the stream to inspect details and execute actions.</div>
+    </aside>
+  </div>
 
-    <div class="toolbar">
-      <h2>Client Fulfillment Queue</h2>
-      <div class="tabs">
-        <button class="tab active" onclick="setFilter('ALL',this)">All</button>
-        <button class="tab" onclick="setFilter('New',this)">New</button>
-        <button class="tab" onclick="setFilter('In Progress',this)">In Progress</button>
-        <button class="tab" onclick="setFilter('Done',this)">Done</button>
-      </div>
-    </div>
-
-    <div class="queue" id="taskList"><div class="task-meta">Authenticating...</div></div>
-  </main>
   <div class="toast" id="toast"></div>
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbz7e7rygCXz_le-Bcj-Hx4-orfran0FFcPguP3hJgqtq4qrpE82thxn8ivWUeFhKroOyw/exec";
     let userPin = sessionStorage.getItem("nl_boh_pin") || "";
     let allTasks = [];
+    let visibleTasks = [];
     let currentFilter = "ALL";
+    let selectedRow = null;
+
+    setInterval(() => {
+      const el = document.getElementById("nyClock");
+      if (el) el.textContent = new Date().toLocaleTimeString("en-US", { timeZone: "America/New_York" });
+    }, 1000);
 
     if (userPin) { loadTasks(false); }
     document.getElementById("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
@@ -163,7 +170,7 @@
     function toast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg; t.style.display = "block";
-      setTimeout(() => t.style.display = "none", 2500);
+      setTimeout(() => t.style.display = "none", 2400);
     }
 
     function copyText(txt, label) { navigator.clipboard.writeText(txt); toast(label); }
@@ -188,93 +195,124 @@
         sessionStorage.setItem("nl_boh_pin", userPin);
         document.getElementById("lockScreen").style.display = "none";
         allTasks = data;
-        updateStats();
-        renderTasks();
+        updateCounts();
+        renderStream();
       } catch (err) {
         toast("Sync error: " + err.message);
       }
     }
-    function updateStats() {
-      const n = allTasks.filter(t => t.Status === "New").length;
-      const p = allTasks.filter(t => t.Status === "In Progress").length;
-      const d = allTasks.filter(t => t.Status === "Done").length;
-      const u = allTasks.filter(t => t.Status !== "Done" && getPriority(t["Update Details"]) === "URGENT").length;
 
-      document.getElementById("countNew").textContent = n;
-      document.getElementById("countProg").textContent = p;
-      document.getElementById("countDone").textContent = d;
-      document.getElementById("countTotal").textContent = allTasks.length;
-
-      const s4 = document.getElementById("stage4Pill");
-      if (u > 0) { s4.textContent = u + " URGENT"; s4.className = "pill-status crit"; }
-      else if (n > 0) { s4.textContent = n + " NEW"; s4.className = "pill-status warn"; }
-      else if (p > 0) { s4.textContent = p + " ACTIVE"; s4.className = "pill-status"; }
-      else { s4.textContent = "CLEAR"; s4.className = "pill-status"; }
+    function updateCounts() {
+      document.getElementById("cAll").textContent = allTasks.length;
+      document.getElementById("cUrg").textContent = allTasks.filter(t => t.Status !== "Done" && getPriority(t["Update Details"]) === "URGENT").length;
+      document.getElementById("cNew").textContent = allTasks.filter(t => t.Status === "New").length;
+      document.getElementById("cProg").textContent = allTasks.filter(t => t.Status === "In Progress").length;
+      document.getElementById("cDone").textContent = allTasks.filter(t => t.Status === "Done").length;
     }
 
     function setFilter(f, el) {
       currentFilter = f;
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       el.classList.add("active");
-      renderTasks();
+      document.getElementById("viewTitle").textContent = f === "ALL" ? "All Tickets" : f;
+      renderStream();
     }
+    function renderStream() {
+      const list = document.getElementById("streamList");
+      let filtered = allTasks;
+      if (currentFilter === "URGENT") filtered = allTasks.filter(t => t.Status !== "Done" && getPriority(t["Update Details"]) === "URGENT");
+      else if (currentFilter !== "ALL") filtered = allTasks.filter(t => t.Status === currentFilter);
 
-    function renderTasks() {
-      const list = document.getElementById("taskList");
-      const filtered = currentFilter === "ALL" ? allTasks : allTasks.filter(t => t.Status === currentFilter);
-      if (!filtered.length) { list.innerHTML = '<div class="task-meta">No tasks in this view.</div>'; return; }
-
-      const sorted = filtered.slice().reverse().sort((a, b) => {
+      visibleTasks = filtered.slice().reverse().sort((a, b) => {
         if (a.Status === "Done" && b.Status !== "Done") return 1;
         if (a.Status !== "Done" && b.Status === "Done") return -1;
         const rank = { URGENT: 0, STANDARD: 1, LOW: 2 };
         return rank[getPriority(a["Update Details"])] - rank[getPriority(b["Update Details"])];
       });
 
-      list.innerHTML = sorted.map(t => {
-        const status = t.Status || "New";
-        const badgeClass = "tag-" + String(status).replace(/\s+/g, "");
-        const prio = getPriority(t["Update Details"]);
-        const biz = t["Business Name"] || "Client";
-        const tid = t["Task ID"] || "";
-        const email = t["Contact Email"] || "";
-        const fileUrl = String(t["Photo / File Link"] || "");
-        const fileBtn = fileUrl.startsWith("https://")
-          ? '<a class="btn btn-ghost btn-sm" href="' + esc(fileUrl) + '" target="_blank">Attachments ↗</a>' : '';
-        const mailHref = email
-          ? 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent('Update Complete: ' + biz + ' (' + tid + ')') + '&body=' + encodeURIComponent('Hi ' + biz + ' team,\n\nYour requested website update (' + tid + ') is now live.\n\nBest,\nNorthline Web Builders')
-          : '';
-        const mailBtn = mailHref ? '<a class="btn btn-ghost btn-sm" href="' + mailHref + '">Reply to Client ✉</a>' : '';
+      if (!visibleTasks.length) {
+        list.innerHTML = '<div class="insp-empty" style="padding:2rem;">No tickets in this view.</div>';
+        document.getElementById("inspectorPane").innerHTML = '<div class="insp-empty">Nothing selected.</div>';
+        return;
+      }
 
-        return '<div class="task prio-' + prio + ' status-' + status.replace(/\s+/g, "") + '">' +
-          '<div class="task-top">' +
-            '<div><span class="task-title">' + esc(biz) + '</span><span class="task-id">' + esc(tid) + '</span></div>' +
-            '<div class="tags"><span class="tag tag-' + prio + '">' + prio + '</span><span class="tag ' + badgeClass + '">' + esc(status) + '</span></div>' +
+      if (!visibleTasks.some(t => t.rowNumber === selectedRow)) { selectedRow = visibleTasks[0].rowNumber; }
+
+      list.innerHTML = visibleTasks.map(t => {
+        const st = t.Status || "New";
+        const prio = getPriority(t["Update Details"]);
+        const sel = t.rowNumber === selectedRow ? " selected" : "";
+        const dn = st === "Done" ? " done" : "";
+        return '<div class="row' + sel + dn + '" onclick="selectTicket(' + t.rowNumber + ')">' +
+          '<div class="row-top">' +
+            '<div class="row-biz"><span class="pdot ' + prio + '"></span>' + esc(t["Business Name"] || "Client") + '</div>' +
+            '<span class="badge b-' + st.replace(/\s+/g, "") + '">' + esc(st) + '</span>' +
           '</div>' +
-          '<div class="task-meta">' +
-            '<span>Type: <strong>' + esc(t["Update Type"] || "General") + '</strong></span>' +
-            '<span>Section: <strong>' + esc(t["Page / Section"] || "Sitewide") + '</strong></span>' +
-            '<span>Contact: ' + esc(email) + '</span>' +
-          '</div>' +
-          '<div class="task-body">' + esc(t["Update Details"] || "") + '</div>' +
-          '<div class="task-foot">' +
-            '<div class="foot-left">' + fileBtn + mailBtn + '</div>' +
-            '<div class="foot-right">' +
-              '<button class="btn btn-ghost btn-sm" onclick="setStatus(' + t.rowNumber + ',\'In Progress\')">In Progress</button>' +
-              '<button class="btn btn-accent btn-sm" onclick="setStatus(' + t.rowNumber + ',\'Done\')">Mark Done</button>' +
-            '</div>' +
-          '</div>' +
+          '<div class="row-sub">' + esc(t["Page / Section"] || "Sitewide") + ' • ' + esc(t["Update Details"] || "") + '</div>' +
         '</div>';
       }).join("");
+
+      renderInspector();
+    }
+
+    function selectTicket(rowNum) { selectedRow = rowNum; renderStream(); }
+
+    function renderInspector() {
+      const pane = document.getElementById("inspectorPane");
+      const t = visibleTasks.find(x => x.rowNumber === selectedRow);
+      if (!t) return;
+      const st = t.Status || "New";
+      const prio = getPriority(t["Update Details"]);
+      const biz = t["Business Name"] || "Client";
+      const tid = t["Task ID"] || "";
+      const email = t["Contact Email"] || "";
+      const details = t["Update Details"] || "";
+      const fileUrl = String(t["Photo / File Link"] || "");
+
+      const mailHref = email
+        ? 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent('Update Live: ' + biz + ' (' + tid + ')') + '&body=' + encodeURIComponent('Hi ' + biz + ' team,\n\nYour requested website update (' + tid + ') is complete and live.\n\nBest,\nNorthline Web Builders')
+        : '';
+
+      pane.innerHTML =
+        '<div class="insp-top">' +
+          '<div class="insp-id">' + esc(tid) + ' • PRIORITY: ' + prio + '</div>' +
+          '<div class="insp-title">' + esc(biz) + '</div>' +
+          '<span class="badge b-' + st.replace(/\s+/g, "") + '">' + esc(st) + '</span>' +
+        '</div>' +
+        '<div class="insp-grid">' +
+          '<div class="meta-cell"><small>Update Type</small><span>' + esc(t["Update Type"] || "General") + '</span></div>' +
+          '<div class="meta-cell"><small>Target Section</small><span>' + esc(t["Page / Section"] || "Sitewide") + '</span></div>' +
+          '<div class="meta-cell" style="grid-column:span 2;"><small>Client Contact</small><span>' + esc(email || "None provided") + '</span></div>' +
+        '</div>' +
+        '<div class="nav-label" style="margin-left:0;">Execution Brief</div>' +
+        '<div class="brief-box">' + esc(details) + '</div>' +
+        '<div class="action-stack">' +
+          '<div class="action-row">' +
+            '<button class="btn btn-ghost" onclick="setStatus(' + t.rowNumber + ',\'In Progress\')">Mark In Progress</button>' +
+            '<button class="btn btn-accent" onclick="setStatus(' + t.rowNumber + ',\'Done\')">Mark Complete</button>' +
+          '</div>' +
+          '<button class="btn btn-ghost" id="copyBriefBtn">Copy Brief for AI / Code ⧉</button>' +
+          (mailHref ? '<a class="btn btn-ghost" href="' + mailHref + '">Send Completion Email ✉</a>' : '') +
+          (fileUrl.startsWith("https://") ? '<a class="btn btn-ghost" href="' + esc(fileUrl) + '" target="_blank">Open Attached Assets ↗</a>' : '') +
+        '</div>';
+
+      document.getElementById("copyBriefBtn").onclick = () => copyText("CLIENT: " + biz + " (" + tid + ")\nSECTION: " + (t["Page / Section"] || "") + "\nDETAILS:\n" + details, "Execution brief copied");
     }
 
     async function setStatus(rowNumber, status) {
-      toast("Saving status...");
+      toast("Syncing status...");
       await fetch(API_URL, { method: "POST", body: JSON.stringify({ key: userPin, rowNumber, status }) });
       const item = allTasks.find(t => t.rowNumber === rowNumber);
       if (item) item.Status = status;
-      updateStats(); renderTasks(); toast("Marked " + status);
+      updateCounts(); renderStream(); toast("Status: " + status);
     }
+
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName) || !visibleTasks.length) return;
+      const idx = visibleTasks.findIndex(t => t.rowNumber === selectedRow);
+      if (e.key === "ArrowDown" || e.key === "j") { selectedRow = visibleTasks[(idx + 1) % visibleTasks.length].rowNumber; renderStream(); }
+      if (e.key === "ArrowUp" || e.key === "k") { selectedRow = visibleTasks[(idx - 1 + visibleTasks.length) % visibleTasks.length].rowNumber; renderStream(); }
+    });
   </script>
 </body>
 </html>
