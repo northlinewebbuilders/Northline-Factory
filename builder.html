@@ -17,6 +17,13 @@
     .logo { font-family:var(--serif); font-size:1.35rem; font-weight:700; display:flex; align-items:center; gap:.5rem; }
     .dot { width:9px; height:9px; border-radius:50%; background:var(--emerald); }
     .dna-pill { font-size:.68rem; font-weight:700; color:#926614; background:rgba(198,146,44,.14); border:1px solid rgba(198,146,44,.3); padding:.22rem .55rem; border-radius:99px; }
+        details.acc { background: rgba(255,255,255,.72); border: 1px solid rgba(15,23,42,.1); border-radius: 11px; padding: .65rem .8rem; transition: background .15s; }
+    details.acc[open] { background: rgba(255,255,255,.95); box-shadow: 0 4px 14px rgba(15,23,42,.04); }
+    details.acc summary { list-style: none; cursor: pointer; font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; color: #926614; font-weight: 700; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary::after { content: "▾"; font-size: .85rem; color: #64748b; transition: transform .18s ease; }
+    details.acc[open] summary::after { transform: rotate(180deg); }
+    .acc-body { display: grid; gap: .68rem; margin-top: .72rem; padding-top: .65rem; border-top: 1px solid rgba(15,23,42,.07); }
     .sec-label { font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:#926614; font-weight:700; margin-top:.2rem; }
     label { display:block; font-size:.75rem; color:var(--muted); margin-bottom:.25rem; font-weight:600; }
     input,select { width:100%; background:#fff; border:1px solid rgba(15,23,42,.14); color:var(--ink); padding:.55rem .72rem; border-radius:9px; font-size:.81rem; outline:none; font-family:var(--sans); }
@@ -57,7 +64,7 @@
         <button class="btn btn-soft" onclick="shuffleAll()">🎲 Shuffle Design</button>
         <button class="btn btn-soft" onclick="shareDesign()">🔗 Share Design</button>
       </div>
-      <div class="sec-label">1. Your Business Info</div>
+      <details class="acc" open><summary>1. Your Business Info</summary><div class="acc-body">
       <div><label>Business Name</label><input id="inName" value="Hudson Valley Timber & Build" oninput="renderPreview()" /></div>
       <div>
         <label>Industry / Trade Specialty</label>
@@ -77,7 +84,7 @@
         <div><label>Phone Number</label><input id="inPhone" value="(845) 555-0194" oninput="renderPreview()" /></div>
       </div>
       <div><label>Services You Offer (Comma Separated)</label><input id="inServices" value="Custom Timber Framing, Deck & Porch Builds, Full Home Remodeling" oninput="renderPreview()" /></div>
-      <div class="sec-label">2. Look & Layout Style</div>
+      </div></details><details class="acc"><summary>2. Look & Layout Style</summary><div class="acc-body">
       <div>
         <label>Hero Header Style</label>
         <select id="selH" onchange="renderPreview()">
@@ -150,7 +157,7 @@
         </div>
       </div>
 
-      <div class="sec-label">3. Included With Your Package</div>
+      </div></details><details class="acc"><summary>3. Included With Your Package</summary><div class="acc-body">
       <div class="toggle-list">
         <div class="chk-row" style="border-color:rgba(5,150,105,.35);background:#ecfdf5;"><span>⭐ 5-Star Customer Reviews Strip</span><small style="color:#059669;font-weight:700;">INCLUDED</small></div>
         <div class="chk-row" style="border-color:rgba(5,150,105,.35);background:#ecfdf5;"><span>📋 Instant Free Estimate Form</span><small style="color:#059669;font-weight:700;">INCLUDED</small></div>
@@ -159,7 +166,7 @@
         <div class="chk-row" id="featCounty" style="opacity:.5;"><span>👑 Dominator: Multi-Town SEO Grid</span><small id="tagCounty" style="color:#64748b;font-weight:700;">DOMINATOR</small></div>
       </div>
 
-      <div class="sec-label">4. Launch Your Website</div>
+      </div></details><details class="acc" open><summary>4. Launch Your Website</summary><div class="acc-body">
       <div>
         <label>Select Your Launch Package</label>
         <select id="selPlan" onchange="updateCheckoutBtn();renderPreview()">
@@ -173,7 +180,7 @@
       </div>
       <label class="chk-row"><span>🚀 Add Google Profile + 1-Tap 5-Star Review Tool (+$250)</span><input type="checkbox" id="chkGbp" /></label>
       <button class="btn btn-gold" id="btnCheckout" onclick="launchCheckout()">Launch My Website ($495) →</button>
-    </aside>
+    </div></details></aside>
 
     <main class="stage">
       <div class="browser-bar">
@@ -466,6 +473,7 @@
   </script>
 </body>
 </html>
+
 
 
 
