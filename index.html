@@ -492,6 +492,10 @@
             <button class="btn btn-glass" id="copyImgBtn">Copy Preview PNG 🖼</button></div><div class="action-row"><button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link/u/T1n86C92' : 'https://square.link/u/Ni5ahRNx', ht ? 'Studio ($2,495) link copied' : 'Standard ($495) link copied')">Copy Outright Link 💳</button><button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link/u/ldwZgVUw' : 'https://square.link/u/nokcY1Hg', ht ? 'Studio ($299/mo) link copied' : 'Standard ($129/mo) link copied')">Copy <button class="btn btn-glass" id="copyImgBtn">Copy Preview PNG 🖼</button>-Down Link 🔁</button>
           </div>
           <button class="btn btn-glass" onclick="toggleSent('${x.slug}')">${isSent ? 'Unmark Sent' : 'Mark Pitch Sent ✓'}</button>
+          <div class="action-row">
+            <a class="btn btn-glass" href="sms:${(x.phone||'').replace(/[^0-9]/g,'')}?body=${encodeURIComponent(pitch)}">Text Pitch 💬</a>
+            <a class="btn btn-glass" href="mailto:?subject=${encodeURIComponent('Homepage Concept for ' + x.business_name)}&body=${encodeURIComponent(pitch)}">Email Pitch ✉</a>
+          </div>
         </div>
       `;
 
@@ -532,10 +536,11 @@
       if (e.key === 'ArrowUp' || e.key === 'k') { selectedSlug = visibleItems[(idx - 1 + visibleItems.length) % visibleItems.length].slug; renderStream(); }
     });
 
-    fetch('./manifest.json?t=' + Date.now()).then(r => r.json()).then(d => { allItems = d.slice().reverse(); renderStream(); });
+    fetch('./manifest.json?t=' + Date.now()).then(r => r.json()).then(d => { allItems = d.slice().reverse().map(x => ({ ...x, live_url: String(x.live_url || '').replace(/^local:\/\/dist[\\/]/i, 'https://northlinewebbuilders.github.io/Northline-Factory/').replace(/\\/g, '/'), preview_png: String(x.preview_png || '').replace(/\\/g, '/') })); renderStream(); });
   </script>
 </body>
 </html>
+
 
 
 
