@@ -110,11 +110,13 @@
     <div class="tasks" id="taskList"><div class="meta">Awaiting airlock clearance...</div></div>
   </main>
   <div class="toast" id="toast"></div>
+  
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbz7e7rygCXz_le-Bcj-Hx4-orfran0FFcPguP3hJgqtq4qrpE82thxn8ivWUeFhKroOyw/exec";
     let userPin = sessionStorage.getItem("nl_boh_pin") || "";
     let allTasks = [];
     let currentFilter = "ALL";
+    window.factoryState = { newCount: 0, progCount: 0, doneCount: 0, urgentCount: 0 };
 
     if (userPin) { loadTasks(false); }
     document.getElementById("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
@@ -133,7 +135,7 @@
     function toast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg; t.style.display = "block";
-      setTimeout(() => t.style.display = "none", 2400);
+      setTimeout(() => t.style.display = "none", 2600);
     }
 
     function copyText(txt, label) { navigator.clipboard.writeText(txt); toast(label); }
@@ -146,7 +148,6 @@
     }
 
     async function loadTasks(fromUnlock = false) {
-      const list = document.getElementById("taskList");
       try {
         const res = await fetch(API_URL + "?key=" + encodeURIComponent(userPin));
         const data = await res.json();
@@ -159,7 +160,8 @@
         sessionStorage.setItem("nl_boh_pin", userPin);
         document.getElementById("lockScreen").style.display = "none";
         allTasks = data;
-        updateStats(); renderTasks();
+        updateStats();
+        renderTasks();
       } catch (err) {
         toast("Link error: " + err.message);
       }
@@ -173,9 +175,50 @@
       document.getElementById("countProg").textContent = p;
       document.getElementById("countDone").textContent = d;
       document.getElementById("countTotal").textContent = allTasks.length;
-  </script>
-  <script>
-    window.factoryState = { newCount: 0, progCount: 0, doneCount: 0, urgentCount: 0 };
+      window.factoryState = {
+        newCount: n, progCount: p, doneCount: d,
+        urgentCount: allTasks.filter(t => t.Status !== "Done" && getPriority(t["Update Details"]) === "URGENT").length
+      };
+    }
+
+    function setFilter(f, el) {
+      currentFilter = f;
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const list = document.getElementById("taskList");
+      const filtered = currentFilter === "ALL" ? allTasks : allTasks.filter(t => t.Status === currentFilter);
+      if (!filtered.length) { list.innerHTML = '<div class="meta">No cargo signals in this bay.</div>'; return; }
+      list.innerHTML = filtered.slice().reverse().map(t => {
+        const badgeClass = "badge-" + String(t.Status || "New").replace(/\s+/g, "");
+        const prio = getPriority(t["Update Details"]);
+        const fileUrl = String(t["Photo / File Link"] || "");
+        const fileBtn = fileUrl.startsWith("https://")
+          ? '<a class="btn btn-ghost btn-sm" href="' + esc(fileUrl) + '" target="_blank">Inspect Cargo ↗</a>' : '';
+        return '<div class="card">' +
+          '<div class="card-top">' +
+            '<div><strong>' + esc(t["Business Name"] || "Unnamed Client") + '</strong> <span class="meta">• ' + esc(t["Task ID"] || "") + '</span></div>' +
+            '<div class="badges"><span class="badge prio-' + prio + '">' + prio + '</span><span class="badge ' + badgeClass + '">' + esc(t.Status || "New") + '</span></div>' +
+          '</div>' +
+          '<div class="meta">' + esc(t["Update Type"] || "") + ' | Bay: ' + esc(t["Page / Section"] || "General") + ' | ' + esc(t["Contact Email"] || "") + '</div>' +
+          '<div class="details">' + esc(t["Update Details"] || "") + '</div>' +
+          '<div class="actions">' + fileBtn +
+            '<button class="btn btn-ghost btn-sm" onclick="setStatus(' + t.rowNumber + ',\'In Progress\')">Move to Vat</button>' +
+            '<button class="btn btn-sm" onclick="setStatus(' + t.rowNumber + ',\'Done\')">Beam Complete</button>' +
+          '</div></div>';
+      }).join("");
+    }
+
+    async function setStatus(rowNumber, status) {
+      toast("Transmitting bay update...");
+      await fetch(API_URL, { method: "POST", body: JSON.stringify({ key: userPin, rowNumber, status }) });
+      const item = allTasks.find(t => t.rowNumber === rowNumber);
+      if (item) item.Status = status;
+      updateStats(); renderTasks(); toast("Bay status: " + status);
+    }
     (function initMothershipFloor() {
       const c = document.getElementById("factoryCanvas");
       if (!c) return;
@@ -194,29 +237,20 @@
         const rect = c.getBoundingClientRect();
         const mx = (e.clientX - rect.left) * (c.width / rect.width);
         const my = (e.clientY - rect.top) * (c.height / rect.height);
-        if (mx > 395 && my > 102) {
-          const pills = document.querySelectorAll(".pill");
-          if (pills[1]) pills[1].click();
-        }
+        if (mx > 395 && my > 102) { const pills = document.querySelectorAll(".pill"); if (pills[1]) pills[1].click(); }
       });
 
       function px(x, y, w, h, col) { ctx.fillStyle = col; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
 
-      function drawPixelAlien(x, y, tickOffset, suitCol, typing) {
-        const bob = Math.floor(Math.sin((tick + tickOffset) * 0.14) * 1.4);
-        const arm = typing ? Math.floor(Math.sin((tick + tickOffset) * 0.45) * 1.6) : 0;
+      function drawPixelAlien(x, y, off, suitCol, typing) {
+        const bob = Math.floor(Math.sin((tick + off) * 0.14) * 1.4);
+        const arm = typing ? Math.floor(Math.sin((tick + off) * 0.45) * 1.6) : 0;
         px(x - 4, y + 11, 3, 4, "#0f172a"); px(x + 1, y + 11, 3, 4, "#0f172a");
-        px(x - 5, y + 4 + bob, 10, 7, suitCol);
-        px(x - 2, y + 5 + bob, 4, 5, "#1e293b");
-        px(x - 7, y + 5 + bob + arm, 2, 4, "#4ade80");
-        px(x + 5, y + 5 + bob - arm, 2, 4, "#4ade80");
-        px(x - 5, y - 5 + bob, 10, 9, "#4ade80");
-        px(x - 6, y - 3 + bob, 12, 5, "#4ade80");
-        px(x - 3, y - 6 + bob, 6, 1, "#86efac");
-        px(x - 4, y - 2 + bob, 3, 3, "#05070c");
-        px(x + 1, y - 2 + bob, 3, 3, "#05070c");
-        px(x - 3, y - 2 + bob, 1, 1, "#ffffff");
-        px(x + 2, y - 2 + bob, 1, 1, "#ffffff");
+        px(x - 5, y + 4 + bob, 10, 7, suitCol); px(x - 2, y + 5 + bob, 4, 5, "#1e293b");
+        px(x - 7, y + 5 + bob + arm, 2, 4, "#4ade80"); px(x + 5, y + 5 + bob - arm, 2, 4, "#4ade80");
+        px(x - 5, y - 5 + bob, 10, 9, "#4ade80"); px(x - 6, y - 3 + bob, 12, 5, "#4ade80");
+        px(x - 4, y - 2 + bob, 3, 3, "#05070c"); px(x + 1, y - 2 + bob, 3, 3, "#05070c");
+        px(x - 3, y - 2 + bob, 1, 1, "#ffffff"); px(x + 2, y - 2 + bob, 1, 1, "#ffffff");
       }
 
       function drawWorkstation(r) {
@@ -229,73 +263,48 @@
 
         if (r.type === "recon") {
           px(r.x + 14, r.y + 24, 34, 20, "#1e293b");
-          px(r.x + 16, r.y + 26, 14, 14, "#062c16");
-          px(r.x + 32, r.y + 26, 14, 14, "#062c16");
+          px(r.x + 16, r.y + 26, 14, 14, "#062c16"); px(r.x + 32, r.y + 26, 14, 14, "#062c16");
           const blip = (tick >> 3) % 10;
-          px(r.x + 18 + blip, r.y + 30, 2, 2, "#39ff14");
-          px(r.x + 34, r.y + 28 + (blip % 8), 8, 1, "#39ff14");
+          px(r.x + 18 + blip, r.y + 30, 2, 2, "#39ff14"); px(r.x + 34, r.y + 28 + (blip % 8), 8, 1, "#39ff14");
           px(r.x + 10, r.y + 44, 46, 5, "#334155");
-          px(r.x + 14, r.y + 49, 4, 14, "#1e293b"); px(r.x + 48, r.y + 49, 4, 14, "#1e293b");
           drawPixelAlien(r.x + 66, r.y + 42, 0, "#15803d", true);
-        }
-        else if (r.type === "synth") {
-          px(r.x + 14, r.y + 20, 26, 38, "#1e293b");
-          px(r.x + 17, r.y + 24, 20, 30, "#083344");
-          const b1 = 50 - ((tick >> 1) % 24);
-          const b2 = 50 - (((tick + 12) >> 1) % 24);
-          px(r.x + 21, r.y + b1, 2, 2, "#00f0ff");
-          px(r.x + 29, r.y + b2, 3, 3, "#67e8f9");
+        } else if (r.type === "synth") {
+          px(r.x + 14, r.y + 20, 26, 38, "#1e293b"); px(r.x + 17, r.y + 24, 20, 30, "#083344");
+          px(r.x + 21, r.y + (50 - ((tick >> 1) % 24)), 2, 2, "#00f0ff");
+          px(r.x + 29, r.y + (50 - (((tick + 12) >> 1) % 24)), 3, 3, "#67e8f9");
           px(r.x + 46, r.y + 24, 18, 34, "#1e293b");
-          for (let ly = 0; ly < 4; ly++) { px(r.x + 49, r.y + 28 + ly * 7, 12, 3, ((tick >> 3) + ly) % 2 === 0 ? "#00f0ff" : "#0f172a"); }
           drawPixelAlien(r.x + 80, r.y + 42, 15, "#0369a1", true);
-        }
-        else if (r.type === "shield") {
+        } else if (r.type === "shield") {
           px(r.x + 12, r.y + 24, 44, 18, "#1e293b");
-          px(r.x + 14, r.y + 26, 12, 12, "#2e1065");
-          px(r.x + 28, r.y + 26, 12, 12, "#2e1065");
-          px(r.x + 42, r.y + 26, 12, 12, "#2e1065");
-          px(r.x + 16, r.y + 30, 8, 2, "#c084fc");
-          px(r.x + 30, r.y + 28, 8, 6, "#a855f7");
+          px(r.x + 14, r.y + 26, 12, 12, "#2e1065"); px(r.x + 28, r.y + 26, 12, 12, "#2e1065"); px(r.x + 42, r.y + 26, 12, 12, "#2e1065");
           px(r.x + 10, r.y + 42, 50, 5, "#334155");
           drawPixelAlien(r.x + 68, r.y + 42, 30, "#6b21a8", true);
-        }
-        else if (r.type === "cargo") {
+        } else if (r.type === "cargo") {
           for (let hx = 0; hx < 5; hx++) { px(r.x + 12 + hx * 8, r.y + 58, 4, 4, hx % 2 === 0 ? r.color : "#1e293b"); }
-          if (r.active) {
-            ctx.fillStyle = r.color === "#ff3b5c" ? "rgba(255,59,92,0.18)" : "rgba(255,176,32,0.16)";
-            ctx.fillRect(r.x + 14, r.y + 18, 36, 40);
-          }
+          if (r.active) { ctx.fillStyle = "rgba(255,176,32,0.16)"; ctx.fillRect(r.x + 14, r.y + 18, 36, 40); }
           const crateY = r.active ? 38 + Math.floor(Math.sin(tick * 0.15) * 3) : 44;
-          px(r.x + 24, r.y + crateY, 14, 14, r.color);
-          px(r.x + 26, r.y + crateY + 2, 10, 10, "#0b111e");
-          px(r.x + 28, r.y + crateY + 5, 6, 4, r.color);
+          px(r.x + 24, r.y + crateY, 14, 14, r.color); px(r.x + 26, r.y + crateY + 2, 10, 10, "#0b111e");
           drawPixelAlien(r.x + 66, r.y + 42, 45, "#b45309", r.active);
         }
 
         ctx.fillStyle = "#94a3b8"; ctx.font = "6px monospace";
-        ctx.fillText(r.sub1, r.x + 92, r.y + 34);
-        ctx.fillText(r.sub2, r.x + 92, r.y + 44);
+        ctx.fillText(r.sub1, r.x + 92, r.y + 34); ctx.fillText(r.sub2, r.x + 92, r.y + 44);
         px(r.x + 92, r.y + 52, 84, 13, "rgba(255,255,255,0.06)");
         ctx.fillStyle = r.color; ctx.font = "bold 7px monospace";
         ctx.fillText(r.status, r.x + 96, r.y + 61);
-        ctx.strokeStyle = r.color; ctx.lineWidth = 1;
-        ctx.strokeRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1);
+        ctx.strokeStyle = r.color; ctx.lineWidth = 1; ctx.strokeRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1);
       }
+
       function drawBelt(x1, y1, x2, y2, col) {
-        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-        ctx.save();
-        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
-        ctx.lineDashOffset = -(tick >> 1) % 8;
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-        ctx.restore();
+        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+        ctx.lineDashOffset = -(tick >> 1) % 8; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
       }
 
       function frame() {
         tick++;
         const st = window.factoryState || { newCount: 0, progCount: 0, doneCount: 0, urgentCount: 0 };
         px(0, 0, c.width, c.height, "#060912");
-
         for (let bx = 0; bx < c.width; bx += 20) { px(bx, 0, 1, c.height, "#0c1322"); }
         for (let by = 0; by < c.height; by += 20) { px(0, by, c.width, 1, "#0c1322"); }
 
@@ -303,45 +312,27 @@
         rooms[1].sub1 = "$495 STD / $2,495"; rooms[1].sub2 = "HTML + PREVIEW"; rooms[1].status = "VAT READY";
         rooms[2].sub1 = "DRIP + DUP GUARD"; rooms[2].sub2 = "SHIFT+B AIRLOCK"; rooms[2].status = "SHIELD UP";
 
-        const b4 = rooms[3];
-        b4.sub1 = "CLIENT_TASKS API"; b4.sub2 = "CLICK TO FILTER";
+        const b4 = rooms[3]; b4.sub1 = "CLIENT_TASKS API"; b4.sub2 = "CLICK TO FILTER";
         if (st.urgentCount > 0) { b4.color = "#ff3b5c"; b4.status = st.urgentCount + " URGENT!"; b4.active = true; }
         else if (st.newCount > 0) { b4.color = "#ffb020"; b4.status = st.newCount + " NEW SIGNAL"; b4.active = true; }
         else if (st.progCount > 0) { b4.color = "#00f0ff"; b4.status = st.progCount + " IN VAT"; b4.active = true; }
         else { b4.color = "#39ff14"; b4.status = "ALL BEAMED"; b4.active = false; }
 
-        drawBelt(195, 48, 252, 78, "#39ff14");
-        drawBelt(338, 78, 395, 48, "#00f0ff");
-        drawBelt(195, 140, 252, 112, "#c084fc");
-        drawBelt(338, 112, 395, 140, b4.color);
+        drawBelt(195, 48, 252, 78, "#39ff14"); drawBelt(338, 78, 395, 48, "#00f0ff");
+        drawBelt(195, 140, 252, 112, "#c084fc"); drawBelt(338, 112, 395, 140, b4.color);
 
+        const belts = [[195,48,252,78,"#39ff14"],[338,78,395,48,"#00f0ff"],[195,140,252,112,"#c084fc"],[338,112,395,140,b4.color]];
         for (let i = 0; i < 4; i++) {
           const prog = ((tick * 0.008) + i * 0.25) % 1;
-          const pts = [
-            [195, 48, 252, 78, "#39ff14"],
-            [338, 78, 395, 48, "#00f0ff"],
-            [195, 140, 252, 112, "#c084fc"],
-            [338, 112, 395, 140, b4.color]
-          ][i];
-          const cx = pts[0] + (pts[2] - pts[0]) * prog;
-          const cy = pts[1] + (pts[3] - pts[1]) * prog;
-          px(cx - 3, cy - 3, 6, 6, pts[4]);
-          px(cx - 1, cy - 1, 2, 2, "#ffffff");
+          const p = belts[i];
+          px(p[0] + (p[2] - p[0]) * prog - 3, p[1] + (p[3] - p[1]) * prog - 3, 6, 6, p[4]);
         }
 
-        px(248, 62, 94, 66, "#0e172a");
-        ctx.strokeStyle = "#00f0ff"; ctx.lineWidth = 1;
-        ctx.strokeRect(248.5, 62.5, 93, 65);
-        px(252, 66, 86, 12, "#162440");
-        ctx.fillStyle = "#00f0ff"; ctx.font = "bold 7px monospace"; ctx.textAlign = "center";
+        px(248, 62, 94, 66, "#0e172a"); ctx.strokeStyle = "#00f0ff"; ctx.lineWidth = 1; ctx.strokeRect(248.5, 62.5, 93, 65);
+        px(252, 66, 86, 12, "#162440"); ctx.fillStyle = "#00f0ff"; ctx.font = "bold 7px monospace"; ctx.textAlign = "center";
         ctx.fillText("OVERLORD BRIDGE", 295, 74);
-
-        px(283, 84, 24, 22, "#1e293b");
-        drawPixelAlien(295, 94, 8, "#eab308", true);
-        px(292, 86, 6, 2, "#facc15");
-
-        px(254, 112, 82, 12, "#060912");
-        ctx.fillStyle = "#39ff14"; ctx.font = "bold 7px monospace";
+        px(283, 84, 24, 22, "#1e293b"); drawPixelAlien(295, 94, 8, "#eab308", true); px(292, 86, 6, 2, "#facc15");
+        px(254, 112, 82, 12, "#060912"); ctx.fillStyle = "#39ff14"; ctx.font = "bold 7px monospace";
         ctx.fillText("DONE:" + st.doneCount + " ACT:" + (st.newCount + st.progCount), 295, 120);
 
         rooms.forEach(r => drawWorkstation(r));
@@ -352,10 +343,3 @@
   </script>
 </body>
 </html>
-
-
-
-
-
-
-
