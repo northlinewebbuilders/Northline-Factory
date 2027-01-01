@@ -118,7 +118,7 @@
             <option value="P06">Royal Navy & Amber</option>
             <option value="P08">Espresso & Copper</option>
             <option value="P09">Steel & Electric Blue</option>
-            <option value="P10">Graphite & Lime</option>
+            <option value="P10">Graphite & Lime</option><option value="SP1">★ Studio: Champagne & Obsidian</option><option value="SP2">★ Studio: Titanium & Emerald</option>
           </select>
         </div>
         <div>
@@ -127,7 +127,7 @@
             <option value="T3" selected>Crisp Light + Modern</option>
             <option value="T1">Warm Alabaster + Classic</option>
             <option value="T2">Dark Studio + Contrast</option>
-            <option value="T4">Soft Stone + Editorial</option>
+            <option value="T4">Soft Stone + Editorial</option><option value="ST1">★ Studio: Luxury Editorial Serif</option>
           </select>
         </div>
       </div>
@@ -157,6 +157,8 @@
         <label class="chk-row"><span>⭐ 5-Star Customer Reviews Strip</span><input type="checkbox" id="chkReviews" checked onchange="renderPreview()" /></label>
         <label class="chk-row"><span>📋 Instant Free Estimate Request Form</span><input type="checkbox" id="chkForm" checked onchange="renderPreview()" /></label>
         <label class="chk-row"><span>🛡️ Licensed & Local Trust Bar</span><input type="checkbox" id="chkTrust" checked onchange="renderPreview()" /></label>
+        <label class="chk-row" style="border-color:rgba(198,146,44,.45);background:#fffbeb;"><span>★ Studio: Project Showcase Grid</span><input type="checkbox" id="chkGallery" onchange="renderPreview()" /></label>
+        <label class="chk-row" style="border-color:rgba(198,146,44,.45);background:#fffbeb;"><span>👑 Dominator: Multi-Town SEO Grid</span><input type="checkbox" id="chkCounty" onchange="renderPreview()" /></label>
       </div>
 
       <div class="sec-label">4. Launch Your Website</div>
@@ -197,13 +199,13 @@
       P01:{p:'#0f172a',a:'#d4af37'}, P02:{p:'#1e293b',a:'#2563eb'}, P03:{p:'#14532d',a:'#d97706'},
       P04:{p:'#18181b',a:'#dc2626'}, P05:{p:'#090d16',a:'#059669'}, P06:{p:'#172554',a:'#d97706'},
       P07:{p:'#134e4a',a:'#ea580c'}, P08:{p:'#292524',a:'#c2410c'}, P09:{p:'#0f172a',a:'#0284c7'},
-      P10:{p:'#111827',a:'#4d7c0f'}
+      P10:{p:'#111827',a:'#4d7c0f'}, SP1:{p:'#090b10',a:'#d4af37'}, SP2:{p:'#06201b',a:'#10b981'}
     };
     const THEMES = {
       T1:{bg:'#faf8f5',card:'#ffffff',ink:'#1c1917',muted:'#57534e',font:'Georgia, serif'},
       T2:{bg:'#090d16',card:'#111827',ink:'#f8fafc',muted:'#94a3b8',font:'system-ui, sans-serif'},
       T3:{bg:'#f1f5f9',card:'#ffffff',ink:'#0f172a',muted:'#475569',font:'system-ui, sans-serif'},
-      T4:{bg:'#f4f4f5',card:'#ffffff',ink:'#18181b',muted:'#52525b',font:'"Trebuchet MS", sans-serif'}
+      T4:{bg:'#f4f4f5',card:'#ffffff',ink:'#18181b',muted:'#52525b',font:'"Trebuchet MS", sans-serif'}, ST1:{bg:'#0b0e17',card:'#131826',ink:'#f8fafc',muted:'#94a3b8',font:'Georgia, serif'}
     };
 
     function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2500); }
@@ -276,7 +278,9 @@
 
       const formHtml = showForm ? '<section id="estimate" style="max-width:720px;margin:0 auto 56px;padding:0 28px;"><div style="background:' + th.card + ';border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:30px;box-shadow:0 12px 30px rgba(0,0,0,.06);"><h3 style="font-size:24px;margin-bottom:6px;">Request Your Free Estimate</h3><p style="font-size:14px;color:' + th.muted + ';margin-bottom:18px;">Fill out the quick form below or call ' + name + ' directly at ' + phone + '.</p><div style="display:grid;gap:12px;"><input placeholder="Your Full Name" style="padding:12px;border:1px solid rgba(148,163,184,.35);border-radius:8px;" /><input placeholder="Phone Number" style="padding:12px;border:1px solid rgba(148,163,184,.35);border-radius:8px;" /><textarea rows="3" placeholder="Tell us about your project..." style="padding:12px;border:1px solid rgba(148,163,184,.35);border-radius:8px;"></textarea><button type="button" style="background:' + pal.a + ';color:#fff;border:none;padding:14px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;">Send Estimate Request</button></div></div></section>' : '';
 
-      const ctaHtml = '<section style="background:' + pal.p + ';color:#fff;padding:48px 28px;text-align:center;"><h2 style="font-size:28px;margin-bottom:10px;">Ready to Get Started With ' + name + '?</h2><p style="color:#cbd5e1;margin-bottom:20px;">Call ' + phone + ' for fast scheduling in ' + city + '.</p>' + ctaBtn + '</section>';
+      const galHtml = hasGallery ? '<section style="max-width:1040px;margin:0 auto 48px;padding:0 28px;"><div style="border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:28px;background:' + th.card + ';"><div style="color:#d4af37;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;">STUDIO PORTFOLIO SHOWCASE</div><h3 style="font-family:Georgia,serif;font-size:24px;margin-bottom:16px;">Featured ' + city + ' Projects</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;"><div style="height:130px;border-radius:10px;background:linear-gradient(135deg,#1e293b,#0f172a);display:flex;align-items:flex-end;padding:12px;color:#fff;font-size:12px;font-weight:700;">Custom Build • ' + city + '</div><div style="height:130px;border-radius:10px;background:linear-gradient(135deg,#134e4a,#06201b);display:flex;align-items:flex-end;padding:12px;color:#fff;font-size:12px;font-weight:700;">Full Renovation • Sullivan County</div><div style="height:130px;border-radius:10px;background:linear-gradient(135deg,#292524,#090b10);display:flex;align-items:flex-end;padding:12px;color:#f3d678;font-size:12px;font-weight:700;">Signature Craftsmanship</div></div></div></section>' : '';
+      const countyHtml = hasCounty ? '<section style="max-width:1040px;margin:0 auto 48px;padding:0 28px;"><div style="border:1px solid rgba(212,175,55,.4);border-radius:14px;padding:26px;background:' + th.card + ';"><div style="color:#d4af37;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;">MARKET DOMINATOR COVERAGE</div><h3 style="font-size:20px;margin-bottom:12px;">Serving All Towns Across Sullivan, Orange & Rockland Counties</h3><div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:600;"><span style="padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);">Monticello</span><span style="padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);">Middletown</span><span style="padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);">Liberty</span><span style="padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);">Newburgh</span><span style="padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);">Monroe</span><span style="padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);">New City</span></div></div></section>' : '';
+      const ctaHtml = galHtml + countyHtml + '<section style="background:' + pal.p + ';color:#fff;padding:48px 28px;text-align:center;"><h2 style="font-size:28px;margin-bottom:10px;">Ready to Get Started With ' + name + '?</h2><p style="color:#cbd5e1;margin-bottom:20px;">Call ' + phone + ' for fast scheduling in ' + city + '.</p>' + ctaBtn + '</section>';
 
       const doc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{background:' + th.bg + ';color:' + th.ink + ';font-family:' + th.font + ';line-height:1.5}</style></head><body><header style="background:' + th.card + ';padding:16px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(148,163,184,.2);"><strong style="font-size:17px;">' + name + '</strong><span style="font-weight:700;color:' + pal.a + ';font-size:14px;">' + phone + '</span></header>' + heroHtml + trustHtml + svcHtml + revHtml + formHtml + ctaHtml + '<footer style="padding:22px;text-align:center;font-size:12px;color:' + th.muted + ';">© ' + new Date().getFullYear() + ' ' + name + ' • ' + city + '</footer></body></html>';
       document.getElementById('previewFrame').srcdoc = doc;
@@ -291,3 +295,4 @@
   </script>
 </body>
 </html>
+
