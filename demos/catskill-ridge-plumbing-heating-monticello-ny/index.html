@@ -102,30 +102,10 @@
     &copy; 2026 Catskill Ridge Plumbing & Heating &bull; Monticello, NY &bull; Demo built by Northline Web Builders
   </footer>
 
-<script id="nl-sq-router">
-document.addEventListener('click', function(e) {
-  let el = e.target;
-  while (el && el !== document.body) {
-    const txt = (el.innerText || '').replace(/,/g, '');
-    if (/tier\s*[123]/i.test(txt) && txt.length < 400) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      const gbp = document.getElementById('nl-opt-gbp');
-      if (gbp && gbp.checked) window.open('https://square.link/u/J2YVjceA', '_blank');
-      if (txt.includes('4495')) { window.open('https://square.link/u/EXm2HZKn', '_blank'); return; }
-      if (txt.includes('299'))  { window.open('https://square.link/u/ldwZgVUw', '_blank'); return; }
-      if (txt.includes('2495')) { window.open('https://square.link/u/T1n86C92', '_blank'); return; }
-      if (txt.includes('129'))  { window.open('https://square.link/u/nokcY1Hg', '_blank'); return; }
-      if (txt.includes('495'))  { window.open('https://square.link/u/Ni5ahRNx', '_blank'); return; }
-      if (txt.includes('995') || txt.includes('199')) { window.open('https://square.link/u/T1n86C92', '_blank'); return; }
-      return;
-    }
-    el = el.parentElement;
-  }
-}, true);
-</script>
+
 </body>
 </html>
+
 
 
 
