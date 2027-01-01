@@ -85,34 +85,11 @@
   <main>
     <section class="mothership">
       <div class="deck-head">
-        <div class="deck-title">⚡ Active Alien Assembly Bays // Conveyor Telemetry</div>
-        <div class="overlord">OVERLORD CORE: ONLINE</div>
+        <div class="deck-title">🛸 MOTHERSHIP FACTORY FLOOR // LIVE CREW & CONVEYOR TELEMETRY</div>
+        <div class="overlord" id="overlordStatus">OVERLORD CORE: ONLINE</div>
       </div>
-      <div class="bays">
-        <div class="bay">
-          <div class="bay-top"><span class="bay-id">BAY 01 // RECON SCOUT</span><span class="orb"></span></div>
-          <h4>👽 Lead Abductor</h4>
-          <p>Scans Sullivan, Orange & Rockland trades and logs verified targets.</p>
-          <span class="bay-stat">CRON: DAILY AUTO FINDER</span>
-        </div>
-        <div class="bay">
-          <div class="bay-top"><span class="bay-id">BAY 02 // CLONE VAT</span><span class="orb plasma"></span></div>
-          <h4>🧬 Site Synthesizer</h4>
-          <p>Forges  Standard & ,495+ Studio builds with preview captures.</p>
-          <span class="bay-stat">MODE: MICRO-BATCH READY</span>
-        </div>
-        <div class="bay">
-          <div class="bay-top"><span class="bay-id">BAY 03 // PLASMA GATE</span><span class="orb"></span></div>
-          <h4>🛡️ Watchdog Shield</h4>
-          <p>Guards outreach drip pacing, duplicate filters & Shift+B airlock.</p>
-          <span class="bay-stat">SHIELD: LOCKED & ACTIVE</span>
-        </div>
-        <div class="bay">
-          <div class="bay-top"><span class="bay-id">BAY 04 // CARGO TELEPORT</span><span class="orb amber" id="bay4Orb"></span></div>
-          <h4>📦 Client Fulfillment</h4>
-          <p>Processes live photo swaps, pricing edits & GBP review upgrades.</p>
-          <span class="bay-stat" id="bay4Stat">SCANNING CLIENT_TASKS...</span>
-        </div>
+      <div style="position:relative;width:100%;border-radius:12px;overflow:hidden;border:1px solid #1e2942;background:#060912;">
+        <canvas id="factoryCanvas" width="1180" height="330" style="width:100%;height:auto;display:block;cursor:pointer;"></canvas>
       </div>
     </section>
     <div class="grid-top">
@@ -197,11 +174,7 @@
       document.getElementById("countDone").textContent = d;
       document.getElementById("countTotal").textContent = allTasks.length;
 
-      const bay4Stat = document.getElementById("bay4Stat");
-      const bay4Orb = document.getElementById("bay4Orb");
-      if (n > 0) { bay4Stat.textContent = n + " NEW SIGNAL(S) WAITING"; bay4Orb.className = "orb amber"; }
-      else if (p > 0) { bay4Stat.textContent = p + " IN CLONING VAT"; bay4Orb.className = "orb plasma"; }
-      else { bay4Stat.textContent = "ALL CARGO BEAMED"; bay4Orb.className = "orb"; }
+      window.factoryState = { newCount: n, progCount: p, doneCount: d, urgentCount: allTasks.filter(t => t.Status !== "Done" && getPriority(t["Update Details"]) === "URGENT").length };
     }
 
     function setFilter(f, el) {
@@ -241,7 +214,153 @@
       if (item) item.Status = status;
       updateStats(); renderTasks(); toast("Bay status: " + status);
     }
+    window.factoryState = { newCount: 0, progCount: 0, doneCount: 0, urgentCount: 0 };
+    (function initMothershipFloor() {
+      const c = document.getElementById("factoryCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      let tick = 0;
+
+      const rooms = [
+        { id: "BAY 01", name: "LEAD ABDUCTOR", sub: "Sullivan / Orange / Rockland", x: 60,  y: 42,  w: 225, h: 105, color: "#39ff14", status: "SCANNING" },
+        { id: "BAY 02", name: "SITE SYNTHESIZER", sub: "$495 Std & $2,495+ Studio", x: 895, y: 42,  w: 225, h: 105, color: "#00f0ff", status: "READY" },
+        { id: "BAY 03", name: "WATCHDOG SHIELD", sub: "Drip Cap & Shift+B Airlock", x: 60,  y: 190, w: 225, h: 105, color: "#a855f7", status: "LOCKED" },
+        { id: "BAY 04", name: "CARGO TELEPORT", sub: "Live Client_Tasks Queue", x: 895, y: 190, w: 225, h: 105, color: "#ffb020", status: "SYNCED" }
+      ];
+
+      const pods = Array.from({ length: 10 }, (_, i) => ({ t: i / 10, lane: i % 2 }));
+
+      c.addEventListener("click", e => {
+        const rect = c.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) * (c.width / rect.width);
+        const my = (e.clientY - rect.top) * (c.height / rect.height);
+        if (mx > 895 && my > 190) {
+          const pills = document.querySelectorAll(".pill");
+          if (pills[1]) pills[1].click();
+        }
+      });
+
+      function drawAlien(x, y, phase, color) {
+        const bob = Math.sin(tick * 0.1 + phase) * 3;
+        ctx.save();
+        ctx.translate(x, y + bob);
+        // Body
+        ctx.fillStyle = "#1b2838";
+        ctx.fillRect(-7, 4, 14, 12);
+        // Head
+        ctx.fillStyle = "#4ade80";
+        ctx.beginPath();
+        ctx.ellipse(0, -4, 9, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Eyes
+        ctx.fillStyle = "#05070c";
+        ctx.beginPath(); ctx.ellipse(-3.5, -4, 2.5, 4, -0.25, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(3.5, -4, 2.5, 4, 0.25, 0, Math.PI * 2); ctx.fill();
+        // Antenna glow
+        ctx.strokeStyle = color; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(0, -20); ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(0, -21, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      function drawConveyor(x1, y1, x2, y2, color, speed) {
+        ctx.strokeStyle = "#162038"; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+        ctx.save();
+        ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.setLineDash([8, 10]);
+        ctx.lineDashOffset = -(tick * speed) % 18;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.restore();
+      }
+
+      function frame() {
+        tick++;
+        const st = window.factoryState || { newCount: 0, progCount: 0, doneCount: 0, urgentCount: 0 };
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        // Background grid
+        ctx.strokeStyle = "rgba(30,41,66,0.35)"; ctx.lineWidth = 1;
+        for (let gx = 0; gx < c.width; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, c.height); ctx.stroke(); }
+        for (let gy = 0; gy < c.height; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(c.width, gy); ctx.stroke(); }
+
+        // Dynamic Bay 04 alert color
+        const b4 = rooms[3];
+        if (st.urgentCount > 0) { b4.color = "#ff3b5c"; b4.status = st.urgentCount + " URGENT!"; }
+        else if (st.newCount > 0) { b4.color = "#ffb020"; b4.status = st.newCount + " NEW SIGNAL"; }
+        else if (st.progCount > 0) { b4.color = "#00f0ff"; b4.status = st.progCount + " IN VAT"; }
+        else { b4.color = "#39ff14"; b4.status = "ALL BEAMED"; }
+
+        // Conveyors to/from Central Overlord Core (590, 165)
+        drawConveyor(285, 95, 515, 145, "#39ff14", 0.9);
+        drawConveyor(665, 145, 895, 95, "#00f0ff", 1.1);
+        drawConveyor(285, 242, 515, 185, "#a855f7", 0.8);
+        drawConveyor(665, 185, 895, 242, b4.color, st.newCount > 0 ? 1.8 : 0.9);
+
+        // Moving cargo pods
+        pods.forEach((p, idx) => {
+          p.t = (p.t + (st.newCount > 0 ? 0.0045 : 0.0025)) % 1;
+          const isLeft = idx % 2 === 0;
+          const isTop = idx < 5;
+          const sx = isLeft ? 285 : 665, sy = isTop ? (isLeft ? 95 : 145) : (isLeft ? 242 : 185);
+          const ex = isLeft ? 515 : 895, ey = isTop ? (isLeft ? 145 : 95) : (isLeft ? 185 : 242);
+          const px = sx + (ex - sx) * p.t;
+          const py = sy + (ey - sy) * p.t;
+          ctx.fillStyle = isTop ? "#00f0ff" : b4.color;
+          ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+
+        // Central Overlord Mothership Core
+        const pulse = 58 + Math.sin(tick * 0.06) * 4;
+        ctx.strokeStyle = "rgba(0,240,255,0.22)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(590, 165, pulse + 12, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.fillStyle = "#0e1628"; ctx.strokeStyle = "#00f0ff"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(590, 168, 76, 30, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = "rgba(57,255,20,0.18)"; ctx.strokeStyle = "#39ff14"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(590, 154, 34, Math.PI, 0); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = "#e6f0ff"; ctx.font = "bold 11px Segoe UI, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("OVERLORD CORE", 590, 173);
+        ctx.fillStyle = "#39ff14"; ctx.font = "bold 10px Segoe UI, sans-serif";
+        ctx.fillText("DONE: " + st.doneCount + " | ACTIVE: " + (st.newCount + st.progCount), 590, 214);
+
+        // Draw 4 Bays + Alien Crew
+        rooms.forEach((r, i) => {
+          ctx.fillStyle = "#0c1220"; ctx.strokeStyle = r.color; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.roundRect(r.x, r.y, r.w, r.h, 10); ctx.fill(); ctx.stroke();
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#7f91b5"; ctx.font = "bold 10px Segoe UI, sans-serif";
+          ctx.fillText(r.id, r.x + 12, r.y + 20);
+
+          ctx.fillStyle = "#e6f0ff"; ctx.font = "bold 13px Segoe UI, sans-serif";
+          ctx.fillText(r.name, r.x + 12, r.y + 40);
+
+          ctx.fillStyle = "#8da2c9"; ctx.font = "11px Segoe UI, sans-serif";
+          ctx.fillText(r.sub, r.x + 12, r.y + 58);
+
+          // Status pill
+          ctx.fillStyle = "rgba(255,255,255,0.06)";
+          ctx.fillRect(r.x + 12, r.y + 70, 125, 22);
+          ctx.fillStyle = r.color; ctx.font = "bold 10px Segoe UI, sans-serif";
+          ctx.fillText(r.status, r.x + 20, r.y + 84);
+
+          // Alien crew member operating station
+          drawAlien(r.x + r.w - 30, r.y + 66, i * 1.7, r.color);
+        });
+
+        requestAnimationFrame(frame);
+      }
+      frame();
+    })();
   </script>
 </body>
 </html>
+
+
 
