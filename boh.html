@@ -184,7 +184,7 @@
         allTasks = data;
         updateStats(); renderTasks();
       } catch (err) {
-        list.innerHTML = '<div class="card">Telemetry link interrupted. Click Scan Bays to retry.</div>';
+        toast("Link error: " + err.message);
       }
     }
 
@@ -244,3 +244,4 @@
   </script>
 </body>
 </html>
+
