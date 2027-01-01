@@ -2,73 +2,127 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="robots" content="noindex, nofollow" />`r`n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Northline | Back of House</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORTHLINE // MOTHERSHIP BOH</title>
   <style>
-    :root { --bg:#090b10; --panel:#111520; --border:#1e2536; --text:#e6ebf5; --muted:#8b95ab; --accent:#38bdf8; --green:#22c55e; --amber:#f59e0b; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:Inter,system-ui,-apple-system,sans-serif; }
-    body { background:var(--bg); color:var(--text); min-height:100vh; }
-    .lock { position:fixed; inset:0; background:#07090d; display:flex; align-items:center; justify-content:center; z-index:999; }
-    .lock-box { background:var(--panel); border:1px solid var(--border); padding:2rem; border-radius:14px; width:320px; text-align:center; }
-    .lock-box h2 { font-size:1.1rem; margin-bottom:.5rem; }
-    .lock-box p { color:var(--muted); font-size:.85rem; margin-bottom:1rem; }
-    .lock-box input { width:100%; padding:.7rem; border-radius:8px; border:1px solid var(--border); background:#0b0e16; color:#fff; text-align:center; font-size:1.1rem; letter-spacing:.25em; margin-bottom:.75rem; }
-    .btn { background:var(--accent); color:#041019; border:none; padding:.6rem 1rem; border-radius:8px; font-weight:600; cursor:pointer; font-size:.85rem; text-decoration:none; display:inline-flex; align-items:center; gap:.4rem; }
-    .btn-ghost { background:#161c2b; color:var(--text); border:1px solid var(--border); }
-    .btn-sm { padding:.4rem .75rem; font-size:.78rem; }
-    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding:1.25rem 2rem; border-bottom:1px solid var(--border); background:#0c0f17; }
-    .brand { font-weight:700; letter-spacing:.04em; font-size:1rem; }
-    .brand span { color:var(--accent); }
-    .dock { display:flex; flex-wrap:wrap; gap:.6rem; }
-    main { max-width:1200px; margin:0 auto; padding:1.75rem 2rem; }
-    .grid-top { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin-bottom:2rem; }
-    .stat { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.25rem; }
-    .stat small { color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; }
-    .stat strong { display:block; font-size:1.65rem; margin-top:.3rem; }
+    :root { --bg:#05070c; --hull:#0c111d; --bay:#111829; --border:#1e2942; --text:#e6f0ff; --muted:#7f91b5; --plasma:#00f0ff; --alien:#39ff14; --amber:#ffb020; --crimson:#ff3b5c; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Inter,system-ui,sans-serif; }
+    body { background:radial-gradient(circle at 50% 0%,#0d162c 0%,var(--bg) 65%); color:var(--text); min-height:100vh; }
+    .lock { position:fixed; inset:0; background:#04060a; display:flex; align-items:center; justify-content:center; z-index:999; }
+    .lock-box { background:var(--hull); border:1px solid var(--plasma); box-shadow:0 0 35px rgba(0,240,255,.15); padding:2rem; border-radius:16px; width:330px; text-align:center; }
+    .lock-box h2 { font-size:1.05rem; letter-spacing:.12em; text-transform:uppercase; color:var(--plasma); margin-bottom:.4rem; }
+    .lock-box p { color:var(--muted); font-size:.82rem; margin-bottom:1.1rem; }
+    .lock-box input { width:100%; padding:.75rem; border-radius:8px; border:1px solid var(--border); background:#060911; color:var(--alien); text-align:center; font-size:1.2rem; letter-spacing:.35em; margin-bottom:.8rem; }
+    .btn { background:var(--plasma); color:#031018; border:none; padding:.55rem .95rem; border-radius:8px; font-weight:700; cursor:pointer; font-size:.8rem; text-decoration:none; display:inline-flex; align-items:center; gap:.4rem; }
+    .btn-ghost { background:#131b2e; color:var(--text); border:1px solid var(--border); }
+    .btn-ghost:hover { border-color:var(--plasma); }
+    .btn-sm { padding:.38rem .72rem; font-size:.75rem; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 2rem; border-bottom:1px solid var(--border); background:rgba(12,17,29,.9); }
+    .brand { font-weight:800; letter-spacing:.08em; font-size:.95rem; display:flex; align-items:center; gap:.6rem; }
+    .brand span { color:var(--alien); }
+    .dock { display:flex; flex-wrap:wrap; gap:.55rem; }
+    main { max-width:1260px; margin:0 auto; padding:1.5rem 2rem; }
+    .mothership { background:var(--hull); border:1px solid var(--border); border-radius:16px; padding:1.25rem; margin-bottom:1.75rem; box-shadow:inset 0 0 40px rgba(0,240,255,.04); }
+    .deck-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:.5rem; }
+    .deck-title { font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--plasma); font-weight:700; }
+    .overlord { font-size:.75rem; color:var(--alien); background:rgba(57,255,20,.08); border:1px solid rgba(57,255,20,.25); padding:.25rem .7rem; border-radius:999px; }
+    .bays { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+    .bay { background:var(--bay); border:1px solid var(--border); border-radius:12px; padding:1rem; position:relative; overflow:hidden; }
+    .bay::after { content:""; position:absolute; bottom:0; left:-100%; width:200%; height:3px; background:repeating-linear-gradient(90deg,var(--plasma) 0 12px,transparent 12px 24px); animation:conveyor 2.5s linear infinite; opacity:.65; }
+    @keyframes conveyor { 0% { transform:translateX(0); } 100% { transform:translateX(24px); } }
+    .bay-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:.5rem; }
+    .bay-id { font-size:.7rem; letter-spacing:.1em; color:var(--muted); font-weight:700; }
+    .orb { width:10px; height:10px; border-radius:50%; background:var(--alien); box-shadow:0 0 10px var(--alien); }
+    .orb.amber { background:var(--amber); box-shadow:0 0 10px var(--amber); }
+    .orb.plasma { background:var(--plasma); box-shadow:0 0 10px var(--plasma); }
+    .bay h4 { font-size:.95rem; margin-bottom:.25rem; }
+    .bay p { font-size:.78rem; color:var(--muted); line-height:1.4; margin-bottom:.65rem; }
+    .bay-stat { font-size:.75rem; font-weight:700; color:var(--plasma); background:rgba(0,240,255,.07); padding:.3rem .6rem; border-radius:6px; display:inline-block; }
+    .grid-top { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.9rem; margin-bottom:1.5rem; }
+    .stat { background:var(--hull); border:1px solid var(--border); border-radius:12px; padding:.95rem 1.15rem; }
+    .stat small { color:var(--muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; }
+    .stat strong { display:block; font-size:1.55rem; margin-top:.25rem; }
     .section-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:.75rem; }
-    .filters { display:flex; gap:.5rem; }
-    .pill { background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:.4rem .85rem; border-radius:999px; cursor:pointer; font-size:.8rem; }
-    .pill.active { border-color:var(--accent); color:var(--text); }
-    .tasks { display:grid; gap:.9rem; }
-    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:1.25rem; display:grid; gap:.65rem; }
+    .filters { display:flex; gap:.45rem; flex-wrap:wrap; }
+    .pill { background:var(--hull); border:1px solid var(--border); color:var(--muted); padding:.38rem .8rem; border-radius:999px; cursor:pointer; font-size:.78rem; }
+    .pill.active { border-color:var(--plasma); color:var(--text); }
+    .tasks { display:grid; gap:.85rem; }
+    .card { background:var(--hull); border:1px solid var(--border); border-radius:12px; padding:1.15rem; display:grid; gap:.6rem; }
     .card-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
-    .badge { padding:.22rem .65rem; border-radius:999px; font-size:.72rem; font-weight:600; }
-    .badge-New { background:rgba(56,189,248,.15); color:var(--accent); }
-    .badge-InProgress { background:rgba(245,158,11,.15); color:var(--amber); }
-    .badge-Done { background:rgba(34,197,94,.15); color:var(--green); }
-    .meta { color:var(--muted); font-size:.8rem; }
-    .details { background:#0b0e16; border:1px solid var(--border); padding:.85rem; border-radius:8px; font-size:.88rem; line-height:1.45; white-space:pre-wrap; }
-    .actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.25rem; }
-    .toast { position:fixed; bottom:1.25rem; right:1.25rem; background:#161c2b; border:1px solid var(--accent); padding:.65rem 1rem; border-radius:8px; font-size:.82rem; display:none; }
+    .badges { display:flex; gap:.4rem; align-items:center; }
+    .badge { padding:.2rem .6rem; border-radius:999px; font-size:.7rem; font-weight:700; letter-spacing:.04em; }
+    .badge-New { background:rgba(0,240,255,.15); color:var(--plasma); }
+    .badge-InProgress { background:rgba(255,176,32,.15); color:var(--amber); }
+    .badge-Done { background:rgba(57,255,20,.15); color:var(--alien); }
+    .prio-URGENT { background:rgba(255,59,92,.2); color:var(--crimson); border:1px solid rgba(255,59,92,.4); }
+    .prio-STANDARD { background:rgba(0,240,255,.1); color:var(--plasma); }
+    .prio-LOW { background:rgba(127,145,181,.15); color:var(--muted); }
+    .meta { color:var(--muted); font-size:.78rem; }
+    .details { background:#070b14; border:1px solid var(--border); padding:.8rem; border-radius:8px; font-size:.86rem; line-height:1.45; white-space:pre-wrap; }
+    .actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.2rem; }
+    .toast { position:fixed; bottom:1.25rem; right:1.25rem; background:#131b2e; border:1px solid var(--plasma); padding:.6rem 1rem; border-radius:8px; font-size:.8rem; display:none; z-index:1000; }
   </style>
 </head>
 <body>
   <div class="lock" id="lockScreen">
     <div class="lock-box">
-      <h2>Northline Back of House</h2>
-      <p>Enter founder PIN to unlock client operations</p>
-      <input type="password" id="pinInput" maxlength="8" placeholder="••••" autofocus />
-      <button class="btn" style="width:100%;justify-content:center;" onclick="unlock()">Unlock BOH</button>
+      <h2>🛸 MOTHERSHIP // BOH</h2>
+      <p>Transmit clearance code to unlock command bays</p>
+      <input type="password" id="pinInput" maxlength="12" placeholder="••••" autofocus />
+      <button class="btn" style="width:100%;justify-content:center;" onclick="unlock()">ENGAGE AIRLOCK</button>
     </div>
   </div>
   <header>
-    <div class="brand">NORTHLINE <span>// BACK OF HOUSE</span></div>
+    <div class="brand">🛸 NORTHLINE <span>// MOTHERSHIP DECK</span></div>
     <div class="dock">
-      <button class="btn btn-ghost btn-sm" onclick="copyText('https://google.com','Client Update Form URL copied')">Copy Update Form Link</button>
-      <a class="btn btn-ghost btn-sm" href="https://google.com" target="_blank">Open Master Sheet ↗</a>
-      <button class="btn btn-ghost btn-sm" onclick="loadTasks()">Refresh Queue</button>
+      <button class="btn btn-ghost btn-sm" onclick="copyText('https://docs.google.com/forms/d/e/1FAIpQLSdhC5FL2mi0wy4uEhGwA5f0PhX5u77pFNMsbe0L-7HUpPTwgg/viewform','Client Update Form URL copied')">Copy Update Form</button>
+      <a class="btn btn-ghost btn-sm" href="https://docs.google.com/spreadsheets/d/1J_lhYEhUZf549VfnGr66E1JO3fanXbKDJHWYLuLWWxE/edit#gid=0" target="_blank">Master Sheet ↗</a>
+      <button class="btn btn-ghost btn-sm" onclick="loadTasks()">Scan Bays</button>
       <a class="btn btn-sm" href="index.html">← Front of House</a>
     </div>
   </header>
   <main>
+    <section class="mothership">
+      <div class="deck-head">
+        <div class="deck-title">⚡ Active Alien Assembly Bays // Conveyor Telemetry</div>
+        <div class="overlord">OVERLORD CORE: ONLINE</div>
+      </div>
+      <div class="bays">
+        <div class="bay">
+          <div class="bay-top"><span class="bay-id">BAY 01 // RECON SCOUT</span><span class="orb"></span></div>
+          <h4>👽 Lead Abductor</h4>
+          <p>Scans Sullivan, Orange & Rockland trades and logs verified targets.</p>
+          <span class="bay-stat">CRON: DAILY AUTO FINDER</span>
+        </div>
+        <div class="bay">
+          <div class="bay-top"><span class="bay-id">BAY 02 // CLONE VAT</span><span class="orb plasma"></span></div>
+          <h4>🧬 Site Synthesizer</h4>
+          <p>Forges  Standard & ,495+ Studio builds with preview captures.</p>
+          <span class="bay-stat">MODE: MICRO-BATCH READY</span>
+        </div>
+        <div class="bay">
+          <div class="bay-top"><span class="bay-id">BAY 03 // PLASMA GATE</span><span class="orb"></span></div>
+          <h4>🛡️ Watchdog Shield</h4>
+          <p>Guards outreach drip pacing, duplicate filters & Shift+B airlock.</p>
+          <span class="bay-stat">SHIELD: LOCKED & ACTIVE</span>
+        </div>
+        <div class="bay">
+          <div class="bay-top"><span class="bay-id">BAY 04 // CARGO TELEPORT</span><span class="orb amber" id="bay4Orb"></span></div>
+          <h4>📦 Client Fulfillment</h4>
+          <p>Processes live photo swaps, pricing edits & GBP review upgrades.</p>
+          <span class="bay-stat" id="bay4Stat">SCANNING CLIENT_TASKS...</span>
+        </div>
+      </div>
+    </section>
     <div class="grid-top">
-      <div class="stat"><small>New Requests</small><strong id="countNew">0</strong></div>
-      <div class="stat"><small>In Progress</small><strong id="countProg">0</strong></div>
-      <div class="stat"><small>Completed</small><strong id="countDone">0</strong></div>
-      <div class="stat"><small>Total Logged Tasks</small><strong id="countTotal">0</strong></div>
+      <div class="stat"><small>Incoming Signals (New)</small><strong id="countNew">0</strong></div>
+      <div class="stat"><small>In Cloning Vat</small><strong id="countProg">0</strong></div>
+      <div class="stat"><small>Beamed Complete</small><strong id="countDone">0</strong></div>
+      <div class="stat"><small>Total Cargo Logs</small><strong id="countTotal">0</strong></div>
     </div>
     <div class="section-head">
-      <h3>Client Update Queue</h3>
+      <h3>Client Fulfillment Queue</h3>
       <div class="filters">
         <button class="pill active" onclick="setFilter('ALL',this)">All</button>
         <button class="pill" onclick="setFilter('New',this)">New</button>
@@ -76,31 +130,29 @@
         <button class="pill" onclick="setFilter('Done',this)">Done</button>
       </div>
     </div>
-    <div class="tasks" id="taskList"><div class="meta">Loading Client_Tasks...</div></div>
+    <div class="tasks" id="taskList"><div class="meta">Awaiting airlock clearance...</div></div>
   </main>
   <div class="toast" id="toast"></div>
   <script>
-    let userPin = sessionStorage.getItem("nl_boh_pin") || "";
     const API_URL = "https://script.google.com/macros/s/AKfycbwvckzyGU_94yvvwbNm2K-bVrqzpg0QrpB0ZrLVGoXvtumiS6G9XCiSuQznrGQVgovSJmw/exec";
+    let userPin = sessionStorage.getItem("nl_boh_pin") || "";
     let allTasks = [];
     let currentFilter = "ALL";
 
-    if (userPin) {
-      document.getElementById("lockScreen").style.display = "none";
-      loadTasks();
-    }
+    if (userPin) { loadTasks(false); }
     document.getElementById("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
 
     async function unlock() {
       const entered = document.getElementById("pinInput").value.trim();
-      if (!entered) { toast("Enter PIN"); return; }
+      if (!entered) { toast("Enter clearance code"); return; }
       userPin = entered;
       await loadTasks(true);
     }
 
-        function esc(s) {
+    function esc(s) {
       return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
+
     function toast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg; t.style.display = "block";
@@ -108,6 +160,13 @@
     }
 
     function copyText(txt, label) { navigator.clipboard.writeText(txt); toast(label); }
+
+    function getPriority(details) {
+      const d = String(details || "").toUpperCase();
+      if (d.includes("URGENT") || d.includes("EMERGENCY") || d.includes("ASAP")) return "URGENT";
+      if (d.includes("LOW")) return "LOW";
+      return "STANDARD";
+    }
 
     async function loadTasks(fromUnlock = false) {
       const list = document.getElementById("taskList");
@@ -117,7 +176,7 @@
         if (data.error === "Unauthorized") {
           sessionStorage.removeItem("nl_boh_pin");
           userPin = "";
-          if (fromUnlock) toast("Incorrect PIN");
+          if (fromUnlock) toast("Access Denied: Invalid Code");
           return;
         }
         sessionStorage.setItem("nl_boh_pin", userPin);
@@ -125,15 +184,24 @@
         allTasks = data;
         updateStats(); renderTasks();
       } catch (err) {
-        list.innerHTML = '<div class="card">Could not fetch Client_Tasks.</div>';
+        list.innerHTML = '<div class="card">Telemetry link interrupted. Click Scan Bays to retry.</div>';
       }
     }
 
     function updateStats() {
-      document.getElementById("countNew").textContent = allTasks.filter(t => t.Status === "New").length;
-      document.getElementById("countProg").textContent = allTasks.filter(t => t.Status === "In Progress").length;
-      document.getElementById("countDone").textContent = allTasks.filter(t => t.Status === "Done").length;
+      const n = allTasks.filter(t => t.Status === "New").length;
+      const p = allTasks.filter(t => t.Status === "In Progress").length;
+      const d = allTasks.filter(t => t.Status === "Done").length;
+      document.getElementById("countNew").textContent = n;
+      document.getElementById("countProg").textContent = p;
+      document.getElementById("countDone").textContent = d;
       document.getElementById("countTotal").textContent = allTasks.length;
+
+      const bay4Stat = document.getElementById("bay4Stat");
+      const bay4Orb = document.getElementById("bay4Orb");
+      if (n > 0) { bay4Stat.textContent = n + " NEW SIGNAL(S) WAITING"; bay4Orb.className = "orb amber"; }
+      else if (p > 0) { bay4Stat.textContent = p + " IN CLONING VAT"; bay4Orb.className = "orb plasma"; }
+      else { bay4Stat.textContent = "ALL CARGO BEAMED"; bay4Orb.className = "orb"; }
     }
 
     function setFilter(f, el) {
@@ -145,41 +213,34 @@
     function renderTasks() {
       const list = document.getElementById("taskList");
       const filtered = currentFilter === "ALL" ? allTasks : allTasks.filter(t => t.Status === currentFilter);
-      if (!filtered.length) { list.innerHTML = '<div class="meta">No tasks in this view.</div>'; return; }
+      if (!filtered.length) { list.innerHTML = '<div class="meta">No cargo signals in this bay.</div>'; return; }
       list.innerHTML = filtered.slice().reverse().map(t => {
         const badgeClass = "badge-" + String(t.Status || "New").replace(/\s+/g, "");
-        const fileBtn = String(t["Photo / File Link"] || "").startsWith("https://")
-          ? '<a class="btn btn-ghost btn-sm" href="' + t["Photo / File Link"] + '" target="_blank">View Uploads ↗</a>' : '';
+        const prio = getPriority(t["Update Details"]);
+        const fileUrl = String(t["Photo / File Link"] || "");
+        const fileBtn = fileUrl.startsWith("https://")
+          ? '<a class="btn btn-ghost btn-sm" href="' + esc(fileUrl) + '" target="_blank">Inspect Cargo ↗</a>' : '';
         return '<div class="card">' +
-          '<div class="card-top"><div><strong>' + esc(t["Business Name"] || "Unnamed Client") + '</strong> <span class="meta">• ' + esc(t["Task ID"] || "") + '</span></div>' +
-          '<span class="badge ' + badgeClass + '">' + (t.Status || "New") + '</span></div>' +
-          '<div class="meta">' + esc(t["Update Type"] || "") + ' | Section: ' + esc(t["Page / Section"] || "General") + ' | ' + esc(t["Contact Email"] || "") + '</div>' +
+          '<div class="card-top">' +
+            '<div><strong>' + esc(t["Business Name"] || "Unnamed Client") + '</strong> <span class="meta">• ' + esc(t["Task ID"] || "") + '</span></div>' +
+            '<div class="badges"><span class="badge prio-' + prio + '">' + prio + '</span><span class="badge ' + badgeClass + '">' + esc(t.Status || "New") + '</span></div>' +
+          '</div>' +
+          '<div class="meta">' + esc(t["Update Type"] || "") + ' | Bay: ' + esc(t["Page / Section"] || "General") + ' | ' + esc(t["Contact Email"] || "") + '</div>' +
           '<div class="details">' + esc(t["Update Details"] || "") + '</div>' +
           '<div class="actions">' + fileBtn +
-            '<button class="btn btn-ghost btn-sm" onclick="setStatus(' + t.rowNumber + ',\'In Progress\')">Mark In Progress</button>' +
-            '<button class="btn btn-sm" onclick="setStatus(' + t.rowNumber + ',\'Done\')">Mark Done</button>' +
+            '<button class="btn btn-ghost btn-sm" onclick="setStatus(' + t.rowNumber + ',\'In Progress\')">Move to Vat</button>' +
+            '<button class="btn btn-sm" onclick="setStatus(' + t.rowNumber + ',\'Done\')">Beam Complete</button>' +
           '</div></div>';
       }).join("");
     }
 
     async function setStatus(rowNumber, status) {
-      toast("Updating status...");
+      toast("Transmitting bay update...");
       await fetch(API_URL, { method: "POST", body: JSON.stringify({ key: userPin, rowNumber, status }) });
       const item = allTasks.find(t => t.rowNumber === rowNumber);
       if (item) item.Status = status;
-      updateStats(); renderTasks(); toast("Updated to " + status);
+      updateStats(); renderTasks(); toast("Bay status: " + status);
     }
   </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
