@@ -171,3 +171,171 @@
   </div>
 
   <div class="toast" id="toast"></div>
+  <script>
+    let sfxOn = localStorage.getItem('nl_sfx') !== 'off';
+    let allItems = [], visibleItems = [], filter = 'all', selectedSlug = null;
+    const getSent = () => JSON.parse(localStorage.getItem('nl_sent') || '{}');
+
+    function blip(freq = 520, endFreq = 880, dur = 0.14) {
+      if (!sfxOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + dur);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function toggleSfx(btn) {
+      sfxOn = !sfxOn; localStorage.setItem('nl_sfx', sfxOn ? 'on' : 'off');
+      btn.textContent = sfxOn ? 'SFX: ON' : 'SFX: OFF';
+      if (sfxOn) blip(440, 880, 0.14);
+    }
+
+    function showToast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m; t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2300);
+    }
+
+    function isHighTicket(x) {
+      return x.pitch_type === 'high_ticket' || /high-ticket|builder|excavat|septic|roof|hvac|paving|asphalt|tree|crane|well|solar|foundation/i.test(`${x.business_name} ${x.category}`);
+    }
+
+    function getPitch(x) {
+      return `Hi ${x.business_name} team — I put together a quick homepage concept for your business in ${x.city || 'the Hudson Valley'}. No pressure at all, just wanted to show you what a modern mobile-ready refresh could look like:\n${x.live_url}\n\nLet me know if you'd like to claim it!`;
+    }
+
+    function setFilter(f, btn) {
+      filter = f;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const labels = { all: 'All Builds', high_ticket: 'High-Ticket Studio ($2,495+)', unsent: 'Ready to Pitch', sent: 'Pitched / Sent' };
+      document.getElementById('viewTitle').textContent = labels[f] || 'All Builds';
+      renderStream();
+    }
+
+    function updateCounts() {
+      const sent = getSent();
+      document.getElementById('cAll').textContent = allItems.length;
+      document.getElementById('cHt').textContent = allItems.filter(isHighTicket).length;
+      document.getElementById('cSent').textContent = allItems.filter(x => sent[x.slug]).length;
+      document.getElementById('cUnsent').textContent = allItems.filter(x => !sent[x.slug]).length;
+    }
+
+    function renderStream() {
+      updateCounts();
+      const sent = getSent();
+      const q = (document.getElementById('search')?.value || '').toLowerCase().trim();
+      visibleItems = allItems.filter(x => {
+        const matchF = filter === 'all' ? true : filter === 'high_ticket' ? isHighTicket(x) : filter === 'sent' ? !!sent[x.slug] : !sent[x.slug];
+        const matchQ = !q || `${x.business_name} ${x.category} ${x.city} ${x.phone}`.toLowerCase().includes(q);
+        return matchF && matchQ;
+      });
+
+      const list = document.getElementById('streamList');
+      if (!visibleItems.length) {
+        list.innerHTML = '<div class="insp-empty" style="padding:2rem;">No matching builds.</div>';
+        document.getElementById('inspectorPane').innerHTML = '<div class="insp-empty">Nothing selected.</div>';
+        return;
+      }
+      if (!visibleItems.some(x => x.slug === selectedSlug)) selectedSlug = visibleItems[0].slug;
+
+      list.innerHTML = visibleItems.map(x => {
+        const ht = isHighTicket(x);
+        const isSent = !!sent[x.slug];
+        const sel = x.slug === selectedSlug ? ' selected' : '';
+        return `<div class="row${sel}${isSent ? ' sent' : ''}" onclick="selectBuild('${x.slug}')">
+          <div class="row-top">
+            <div class="row-biz"><span class="dot${ht ? ' ht' : ''}"></span>${x.business_name}</div>
+            <div style="display:flex;gap:.35rem;">
+              ${isSent ? '<span class="badge b-sent">Sent ✓</span>' : ''}
+              <span class="badge ${ht ? 'b-ht' : 'b-std'}">${ht ? '$2,495+ Studio' : '$495 Trade'}</span>
+            </div>
+          </div>
+          <div class="row-sub">${x.category || 'Local Business'} • ${x.city || 'Hudson Valley, NY'}</div>
+        </div>`;
+      }).join('');
+
+      renderInspector();
+    }
+    function selectBuild(slug) { selectedSlug = slug; renderStream(); }
+
+    function renderInspector() {
+      const pane = document.getElementById('inspectorPane');
+      const x = visibleItems.find(i => i.slug === selectedSlug);
+      if (!x) return;
+      const ht = isHighTicket(x);
+      const isSent = !!getSent()[x.slug];
+      const pitch = getPitch(x);
+
+      pane.innerHTML = `
+        <div class="preview-frame"><img src="${x.preview_png}?t=${Date.now()}" alt="${x.business_name}" onerror="this.style.display='none'" /></div>
+        <div class="insp-title">${x.business_name}</div>
+        <div class="insp-tags">
+          <span class="badge ${ht ? 'b-ht' : 'b-std'}">${ht ? 'High-Ticket Studio Tier' : 'Standard Trade Tier'}</span>
+          ${isSent ? '<span class="badge b-sent">Outreach Logged</span>' : ''}
+        </div>
+        <div class="insp-grid">
+          <div class="meta-cell"><small>Category</small><span>${x.category || 'Trade'}</span></div>
+          <div class="meta-cell"><small>Location</small><span>${x.city || 'NY'}</span></div>
+          <div class="meta-cell"><small>Phone</small><span>${x.phone || 'No phone listed'}</span></div>
+          <div class="meta-cell"><small>Hours</small><span>${x.opening_hours || 'Standard'}</span></div>
+        </div>
+        <div class="nav-label" style="margin-left:0;">Outreach Pitch</div>
+        <div class="pitch-box" id="pitchBox">${pitch}</div>
+        <div class="action-stack">
+          <a class="btn btn-accent" href="${x.live_url}" target="_blank">Launch Live Demo ↗</a>
+          <div class="action-row">
+            <button class="btn btn-glass" id="copyPitchBtn">Copy Pitch ⧉</button>
+            <button class="btn btn-glass" id="copyImgBtn">Copy Preview PNG 🖼</button>
+          </div>
+          <button class="btn btn-glass" onclick="toggleSent('${x.slug}')">${isSent ? 'Unmark Sent' : 'Mark Pitch Sent ✓'}</button>
+        </div>
+      `;
+
+      document.getElementById('copyPitchBtn').onclick = () => {
+        navigator.clipboard.writeText(pitch);
+        toggleSent(x.slug, true);
+        blip(520, 880, 0.14);
+        showToast('Pitch copied & marked sent!');
+      };
+
+      document.getElementById('copyImgBtn').onclick = async () => {
+        try {
+          const res = await fetch(x.preview_png + '?t=' + Date.now());
+          const blob = await res.blob();
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          blip(600, 980, 0.14);
+          showToast('Preview PNG copied to clipboard!');
+        } catch (e) { showToast('Right-click preview image to copy'); }
+      };
+    }
+
+    function toggleSent(slug, silent = false) {
+      const s = getSent();
+      if (s[slug] && !silent) delete s[slug]; else s[slug] = true;
+      localStorage.setItem('nl_sent', JSON.stringify(s));
+      if (!silent) { blip(400, 720, 0.12); showToast(s[slug] ? 'Marked as sent' : 'Reset to unsent'); }
+      renderStream();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.shiftKey && (e.key === 'B' || e.key === 'b') && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        location.href = 'boh.html';
+        return;
+      }
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) || !visibleItems.length) return;
+      const idx = visibleItems.findIndex(i => i.slug === selectedSlug);
+      if (e.key === 'ArrowDown' || e.key === 'j') { selectedSlug = visibleItems[(idx + 1) % visibleItems.length].slug; renderStream(); }
+      if (e.key === 'ArrowUp' || e.key === 'k') { selectedSlug = visibleItems[(idx - 1 + visibleItems.length) % visibleItems.length].slug; renderStream(); }
+    });
+
+    fetch('./manifest.json?t=' + Date.now()).then(r => r.json()).then(d => { allItems = d.slice().reverse(); renderStream(); });
+  </script>
+</body>
+</html>
