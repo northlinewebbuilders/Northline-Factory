@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northline // 1-Tap 5-Star Review Generator</title>
+  <style>
+    :root {
+      --bg: #07080b; --glass: rgba(14,18,28,.75); --border: rgba(255,255,255,.09);
+      --border-hi: rgba(56,189,248,.4); --text: #f1f5f9; --muted: #8894ab;
+      --accent: #38bdf8; --gold: #facc15; --emerald: #10b981;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; padding: 1.5rem 2rem 3rem; }
+    header { max-width: 1180px; margin: 0 auto 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .brand { font-weight: 700; font-size: .95rem; display: flex; align-items: center; gap: .5rem; }
+    .grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 380px 1fr; gap: 1.25rem; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--glass); backdrop-filter: blur(18px); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; display: grid; gap: .9rem; align-content: start; }
+    .panel h2 { font-size: .85rem; font-family: var(--mono); color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+    label { display: block; font-size: .74rem; color: var(--muted); margin-bottom: .3rem; font-weight: 500; }
+    input { width: 100%; background: rgba(6,8,13,.8); border: 1px solid var(--border); color: var(--text); padding: .6rem .75rem; border-radius: 8px; font-size: .82rem; outline: none; }
+    input:focus { border-color: var(--border-hi); }
+    .btn { background: var(--accent); color: #041019; border: none; padding: .58rem .9rem; border-radius: 8px; font-size: .8rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; }
+    .btn-ghost { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--border-hi); }
+    .qr-card { background: #ffffff; color: #0f172a; border-radius: 14px; padding: 1.5rem; text-align: center; max-width: 310px; margin: 0 auto; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+    .qr-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: .25rem; }
+    .qr-card .stars { color: #eab308; font-size: 1.45rem; letter-spacing: .12em; margin-bottom: .65rem; }
+    .qr-card img { width: 190px; height: 190px; margin: .5rem auto; display: block; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px; }
+    .qr-card p { font-size: .78rem; color: #475569; margin-top: .5rem; font-weight: 600; }
+    .box { background: rgba(6,8,13,.75); border: 1px solid var(--border); border-radius: 8px; padding: .8rem; font-size: .8rem; line-height: 1.5; color: #cbd5e1; white-space: pre-wrap; }
+    .row-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+    .toast { position: fixed; bottom: 1rem; right: 1rem; background: #151922; border: 1px solid var(--border-hi); padding: .55rem .95rem; border-radius: 8px; font-size: .78rem; display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">⭐ NORTHLINE // 1-TAP 5-STAR REVIEW GENERATOR</div>
+    <div style="display:flex;gap:.5rem;">
+      <a class="btn btn-ghost" href="boh.html">← Back of House</a>
+      <a class="btn btn-ghost" href="index.html">Front of House</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>01 // Client Configuration</h2>
+      <div>
+        <label>Client Business Name</label>
+        <input id="bizName" value="845TreePro" oninput="renderAll()" />
+      </div>
+      <div>
+        <label>Direct Google Review URL (or Place ID Link)</label>
+        <input id="revUrl" value="https://google.com" oninput="renderAll()" />
+      </div>
+      <div>
+        <label>Owner Email (For Private 1–3 Star Feedback)</label>
+        <input id="ownerEmail" value="dispatch@845treepro.com" oninput="renderAll()" />
+      </div>
+      <div class="row-btns">
+        <button class="btn" onclick="downloadClientPage()">Download Client Funnel .HTML ⬇</button>
+        <button class="btn btn-ghost" onclick="window.print()">Print QR Counter Card 🖨</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>02 // Deliverable Assets</h2>
+      <div class="qr-card" id="qrCard">
+        <h3 id="cardBiz">845TreePro</h3>
+        <div class="stars">★★★★★</div>
+        <img id="qrImg" alt="Review QR Code" />
+        <p>Scan with your phone camera for a 1-tap Google review!</p>
+      </div>
+
+      <label>Ready-to-Send Customer SMS Request</label>
+      <div class="box" id="smsBox"></div>
+      <div class="row-btns">
+        <button class="btn btn-ghost" onclick="copyEl('smsBox','SMS script copied')">Copy SMS Script ⧉</button>
+        <button class="btn btn-ghost" onclick="copyEl('revUrl','Review URL copied',true)">Copy Direct Link ⧉</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2300); }
+    function copyEl(id, label, isInput = false) {
+      const val = isInput ? document.getElementById(id).value : document.getElementById(id).textContent;
+      navigator.clipboard.writeText(val); toast(label);
+    }
+
+    function renderAll() {
+      const biz = document.getElementById('bizName').value.trim() || 'Our Team';
+      const url = document.getElementById('revUrl').value.trim() || 'https://google.com';
+      document.getElementById('cardBiz').textContent = biz;
+      document.getElementById('qrImg').src = 'https://qrserver.com' + encodeURIComponent(url);
+      document.getElementById('smsBox').textContent = `Hi! Thanks for choosing ${biz} today. If we earned 5 stars, would you tap this link to leave us a quick Google review? It takes 15 seconds and helps our local team a ton:\n${url}`;
+    }
+
+    function downloadClientPage() {
+      const biz = document.getElementById('bizName').value.trim() || 'Business';
+      const url = document.getElementById('revUrl').value.trim();
+      const mail = document.getElementById('ownerEmail').value.trim();
+      const page = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review ${biz}</title><style>body{font-family:system-ui,sans-serif;background:#090d16;color:#f8fafc;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:1.5rem;text-align:center}.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:2rem;max-width:420px;width:100%}h1{font-size:1.35rem;margin-bottom:.5rem}p{color:#94a3b8;font-size:.9rem;margin-bottom:1.5rem}.stars{display:flex;justify-content:center;gap:.5rem;font-size:2.2rem;cursor:pointer}.star{color:#334155;transition:color .15s}.star:hover,.star.on{color:#facc15}</style></head><body><div class="card"><h1>How did ${biz} do today?</h1><p>Tap a star rating below to share your experience.</p><div class="stars" id="s">${[1,2,3,4,5].map(n=>`<span class="star" onclick="rate(${n})">★</span>`).join('')}</div></div><script>function rate(n){if(n>=4){location.href=${JSON.stringify(url)};}else{location.href='mailto:${mail}?subject='+encodeURIComponent('Private Feedback for ${biz} ('+n+' Stars)');}}<\/script></body></html>`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
+      a.download = biz.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-review-funnel.html';
+      a.click();
+      toast('Client review funnel downloaded!');
+    }
+    renderAll();
+  </script>
+</body>
+</html>
