@@ -208,6 +208,32 @@
       T4:{bg:'#f4f4f5',card:'#ffffff',ink:'#18181b',muted:'#52525b',font:'"Trebuchet MS", sans-serif'}, ST1:{bg:'#0b0e17',card:'#131826',ink:'#f8fafc',muted:'#94a3b8',font:'Georgia, serif'}
     };
 
+        let edition = 'std';
+    function setEdition(ed) {
+      edition = ed;
+      const isStu = (ed === 'studio');
+      const bStd = document.getElementById('tabStd'), bStu = document.getElementById('tabStu');
+      bStd.style.background = isStu ? 'transparent' : '#fff';
+      bStd.style.color = isStu ? '#475569' : '#0f172a';
+      bStd.style.boxShadow = isStu ? 'none' : '0 2px 8px rgba(0,0,0,.08)';
+      bStu.style.background = isStu ? 'linear-gradient(135deg,#e5b84b,#c6922c)' : 'transparent';
+      bStu.style.color = isStu ? '#0f172a' : '#475569';
+      bStu.style.boxShadow = isStu ? '0 4px 12px rgba(198,146,44,.25)' : 'none';
+
+      const toggleOpts = (selId, matchFn, fallbackVal) => {
+        const sel = document.getElementById(selId);
+        Array.from(sel.options).forEach(o => { o.hidden = !matchFn(o.value); });
+        if (sel.selectedOptions[0] && sel.selectedOptions[0].hidden) sel.value = fallbackVal;
+      };
+
+      toggleOpts('selH', v => isStu ? ['H5','H6','H7','H8'].includes(v) : ['H1','H2','H3','H4'].includes(v), isStu ? 'H5' : 'H2');
+      toggleOpts('selP', v => isStu ? ['SP1','SP2','P01','P05','P06'].includes(v) : !['SP1','SP2'].includes(v), isStu ? 'SP1' : 'P07');
+      toggleOpts('selT', v => isStu ? ['ST1','T2','T1'].includes(v) : v !== 'ST1', isStu ? 'ST1' : 'T3');
+      toggleOpts('selPlan', v => isStu ? ['2495','299','4495'].includes(v) : ['495','129','995'].includes(v), isStu ? '2495' : '495');
+
+      updateCheckoutBtn();
+      renderPreview();
+    }
     function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2500); }
     function updateCheckoutBtn() { document.getElementById('btnCheckout').textContent = LABELS[document.getElementById('selPlan').value]; }
     function launchCheckout() {
@@ -221,7 +247,7 @@
       btn.classList.add('active');
     }
     function shuffleAll() {
-      ['selH','selS','selP','selT','selC'].forEach(id => { const el = document.getElementById(id); el.selectedIndex = Math.floor(Math.random() * el.options.length); });
+      ['selH','selS','selP','selT','selC'].forEach(id => { const el = document.getElementById(id); const vis = Array.from(el.options).filter(o => !o.hidden); const pick = vis[Math.floor(Math.random() * vis.length)]; if (pick) el.value = pick.value; });
       renderPreview(); showToast('New design combination generated!');
     }
     function shareDesign() {
@@ -291,9 +317,10 @@
     });
 
     loadFromUrl();
-    renderPreview();
+    setEdition(edition);
   </script>
 </body>
 </html>
+
 
 
