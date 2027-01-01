@@ -249,7 +249,25 @@
       btn.classList.toggle('active', isFullStage);
     }
     function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2400); }
-    function updateCheckoutBtn() { document.getElementById('btnCheckout').textContent = LABELS[document.getElementById('selPlan').value]; }
+    function updateCheckoutBtn() {
+      const p = document.getElementById('selPlan').value;
+      const gbp = document.getElementById('chkGbp').checked;
+      const base = Number(p);
+      const isMo = (p === '129' || p === '299');
+      const btn = document.getElementById('btnCheckout');
+      const tot = document.getElementById('totalAmt');
+      if (!gbp) {
+        btn.textContent = LABELS[p];
+        if (tot) tot.textContent = isMo ? ('$0 down + $' + base + '/mo') : ('$' + base.toLocaleString() + ' one-time');
+      } else if (isMo) {
+        btn.textContent = 'Checkout: $250 Setup + $' + base + '/mo →';
+        if (tot) tot.textContent = '$250 one-time + $' + base + '/mo';
+      } else {
+        const sum = '$' + (base + 250).toLocaleString();
+        btn.textContent = 'Checkout (' + sum + ' Total — 2 Items) →';
+        if (tot) tot.textContent = '$' + base.toLocaleString() + ' + $250 GBP = ' + sum;
+      }
+    }
     function launchCheckout() {
       if (document.getElementById('chkGbp').checked) window.open('https://square.link/u/J2YVjceA', '_blank');
       window.open(LINKS[document.getElementById('selPlan').value] || LINKS['495'], '_blank');
@@ -471,6 +489,7 @@
   </script>
 </body>
 </html>
+
 
 
 
