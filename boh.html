@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />`r`n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Northline | Back of House</title>
   <style>
     :root { --bg:#090b10; --panel:#111520; --border:#1e2536; --text:#e6ebf5; --muted:#8b95ab; --accent:#38bdf8; --green:#22c55e; --amber:#f59e0b; }
@@ -98,6 +98,9 @@
       await loadTasks(true);
     }
 
+        function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
     function toast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg; t.style.display = "block";
@@ -145,13 +148,13 @@
       if (!filtered.length) { list.innerHTML = '<div class="meta">No tasks in this view.</div>'; return; }
       list.innerHTML = filtered.slice().reverse().map(t => {
         const badgeClass = "badge-" + String(t.Status || "New").replace(/\s+/g, "");
-        const fileBtn = t["Photo / File Link"] && t["Photo / File Link"] !== "None"
+        const fileBtn = String(t["Photo / File Link"] || "").startsWith("https://")
           ? '<a class="btn btn-ghost btn-sm" href="' + t["Photo / File Link"] + '" target="_blank">View Uploads ↗</a>' : '';
         return '<div class="card">' +
-          '<div class="card-top"><div><strong>' + (t["Business Name"] || "Unnamed Client") + '</strong> <span class="meta">• ' + (t["Task ID"] || "") + '</span></div>' +
+          '<div class="card-top"><div><strong>' + esc(t["Business Name"] || "Unnamed Client") + '</strong> <span class="meta">• ' + esc(t["Task ID"] || "") + '</span></div>' +
           '<span class="badge ' + badgeClass + '">' + (t.Status || "New") + '</span></div>' +
-          '<div class="meta">' + (t["Update Type"] || "") + ' | Section: ' + (t["Page / Section"] || "General") + ' | ' + (t["Contact Email"] || "") + '</div>' +
-          '<div class="details">' + (t["Update Details"] || "") + '</div>' +
+          '<div class="meta">' + esc(t["Update Type"] || "") + ' | Section: ' + esc(t["Page / Section"] || "General") + ' | ' + esc(t["Contact Email"] || "") + '</div>' +
+          '<div class="details">' + esc(t["Update Details"] || "") + '</div>' +
           '<div class="actions">' + fileBtn +
             '<button class="btn btn-ghost btn-sm" onclick="setStatus(' + t.rowNumber + ',\'In Progress\')">Mark In Progress</button>' +
             '<button class="btn btn-sm" onclick="setStatus(' + t.rowNumber + ',\'Done\')">Mark Done</button>' +
@@ -169,6 +172,7 @@
   </script>
 </body>
 </html>
+
 
 
 
