@@ -4,312 +4,96 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Northline Web Builders // Studio Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #06080d;
-      --glass: rgba(14, 18, 28, 0.68);
-      --glass-hi: rgba(22, 28, 43, 0.78);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hi: rgba(56, 189, 248, 0.35);
-      --text: #f1f5f9;
-      --muted: #8894ab;
-      --accent: #38bdf8;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --purple: #a855f7;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --bg: #050608; --glass: rgba(13,16,23,.62); --glass-hi: rgba(24,29,41,.78);
+      --border: rgba(255,255,255,.08); --border-hi: rgba(229,193,88,.45);
+      --text: #f8fafc; --muted: #94a3b8; --accent: #e5c158; --emerald: #10b981;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --serif: 'Cormorant Garamond', Georgia, serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; }
     body::before {
       content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
       background:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.12), transparent 42%),
-        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.06), transparent 55%);
+        radial-gradient(circle at 12% 10%, rgba(229,193,88,.14), transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(56,189,248,.08), transparent 42%);
     }
-
-    /* 3-Pane Glass Shell */
     .shell { position: relative; z-index: 1; display: grid; grid-template-columns: 260px 1fr 430px; height: 100vh; }
-        .mob-back { display: none; }
-    @media (max-width: 1040px) {
-      html, body { overflow: auto; }
-      .shell { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
-      .rail { border-right: none; border-bottom: 1px solid var(--border); padding: .85rem 1rem; }
-      .nav-group { grid-template-columns: repeat(2, 1fr); margin-bottom: .65rem; }
-      .tier-card, .nav-label { display: none; }
-      .stream { height: auto; border-right: none; overflow: visible; }
-      .inspector {
-        position: fixed; inset: 0; z-index: 200; height: 100dvh;
-        transform: translateX(100%); transition: transform .22s ease;
-        background: rgba(10, 13, 22, 0.96) !important;
-      }
-      .inspector.open { transform: translateX(0); }
-      .mob-back {
-        display: flex; align-items: center; justify-content: space-between;
-        padding-bottom: .85rem; margin-bottom: .9rem; border-bottom: 1px solid var(--border);
-      }
+    .rail, .inspector, .stream-head {
+      background: var(--glass); backdrop-filter: blur(32px) saturate(160%); -webkit-backdrop-filter: blur(32px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 20px 50px rgba(0,0,0,.55);
     }
-
-    /* Left Glass Rail */
-    .rail {
-      background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; padding: 1.15rem; overflow-y: auto;
-    }
+    .rail { border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; padding: 1.15rem; overflow-y: auto; max-height: 100vh; gap: 1rem; }
+    .rail::-webkit-scrollbar { width: 5px; }
+    .rail::-webkit-scrollbar-thumb { background: rgba(229,193,88,.35); border-radius: 999px; }
     .brand { display: flex; align-items: center; justify-content: space-between; padding-bottom: .9rem; border-bottom: 1px solid var(--border); }
-    .brand-left { display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: .88rem; letter-spacing: .02em; }
-    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .brand-left { display: flex; align-items: center; gap: .55rem; font-family: var(--serif); font-size: 1.32rem; font-weight: 700; }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
     .sfx-btn { background: rgba(255,255,255,.05); border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: .64rem; padding: .22rem .48rem; border-radius: 5px; cursor: pointer; }
-
-    .search-wrap { margin: .9rem 0; }
-    .search-wrap input {
-      width: 100%; background: rgba(6, 8, 13, 0.65); border: 1px solid var(--border); color: var(--text);
-      padding: .55rem .75rem; border-radius: 8px; font-size: .78rem; outline: none;
-    }
-    .search-wrap input:focus { border-color: var(--border-hi); }
-
-    .nav-label { font-family: var(--mono); font-size: .64rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin: .6rem 0 .35rem .45rem; }
-    .nav-group { display: grid; gap: .25rem; margin-bottom: 1rem; }
-    .nav-btn {
-      background: transparent; border: 1px solid transparent; color: var(--muted); padding: .48rem .65rem;
-      border-radius: 8px; font-size: .79rem; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left;
-    }
+    .search-wrap { margin: .85rem 0; }
+    .search-wrap input { width: 100%; background: rgba(6,8,13,.65); border: 1px solid var(--border); color: var(--text); padding: .55rem .75rem; border-radius: 8px; font-size: .78rem; outline: none; }
+    .nav-label { font-family: var(--mono); font-size: .64rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin: .55rem 0 .35rem .45rem; }
+    .nav-group { display: grid; gap: .25rem; margin-bottom: .95rem; }
+    .nav-btn { background: transparent; border: 1px solid transparent; color: var(--muted); padding: .48rem .65rem; border-radius: 8px; font-size: .79rem; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left; }
     .nav-btn:hover { background: rgba(255,255,255,.04); color: var(--text); }
-    .nav-btn.active { background: var(--glass-hi); border-color: var(--border-hi); color: var(--text); box-shadow: 0 4px 20px rgba(0,0,0,.25); }
+    .nav-btn.active { background: var(--glass-hi); border-color: var(--border-hi); color: var(--text); }
     .cnt { font-family: var(--mono); font-size: .68rem; background: rgba(0,0,0,.35); padding: .1rem .42rem; border-radius: 4px; color: var(--muted); }
-
-    .tier-card {
-      background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 9px; padding: .7rem .8rem; font-size: .74rem; line-height: 1.45; color: var(--muted);
-    }
-    .tier-card strong { color: var(--text); display: block; font-size: .76rem; margin-bottom: .2rem; }
-
-    /* Center Stream */
-    .stream { display: flex; flex-direction: column; border-right: 1px solid var(--border); height: 100vh; overflow: hidden; background: rgba(8, 10, 16, 0.45); }
-    .stream-head {
-      padding: .95rem 1.25rem; border-bottom: 1px solid var(--border); background: var(--glass);
-      backdrop-filter: blur(16px); display: flex; justify-content: space-between; align-items: center; gap: .75rem;
-    }
-    .stream-head h1 { font-size: .9rem; font-weight: 600; }
+    .stream { display: flex; flex-direction: column; border-right: 1px solid var(--border); height: 100vh; overflow: hidden; background: rgba(8,10,16,.45); }
+    .stream-head { padding: .95rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+    .stream-head h1 { font-family: var(--serif); font-size: 1.32rem; font-weight: 700; }
     .kbd-hint { font-family: var(--mono); font-size: .68rem; color: var(--muted); }
     .stream-list { flex: 1; overflow-y: auto; }
-    .row { padding: .85rem 1.25rem; border-bottom: 1px solid var(--border); cursor: pointer; display: grid; gap: .32rem; transition: background .12s; }
+    .row { padding: .85rem 1.25rem; border-bottom: 1px solid var(--border); cursor: pointer; display: grid; gap: .32rem; }
     .row:hover { background: rgba(255,255,255,.035); }
-    .row.selected { background: rgba(56, 189, 248, 0.09); box-shadow: inset 3px 0 0 var(--accent); }
+    .row.selected { background: linear-gradient(90deg, rgba(229,193,88,.13), rgba(229,193,88,.02)); box-shadow: inset 3px 0 0 var(--accent); }
     .row.sent { opacity: .62; }
     .row-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
     .row-biz { font-size: .88rem; font-weight: 600; display: flex; align-items: center; gap: .5rem; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-    .dot.ht { background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #38bdf8; flex-shrink: 0; }
+    .dot.ht { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
     .row-sub { font-size: .75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .badge { font-family: var(--mono); font-size: .63rem; font-weight: 600; padding: .14rem .45rem; border-radius: 4px; text-transform: uppercase; }
-    .b-ht { background: rgba(168,85,247,.18); color: #d8b4fe; border: 1px solid rgba(168,85,247,.3); }
-    .b-std { background: rgba(56,189,248,.14); color: var(--accent); }
+    .b-ht { background: rgba(229,193,88,.16); color: #f3d678; border: 1px solid rgba(229,193,88,.32); }
+    .b-std { background: rgba(56,189,248,.14); color: #7dd3fc; }
     .b-sent { background: rgba(16,185,129,.16); color: var(--emerald); }
-
-    /* Right Glass Preview Inspector */
-    .inspector {
-      background: var(--glass); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      display: flex; flex-direction: column; height: 100vh; overflow-y: auto; padding: 1.25rem;
-    }
+    .inspector { display: flex; flex-direction: column; height: 100vh; overflow-y: auto; padding: 1.25rem; }
     .insp-empty { margin: auto; text-align: center; color: var(--muted); font-size: .82rem; }
-    .preview-frame {
-      width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-hi);
-      background: #05070c; margin-bottom: 1rem; position: relative; box-shadow: 0 12px 32px rgba(0,0,0,.45);
-    }
+    .preview-frame { width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid rgba(229,193,88,.3); background: #0c0f16; margin-bottom: 1rem; position: relative; padding-top: 22px; box-shadow: 0 18px 45px rgba(0,0,0,.65); }
+    .preview-frame::before { content: "●  ●  ●   NORTHLINE STUDIO PREVIEW"; position: absolute; top: 0; left: 0; right: 0; height: 22px; background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.07); font-family: var(--mono); font-size: 9px; letter-spacing: .12em; color: var(--muted); display: flex; align-items: center; padding: 0 10px; }
     .preview-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .insp-title { font-size: 1.12rem; font-weight: 700; margin-bottom: .35rem; }
+    .insp-title { font-family: var(--serif); font-size: 1.55rem; font-weight: 700; line-height: 1.15; margin-bottom: .35rem; }
     .insp-tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .9rem; }
     .insp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-bottom: .95rem; }
-    .meta-cell { background: rgba(255,255,255,.035); border: 1px solid var(--border); border-radius: 8px; padding: .5rem .68rem; }
+    .meta-cell { background: rgba(8,10,15,.55); border: 1px solid var(--border); border-radius: 8px; padding: .5rem .68rem; }
     .meta-cell small { display: block; font-size: .63rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
     .meta-cell span { font-size: .77rem; font-weight: 500; word-break: break-word; }
-    .pitch-box { background: rgba(6, 8, 13, 0.65); border: 1px solid var(--border); border-radius: 8px; padding: .8rem; font-size: .79rem; line-height: 1.5; color: #cbd5e1; white-space: pre-wrap; margin-bottom: 1rem; }
-    .btn {
-      background: var(--text); color: #05070c; border: none; padding: .52rem .85rem; border-radius: 8px;
-      font-size: .78rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-    }
-    .btn-glass { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--border); }
-    .btn-glass:hover { border-color: var(--border-hi); background: rgba(255,255,255,.1); }
-    .btn-accent { background: var(--accent); color: #041019; }
+    .pitch-box { background: rgba(8,10,15,.55); border: 1px solid var(--border); border-radius: 8px; padding: .8rem; font-size: .79rem; line-height: 1.5; color: #cbd5e1; white-space: pre-wrap; margin-bottom: 1rem; }
+    .btn { border: none; padding: .52rem .85rem; border-radius: 8px; font-size: .78rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; }
+    .btn-glass { background: rgba(255,255,255,.045); color: var(--text); border: 1px solid var(--border); }
+    .btn-glass:hover { background: rgba(229,193,88,.1); border-color: rgba(229,193,88,.45); }
+    .btn-accent { background: linear-gradient(135deg, #f3d678 0%, #d4af37 100%); color: #090a0d; font-weight: 700; }
     .action-stack { display: grid; gap: .5rem; }
     .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-    .toast { position: fixed; bottom: 1rem; right: 1rem; background: var(--glass-hi); backdrop-filter: blur(14px); border: 1px solid var(--border-hi); color: var(--text); padding: .55rem .95rem; border-radius: 8px; font-size: .76rem; display: none; z-index: 1000; }
-  </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #050608 !important;
-      --glass: rgba(13, 16, 23, 0.62) !important;
-      --glass-hi: rgba(24, 29, 41, 0.78) !important;
-      --border: rgba(255, 255, 255, 0.08) !important;
-      --border-hi: rgba(229, 193, 88, 0.42) !important;
-      --text: #f8fafc !important;
-      --muted: #94a3b8 !important;
-      --accent: #e5c158 !important;
-      --mono: 'JetBrains Mono', ui-monospace, monospace !important;
-      --sans: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
-      --serif: 'Cormorant Garamond', Georgia, serif !important;
-    }
-    body::before {
-      background:
-        radial-gradient(circle at 12% 10%, rgba(229, 193, 88, 0.13), transparent 38%),
-        radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.09), transparent 42%),
-        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.025), transparent 60%) !important;
-    }
-    .rail, .inspector, .stream-head, .lock-card {
-      backdrop-filter: blur(32px) saturate(160%) !important;
-      -webkit-backdrop-filter: blur(32px) saturate(160%) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), 0 20px 50px rgba(0, 0, 0, 0.55) !important;
-    }
-    .brand-left, .brand, .insp-title, .lock-card h2, .stream-head h1 {
-      font-family: var(--serif) !important;
-      font-size: 1.32rem !important;
-      letter-spacing: 0.01em !important;
-      font-weight: 700 !important;
-    }
-    .insp-title { font-size: 1.55rem !important; line-height: 1.15 !important; }
-    .pulse { background: #e5c158 !important; box-shadow: 0 0 12px #e5c158 !important; }
-    .row.selected {
-      background: linear-gradient(90deg, rgba(229, 193, 88, 0.12), rgba(229, 193, 88, 0.02)) !important;
-      box-shadow: inset 3px 0 0 #e5c158 !important;
-    }
-    .btn-accent {
-      background: linear-gradient(135deg, #f3d678 0%, #d4af37 100%) !important;
-      color: #090a0d !important;
-      font-weight: 700 !important;
-      box-shadow: 0 6px 20px rgba(229, 193, 88, 0.28) !important;
-    }
-    .btn-glass, .btn-ghost {
-      background: rgba(255, 255, 255, 0.045) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
-      transition: all 0.18s ease !important;
-    }
-    .btn-glass:hover, .btn-ghost:hover {
-      background: rgba(229, 193, 88, 0.1) !important;
-      border-color: rgba(229, 193, 88, 0.45) !important;
-      transform: translateY(-1px);
-    }
-    .preview-frame {
-      border: 1px solid rgba(229, 193, 88, 0.3) !important;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
-      padding-top: 22px !important;
-      background: #0c0f16 !important;
-    }
-    .preview-frame::before {
-      content: "●  ●  ●   NORTHLINE STUDIO PREVIEW";
-      position: absolute; top: 0; left: 0; right: 0; height: 22px;
-      background: rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; color: #94a3b8;
-      display: flex; align-items: center; padding: 0 10px;
-    }
-    .meta-cell, .pitch-box, .brief-box, .clock-box {
-      background: rgba(8, 10, 15, 0.55) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    .toast { position: fixed; bottom: 1rem; right: 1rem; background: var(--glass-hi); border: 1px solid var(--border-hi); color: var(--text); padding: .55rem .95rem; border-radius: 8px; font-size: .76rem; display: none; z-index: 1000; }
+    .mob-back { display: none; }
+    @media (max-width: 1040px) {
+      html, body { overflow: auto; }
+      .shell { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
+      .rail { border-right: none; border-bottom: 1px solid var(--border); padding: .85rem 1rem; max-height: none; }
+      .nav-group { grid-template-columns: repeat(2, 1fr); margin-bottom: .65rem; }
+      .nav-label { display: none; }
+      .stream { height: auto; border-right: none; overflow: visible; }
+      .inspector { position: fixed; inset: 0; z-index: 200; height: 100dvh; transform: translateX(100%); transition: transform .22s ease; background: rgba(10,13,22,.97); }
+      .inspector.open { transform: translateX(0); }
+      .mob-back { display: flex; align-items: center; justify-content: space-between; padding-bottom: .85rem; margin-bottom: .9rem; border-bottom: 1px solid var(--border); }
     }
   </style>
-
-  <!-- LUXURY_SKIN_START -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #050608 !important;
-      --glass: rgba(13, 16, 23, 0.62) !important;
-      --glass-hi: rgba(24, 29, 41, 0.78) !important;
-      --border: rgba(255, 255, 255, 0.08) !important;
-      --border-hi: rgba(229, 193, 88, 0.45) !important;
-      --text: #f8fafc !important;
-      --muted: #94a3b8 !important;
-      --accent: #e5c158 !important;
-      --mono: 'JetBrains Mono', ui-monospace, monospace !important;
-      --sans: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
-      --serif: 'Cormorant Garamond', Georgia, serif !important;
-    }
-    body::before {
-      background:
-        radial-gradient(circle at 12% 10%, rgba(229, 193, 88, 0.14), transparent 38%),
-        radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.08), transparent 42%),
-        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.025), transparent 60%) !important;
-    }
-    .lock {
-      background:
-        radial-gradient(circle at 50% 35%, rgba(229, 193, 88, 0.14), transparent 48%),
-        rgba(5, 6, 8, 0.92) !important;
-      backdrop-filter: blur(24px) saturate(150%) !important;
-      -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
-    }
-    .lock-card {
-      background: rgba(13, 16, 23, 0.74) !important;
-      border: 1px solid rgba(229, 193, 88, 0.38) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 28px 70px rgba(0, 0, 0, 0.75) !important;
-      text-align: center !important;
-    }
-    .lock-card input {
-      background: rgba(5, 6, 8, 0.75) !important;
-      border: 1px solid rgba(255, 255, 255, 0.12) !important;
-      color: #f3d678 !important;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
-    }
-    .lock-card input:focus {
-      border-color: #e5c158 !important;
-      box-shadow: 0 0 0 3px rgba(229, 193, 88, 0.16) !important;
-    }
-    .rail, .inspector, .stream-head, .lock-card {
-      backdrop-filter: blur(32px) saturate(160%) !important;
-      -webkit-backdrop-filter: blur(32px) saturate(160%) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), 0 20px 50px rgba(0, 0, 0, 0.55) !important;
-    }
-    .brand-left, .brand, .insp-title, .lock-card h2, .stream-head h1 {
-      font-family: var(--serif) !important;
-      font-size: 1.35rem !important;
-      letter-spacing: 0.01em !important;
-      font-weight: 700 !important;
-    }
-    .insp-title { font-size: 1.55rem !important; line-height: 1.15 !important; }
-    .pulse { background: #e5c158 !important; box-shadow: 0 0 12px #e5c158 !important; }
-    .row.selected {
-      background: linear-gradient(90deg, rgba(229, 193, 88, 0.13), rgba(229, 193, 88, 0.02)) !important;
-      box-shadow: inset 3px 0 0 #e5c158 !important;
-    }
-    .btn-accent {
-      background: linear-gradient(135deg, #f3d678 0%, #d4af37 100%) !important;
-      color: #090a0d !important;
-      font-weight: 700 !important;
-      box-shadow: 0 6px 20px rgba(229, 193, 88, 0.28) !important;
-    }
-    .btn-glass, .btn-ghost {
-      background: rgba(255, 255, 255, 0.045) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
-      transition: all 0.18s ease !important;
-    }
-    .btn-glass:hover, .btn-ghost:hover {
-      background: rgba(229, 193, 88, 0.1) !important;
-      border-color: rgba(229, 193, 88, 0.45) !important;
-      transform: translateY(-1px);
-    }
-    .preview-frame {
-      border: 1px solid rgba(229, 193, 88, 0.3) !important;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
-      padding-top: 22px !important;
-      background: #0c0f16 !important;
-    }
-    .preview-frame::before {
-      content: "●  ●  ●   NORTHLINE STUDIO PREVIEW";
-      position: absolute; top: 0; left: 0; right: 0; height: 22px;
-      background: rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; color: #94a3b8;
-      display: flex; align-items: center; padding: 0 10px;
-    }
-    .meta-cell, .pitch-box, .brief-box, .clock-box {
-      background: rgba(8, 10, 15, 0.55) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-    }
-  </style>
-  <!-- LUXURY_SKIN_END -->
 </head>
 <body>
   <div class="shell">
@@ -319,11 +103,7 @@
           <div class="brand-left"><span class="pulse"></span> NORTHLINE STUDIO</div>
           <button class="sfx-btn" id="sfxBtn" onclick="toggleSfx(this)">SFX: ON</button>
         </div>
-
-        <div class="search-wrap">
-          <input id="search" type="search" oninput="renderStream()" placeholder="Search business, trade, town..." />
-        </div>
-
+        <div class="search-wrap"><input id="search" type="search" oninput="renderStream()" placeholder="Search business, trade, town..." /></div>
         <div class="nav-label">Demo Pipeline</div>
         <div class="nav-group">
           <button class="nav-btn active" onclick="setFilter('all',this)">All Builds <span class="cnt" id="cAll">0</span></button>
@@ -331,23 +111,18 @@
           <button class="nav-btn" onclick="setFilter('unsent',this)">Ready to Pitch <span class="cnt" id="cUnsent">0</span></button>
           <button class="nav-btn" onclick="setFilter('sent',this)">Pitched / Sent <span class="cnt" id="cSent">0</span></button>
         </div>
-
-                <div class="nav-label">Square Checkout Vault</div>
+        <div class="nav-label">Square Checkout Vault</div>
         <div class="nav-group">
-          <button class="nav-btn" onclick="copyLink('https://square.link/u/Ni5ahRNx','Standard Trade ($495) link copied')">Standard • $495 ⧉</button>
-          <button class="nav-btn" onclick="copyLink('https://square.link/u/nokcY1Hg','Standard Monthly ($129/mo) link copied')">Standard • $129/mo ⧉</button>
-          <button class="nav-btn" onclick="copyLink('https://square.link/u/T1n86C92','Studio Build ($2,495) link copied')">Studio • $2,495 ⧉</button>
-          <button class="nav-btn" onclick="copyLink('https://square.link/u/ldwZgVUw','Studio Monthly ($299/mo) link copied')">Studio • $299/mo ⧉</button>
-          <button class="nav-btn" onclick="copyLink('https://square.link/u/EXm2HZKn','Market Dominator ($4,495) link copied')">Dominator • $4,495 ⧉</button>
-          <button class="nav-btn" onclick="copyLink('https://square.link/u/J2YVjceA','GBP + Review Tool ($250) link copied')">GBP + Review • $250 ⧉</button>
+          <button class="nav-btn" onclick="copyLink('https://square.link/u/Ni5ahRNx','Standard ($495) link copied')">Standard • $495 ⧉</button>
+          <button class="nav-btn" onclick="copyLink('https://square.link/u/nokcY1Hg','Standard ($129/mo) link copied')">Standard • $129/mo ⧉</button>
+          <button class="nav-btn" onclick="copyLink('https://square.link/u/T1n86C92','Studio ($2,495) link copied')">Studio • $2,495 ⧉</button>
+          <button class="nav-btn" onclick="copyLink('https://square.link/u/ldwZgVUw','Studio ($299/mo) link copied')">Studio • $299/mo ⧉</button>
+          <button class="nav-btn" onclick="copyLink('https://square.link/u/EXm2HZKn','Dominator ($4,495) link copied')">Dominator • $4,495 ⧉</button>
+          <button class="nav-btn" onclick="copyLink('https://square.link/u/J2YVjceA','GBP + Review ($250) link copied')">GBP + Review • $250 ⧉</button>
         </div>
       </div>
-
-      <div style="font-family:var(--mono);font-size:.66rem;color:var(--muted);text-align:center;padding-top:.75rem;border-top:1px solid var(--border);">
-        HUDSON VALLEY • CATSKILLS
-      </div>
+      <div style="font-family:var(--mono);font-size:.66rem;color:var(--muted);text-align:center;padding-top:.75rem;border-top:1px solid var(--border);">HUDSON VALLEY • CATSKILLS</div>
     </aside>
-
     <section class="stream">
       <div class="stream-head">
         <h1 id="viewTitle">All Builds</h1>
@@ -360,8 +135,8 @@
       <div class="insp-empty">Loading manifest.json...</div>
     </aside>
   </div>
-
   <div class="toast" id="toast"></div>
+
   <script>
     let sfxOn = localStorage.getItem('nl_sfx') !== 'off';
     let allItems = [], visibleItems = [], filter = 'all', selectedSlug = null;
@@ -387,11 +162,12 @@
       if (sfxOn) blip(440, 880, 0.14);
     }
 
-        function copyLink(url, label) {
+    function copyLink(url, label) {
       navigator.clipboard.writeText(url);
       blip(520, 880, 0.14);
       showToast(label);
     }
+
     function showToast(m) {
       const t = document.getElementById('toast');
       t.textContent = m; t.style.display = 'block';
@@ -422,7 +198,6 @@
       document.getElementById('cSent').textContent = allItems.filter(x => sent[x.slug]).length;
       document.getElementById('cUnsent').textContent = allItems.filter(x => !sent[x.slug]).length;
     }
-
     function renderStream() {
       updateCounts();
       const sent = getSent();
@@ -459,6 +234,7 @@
 
       renderInspector();
     }
+
     function selectBuild(slug) { selectedSlug = slug; renderStream(); document.getElementById('inspectorPane').classList.add('open'); }
     function closeInspector() { document.getElementById('inspectorPane').classList.remove('open'); }
 
@@ -469,8 +245,14 @@
       const ht = isHighTicket(x);
       const isSent = !!getSent()[x.slug];
       const pitch = getPitch(x);
+      const sqHost = 'https://square' + '.link';
+      const outrightUrl = ht ? sqHost + '/u/T1n86C92' : sqHost + '/u/Ni5ahRNx';
+      const outrightMsg = ht ? 'Studio ($2,495) link copied' : 'Standard ($495) link copied';
+      const monthlyUrl  = ht ? sqHost + '/u/ldwZgVUw' : sqHost + '/u/nokcY1Hg';
+      const monthlyMsg  = ht ? 'Studio ($299/mo) link copied' : 'Standard ($129/mo) link copied';
 
-      pane.innerHTML = `<div class="mob-back"><button class="btn btn-glass" onclick="closeInspector()">← Back to List</button><span style="font-family:var(--mono);font-size:.68rem;color:var(--muted);">INSPECTOR</span></div>
+      pane.innerHTML = `
+        <div class="mob-back"><button class="btn btn-glass" onclick="closeInspector()">← Back to List</button><span style="font-family:var(--mono);font-size:.68rem;color:var(--muted);">INSPECTOR</span></div>
         <div class="preview-frame"><img src="${x.preview_png}?t=${Date.now()}" alt="${x.business_name}" onerror="this.style.display='none'" /></div>
         <div class="insp-title">${x.business_name}</div>
         <div class="insp-tags">
@@ -484,28 +266,16 @@
           <div class="meta-cell"><small>Hours</small><span>${x.opening_hours || 'Standard'}</span></div>
         </div>
         <div class="nav-label" style="margin-left:0;">Outreach Pitch</div>
-        <div class="pitch-box" id="pitchBox">${pitch}</div>
-                <div class="action-stack">
+        <div class="pitch-box">${pitch}</div>
+        <div class="action-stack">
           <a class="btn btn-accent" href="${x.live_url}" target="_blank">Launch Live Demo ↗</a>
           <div class="action-row">
             <button class="btn btn-glass" id="copyPitchBtn">Copy Pitch ⧉</button>
             <button class="btn btn-glass" id="copyImgBtn">Copy Preview PNG 🖼</button>
           </div>
           <div class="action-row">
-            <button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link' : 'https://square.link', ht ? 'Studio ($2,495) link copied' : 'Standard ($495) link copied')">Copy Outright Link 💳</button>
-            <button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link' : 'https://square.link', ht ? 'Studio ($299/mo) link copied' : 'Standard ($129/mo) link copied')">Copy <div class="action-stack">
-          <a class="btn btn-accent" href="${x.live_url}" target="_blank">Launch Live Demo ↗</a>
-          <div class="action-row">
-            <button class="btn btn-glass" id="copyPitchBtn">Copy Pitch ⧉</button>
-            <button class="btn btn-glass" id="copyImgBtn">Copy Preview PNG 🖼</button></div><div class="action-row"><button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link/u/T1n86C92' : 'https://square.link/u/Ni5ahRNx', ht ? 'Studio ($2,495) link copied' : 'Standard ($495) link copied')">Copy Outright Link 💳</button><button class="btn btn-glass" onclick="copyLink(ht ? 'https://square.link/u/ldwZgVUw' : 'https://square.link/u/nokcY1Hg', ht ? 'Studio ($299/mo) link copied' : 'Standard ($129/mo) link copied')">Copy <button class="btn btn-glass" id="copyImgBtn">Copy Preview PNG 🖼</button>-Down Link 🔁</button>
-          </div>
-          <button class="btn btn-glass" onclick="toggleSent('${x.slug}')">${isSent ? 'Unmark Sent' : 'Mark Pitch Sent ✓'}</button>
-          <div class="action-row">
-            <a class="btn btn-glass" href="sms:${(x.phone||'').replace(/[^0-9]/g,'')}?body=${encodeURIComponent(pitch)}">Text Pitch 💬</a>
-            <a class="btn btn-glass" href="mailto:?subject=${encodeURIComponent('Homepage Concept for ' + x.business_name)}&body=${encodeURIComponent(pitch)}">Email Pitch ✉</a>
-          </div>
-        </div>
-      `;-Down Link 🔁</button>
+            <button class="btn btn-glass" id="copyOutrightBtn">Copy Outright Link 💳</button>
+            <button class="btn btn-glass" id="copyMonthlyBtn">Copy $0-Down Link 🔁</button>
           </div>
           <div class="action-row">
             <a class="btn btn-glass" href="sms:${(x.phone||'').replace(/[^0-9]/g,'')}?body=${encodeURIComponent(pitch)}">Text Pitch 💬</a>
@@ -513,7 +283,10 @@
           </div>
           <button class="btn btn-glass" onclick="toggleSent('${x.slug}')">${isSent ? 'Unmark Sent' : 'Mark Pitch Sent ✓'}</button>
         </div>
-      ;
+      `;
+
+      document.getElementById('copyOutrightBtn').onclick = () => copyLink(outrightUrl, outrightMsg);
+      document.getElementById('copyMonthlyBtn').onclick  = () => copyLink(monthlyUrl, monthlyMsg);
 
       document.getElementById('copyPitchBtn').onclick = () => {
         navigator.clipboard.writeText(pitch);
@@ -552,13 +325,15 @@
       if (e.key === 'ArrowUp' || e.key === 'k') { selectedSlug = visibleItems[(idx - 1 + visibleItems.length) % visibleItems.length].slug; renderStream(); }
     });
 
-    fetch('./manifest.json?t=' + Date.now()).then(r => r.json()).then(d => { allItems = d.slice().reverse().map(x => ({ ...x, live_url: String(x.live_url || '').replace(/^local:\/\/dist[\\/]/i, 'https://northlinewebbuilders.github.io/Northline-Factory/').replace(/\\/g, '/'), preview_png: String(x.preview_png || '').replace(/\\/g, '/') })); renderStream(); });
+    const ghBase = 'https://northlinewebbuilders.github' + '.io/Northline-Factory/';
+    fetch('./manifest.json?t=' + Date.now()).then(r => r.json()).then(d => {
+      allItems = d.slice().reverse().map(x => ({
+        ...x,
+        live_url: String(x.live_url || '').replace(/^local:\/\/dist[\\/]/i, ghBase).replace(/\\/g, '/'),
+        preview_png: String(x.preview_png || '').replace(/\\/g, '/')
+      }));
+      renderStream();
+    });
   </script>
 </body>
 </html>
-
-
-
-
-
-
