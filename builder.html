@@ -8,58 +8,38 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #f6f5f1; --panel: rgba(255,255,255,.88); --border: rgba(15,23,42,.09);
-      --border-hi: rgba(180,130,30,.45); --ink: #0f172a; --muted: #475569;
-      --gold: #c6922c; --emerald: #059669;
-      --sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      --serif: 'Fraunces', Georgia, serif;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow: hidden; }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(circle at 8% 8%, rgba(198,146,44,.12), transparent 40%),
-        radial-gradient(circle at 92% 90%, rgba(5,150,105,.09), transparent 45%);
-    }
-    .app { position: relative; z-index: 1; display: grid; grid-template-columns: 390px 1fr; height: 100vh; }
-    .sidebar { background: var(--panel); backdrop-filter: blur(24px); border-right: 1px solid var(--border); padding: 1.25rem; overflow-y: auto; display: grid; gap: .9rem; align-content: start; box-shadow: 8px 0 30px rgba(15,23,42,.04); }
-    .sidebar::-webkit-scrollbar { width: 5px; }
-    .sidebar::-webkit-scrollbar-thumb { background: rgba(15,23,42,.18); border-radius: 999px; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
-    .logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; color: var(--ink); }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px rgba(5,150,105,.45); }
-    .dna-pill { font-size: .68rem; font-weight: 700; color: #926614; background: rgba(198,146,44,.14); border: 1px solid rgba(198,146,44,.3); padding: .22rem .55rem; border-radius: 99px; }
-    .sec-label { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #926614; font-weight: 700; margin-top: .25rem; }
-    label { display: block; font-size: .75rem; color: var(--muted); margin-bottom: .28rem; font-weight: 600; }
-    input, select { width: 100%; background: #ffffff; border: 1px solid rgba(15,23,42,.14); color: var(--ink); padding: .58rem .75rem; border-radius: 9px; font-size: .81rem; outline: none; font-family: var(--sans); transition: border-color .15s, box-shadow .15s; }
-    input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(198,146,44,.14); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
-    .toggle-list { display: grid; gap: .42rem; }
-    .chk-row { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid rgba(15,23,42,.1); padding: .52rem .72rem; border-radius: 9px; font-size: .78rem; font-weight: 600; cursor: pointer; }
-    .chk-row input { width: 16px; height: 16px; accent-color: var(--emerald); cursor: pointer; }
-    .btn { border: none; padding: .66rem .95rem; border-radius: 9px; font-size: .81rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; text-decoration: none; transition: transform .15s, box-shadow .15s; }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: #0f172a; color: #ffffff; box-shadow: 0 8px 20px rgba(15,23,42,.18); }
-    .btn-gold { background: linear-gradient(135deg, #e5b84b 0%, #c6922c 100%); color: #0f172a; box-shadow: 0 8px 20px rgba(198,146,44,.25); }
-    .btn-soft { background: #ffffff; color: var(--ink); border: 1px solid rgba(15,23,42,.14); font-weight: 600; }
-    .stage { display: flex; flex-direction: column; height: 100vh; padding: 1rem 1.25rem; gap: .75rem; }
-    .browser-bar { background: rgba(255,255,255,.92); border: 1px solid var(--border); border-radius: 11px; padding: .52rem .9rem; display: flex; justify-content: space-between; align-items: center; gap: .75rem; box-shadow: 0 6px 20px rgba(15,23,42,.04); }
-    .dots { display: flex; gap: 6px; }
-    .dots span { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
-    .url-bar { flex: 1; background: #f1f5f9; border: 1px solid rgba(15,23,42,.08); border-radius: 7px; padding: .32rem .75rem; font-size: .74rem; color: var(--muted); text-align: center; font-weight: 500; }
-    .vp-btns { display: flex; gap: .35rem; }
-    .vp-btn { background: transparent; border: 1px solid rgba(15,23,42,.12); color: var(--muted); font-size: .7rem; font-weight: 600; padding: .28rem .6rem; border-radius: 7px; cursor: pointer; }
-    .vp-btn.active { border-color: var(--ink); color: #fff; background: var(--ink); }
-    .frame-wrap { flex: 1; display: flex; justify-content: center; align-items: stretch; overflow: hidden; border-radius: 14px; border: 1px solid rgba(15,23,42,.12); background: #fff; box-shadow: 0 24px 55px rgba(15,23,42,.1); }
-    iframe { width: 100%; height: 100%; border: 0; transition: width .25s ease; background: #fff; }
-    .toast { position: fixed; bottom: 1rem; right: 1rem; background: #0f172a; color: #fff; padding: .6rem 1rem; border-radius: 9px; font-size: .78rem; font-weight: 600; display: none; z-index: 999; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
-    @media (max-width: 960px) {
-      html, body { overflow: auto; }
-      .app { grid-template-columns: 1fr; height: auto; }
-      .stage { height: 78vh; }
-    }
+    :root { --bg:#f6f5f1; --panel:rgba(255,255,255,.92); --border:rgba(15,23,42,.09); --ink:#0f172a; --muted:#475569; --gold:#c6922c; --emerald:#059669; --sans:'Plus Jakarta Sans',sans-serif; --serif:'Fraunces',Georgia,serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html,body { height:100%; background:var(--bg); color:var(--ink); font-family:var(--sans); overflow:hidden; }
+    .app { display:grid; grid-template-columns:390px 1fr; height:100vh; }
+    .sidebar { background:var(--panel); border-right:1px solid var(--border); padding:1.2rem; overflow-y:auto; display:grid; gap:.85rem; align-content:start; }
+    .top-bar { display:flex; justify-content:space-between; align-items:center; padding-bottom:.75rem; border-bottom:1px solid var(--border); }
+    .logo { font-family:var(--serif); font-size:1.35rem; font-weight:700; display:flex; align-items:center; gap:.5rem; }
+    .dot { width:9px; height:9px; border-radius:50%; background:var(--emerald); }
+    .dna-pill { font-size:.68rem; font-weight:700; color:#926614; background:rgba(198,146,44,.14); border:1px solid rgba(198,146,44,.3); padding:.22rem .55rem; border-radius:99px; }
+    .sec-label { font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:#926614; font-weight:700; margin-top:.2rem; }
+    label { display:block; font-size:.75rem; color:var(--muted); margin-bottom:.25rem; font-weight:600; }
+    input,select { width:100%; background:#fff; border:1px solid rgba(15,23,42,.14); color:var(--ink); padding:.55rem .72rem; border-radius:9px; font-size:.81rem; outline:none; font-family:var(--sans); }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; }
+    .ed-wrap { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:rgba(15,23,42,.06); padding:4px; border-radius:11px; border:1px solid rgba(15,23,42,.08); }
+    .toggle-list { display:grid; gap:.38rem; }
+    .chk-row { display:flex; align-items:center; justify-content:space-between; background:#fff; border:1px solid rgba(15,23,42,.1); padding:.5rem .72rem; border-radius:9px; font-size:.77rem; font-weight:600; }
+    .chk-row input { width:16px; height:16px; accent-color:var(--emerald); cursor:pointer; }
+    .btn { border:none; padding:.62rem .9rem; border-radius:9px; font-size:.8rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:.4rem; }
+    .btn-gold { background:linear-gradient(135deg,#e5b84b 0%,#c6922c 100%); color:#0f172a; box-shadow:0 8px 20px rgba(198,146,44,.25); }
+    .btn-soft { background:#fff; color:var(--ink); border:1px solid rgba(15,23,42,.14); font-weight:600; }
+    .stage { display:flex; flex-direction:column; height:100vh; padding:1rem 1.25rem; gap:.75rem; }
+    .browser-bar { background:#fff; border:1px solid var(--border); border-radius:11px; padding:.5rem .9rem; display:flex; justify-content:space-between; align-items:center; gap:.75rem; }
+    .dots { display:flex; gap:6px; }
+    .dots span { width:10px; height:10px; border-radius:50%; background:#cbd5e1; }
+    .url-bar { flex:1; background:#f1f5f9; border:1px solid rgba(15,23,42,.08); border-radius:7px; padding:.3rem .75rem; font-size:.74rem; color:var(--muted); text-align:center; font-weight:500; }
+    .vp-btns { display:flex; gap:.35rem; }
+    .vp-btn { background:transparent; border:1px solid rgba(15,23,42,.12); color:var(--muted); font-size:.7rem; font-weight:600; padding:.28rem .6rem; border-radius:7px; cursor:pointer; }
+    .vp-btn.active { border-color:var(--ink); color:#fff; background:var(--ink); }
+    .frame-wrap { flex:1; display:flex; justify-content:center; align-items:stretch; overflow:hidden; border-radius:14px; border:1px solid rgba(15,23,42,.12); background:#fff; }
+    iframe { width:100%; height:100%; border:0; transition:width .25s ease; background:#fff; }
+    .toast { position:fixed; bottom:1rem; right:1rem; background:#0f172a; color:#fff; padding:.6rem 1rem; border-radius:9px; font-size:.78rem; font-weight:600; display:none; z-index:999; }
+    @media (max-width:960px) { html,body { overflow:auto; } .app { grid-template-columns:1fr; height:auto; } .stage { height:78vh; } }
   </style>
 </head>
 <body>
@@ -67,34 +47,23 @@
     <aside class="sidebar">
       <div class="top-bar">
         <div class="logo"><span class="dot"></span> Northline Studio</div>
-        <span class="dna-pill" id="dnaCode">2,240+ Designs</span>
+        <span class="dna-pill" id="dnaCode">STANDARD EDITION</span>
       </div>
-
+      <div class="ed-wrap">
+        <button class="btn" id="tabStd" onclick="setEdition('std')" style="background:#fff;color:#0f172a;padding:.52rem .5rem;font-size:.76rem;">Standard Trade</button>
+        <button class="btn" id="tabStu" onclick="setEdition('studio')" style="background:transparent;color:#475569;padding:.52rem .5rem;font-size:.76rem;">★ Bespoke Studio</button>
+      </div>
       <div class="grid-2">
         <button class="btn btn-soft" onclick="shuffleAll()">🎲 Shuffle Design</button>
         <button class="btn btn-soft" onclick="shareDesign()">🔗 Share Design</button>
       </div>
-
       <div class="sec-label">1. Your Business Info</div>
-      <div>
-        <label>Business Name</label>
-        <input id="inName" value="Hudson Valley Timber & Build" oninput="renderPreview()" />
-      </div>
+      <div><label>Business Name</label><input id="inName" value="Hudson Valley Timber & Build" oninput="renderPreview()" /></div>
       <div class="grid-2">
-        <div>
-          <label>Town / Service Area</label>
-          <input id="inCity" value="Monticello, NY" oninput="renderPreview()" />
-        </div>
-        <div>
-          <label>Phone Number</label>
-          <input id="inPhone" value="(845) 555-0194" oninput="renderPreview()" />
-        </div>
+        <div><label>Town / Service Area</label><input id="inCity" value="Monticello, NY" oninput="renderPreview()" /></div>
+        <div><label>Phone Number</label><input id="inPhone" value="(845) 555-0194" oninput="renderPreview()" /></div>
       </div>
-      <div>
-        <label>Services You Offer (Comma Separated)</label>
-        <input id="inServices" value="Custom Timber Framing, Deck & Porch Builds, Full Home Remodeling" oninput="renderPreview()" />
-      </div>
-
+      <div><label>Services You Offer (Comma Separated)</label><input id="inServices" value="Custom Timber Framing, Deck & Porch Builds, Full Home Remodeling" oninput="renderPreview()" /></div>
       <div class="sec-label">2. Look & Layout Style</div>
       <div>
         <label>Hero Header Style</label>
@@ -103,6 +72,10 @@
           <option value="H1">Centered Bold Banner + Trust Badges</option>
           <option value="H3">Editorial Left-Aligned + Quick Quote Strip</option>
           <option value="H4">Clean Architectural Asymmetric Header</option>
+          <option value="H5">★ Studio: Editorial Split + Specs Grid</option>
+          <option value="H6">★ Studio: Luxury Architectural Showcase</option>
+          <option value="H7">★ Studio: Monogram + VIP Consultation</option>
+          <option value="H8">★ Studio: Market Dominator County Hub</option>
         </select>
       </div>
       <div class="grid-2">
@@ -118,7 +91,9 @@
             <option value="P06">Royal Navy & Amber</option>
             <option value="P08">Espresso & Copper</option>
             <option value="P09">Steel & Electric Blue</option>
-            <option value="P10">Graphite & Lime</option><option value="SP1">★ Studio: Champagne & Obsidian</option><option value="SP2">★ Studio: Titanium & Emerald</option>
+            <option value="P10">Graphite & Lime</option>
+            <option value="SP1">★ Studio: Champagne & Obsidian</option>
+            <option value="SP2">★ Studio: Titanium & Emerald</option>
           </select>
         </div>
         <div>
@@ -127,7 +102,8 @@
             <option value="T3" selected>Crisp Light + Modern</option>
             <option value="T1">Warm Alabaster + Classic</option>
             <option value="T2">Dark Studio + Contrast</option>
-            <option value="T4">Soft Stone + Editorial</option><option value="ST1">★ Studio: Luxury Editorial Serif</option>
+            <option value="T4">Soft Stone + Editorial</option>
+            <option value="ST1">★ Studio: Editorial Serif</option>
           </select>
         </div>
       </div>
@@ -152,13 +128,13 @@
         </div>
       </div>
 
-      <div class="sec-label">3. Customer Conversion Add-Ons</div>
+      <div class="sec-label">3. Included With Your Package</div>
       <div class="toggle-list">
-        <label class="chk-row"><span>⭐ 5-Star Customer Reviews Strip</span><input type="checkbox" id="chkReviews" checked onchange="renderPreview()" /></label>
-        <label class="chk-row"><span>📋 Instant Free Estimate Request Form</span><input type="checkbox" id="chkForm" checked onchange="renderPreview()" /></label>
-        <label class="chk-row"><span>🛡️ Licensed & Local Trust Bar</span><input type="checkbox" id="chkTrust" checked onchange="renderPreview()" /></label>
-        <label class="chk-row" style="border-color:rgba(198,146,44,.45);background:#fffbeb;"><span>★ Studio: Project Showcase Grid</span><input type="checkbox" id="chkGallery" onchange="renderPreview()" /></label>
-        <label class="chk-row" style="border-color:rgba(198,146,44,.45);background:#fffbeb;"><span>👑 Dominator: Multi-Town SEO Grid</span><input type="checkbox" id="chkCounty" onchange="renderPreview()" /></label>
+        <div class="chk-row" style="border-color:rgba(5,150,105,.35);background:#ecfdf5;"><span>⭐ 5-Star Customer Reviews Strip</span><small style="color:#059669;font-weight:700;">INCLUDED</small></div>
+        <div class="chk-row" style="border-color:rgba(5,150,105,.35);background:#ecfdf5;"><span>📋 Instant Free Estimate Form</span><small style="color:#059669;font-weight:700;">INCLUDED</small></div>
+        <div class="chk-row" style="border-color:rgba(5,150,105,.35);background:#ecfdf5;"><span>🛡️ Licensed & Local Trust Bar</span><small style="color:#059669;font-weight:700;">INCLUDED</small></div>
+        <div class="chk-row" id="featGallery" style="opacity:.5;"><span>★ Studio: Project Showcase Grid</span><small id="tagGallery" style="color:#64748b;font-weight:700;">STUDIO TIER</small></div>
+        <div class="chk-row" id="featCounty" style="opacity:.5;"><span>👑 Dominator: Multi-Town SEO Grid</span><small id="tagCounty" style="color:#64748b;font-weight:700;">DOMINATOR</small></div>
       </div>
 
       <div class="sec-label">4. Launch Your Website</div>
@@ -186,9 +162,7 @@
           <button class="vp-btn" onclick="setVp('390px', this)">Mobile 📱</button>
         </div>
       </div>
-      <div class="frame-wrap">
-        <iframe id="previewFrame"></iframe>
-      </div>
+      <div class="frame-wrap"><iframe id="previewFrame"></iframe></div>
     </main>
   </div>
   <div class="toast" id="toast"></div>
@@ -205,111 +179,223 @@
       T1:{bg:'#faf8f5',card:'#ffffff',ink:'#1c1917',muted:'#57534e',font:'Georgia, serif'},
       T2:{bg:'#090d16',card:'#111827',ink:'#f8fafc',muted:'#94a3b8',font:'system-ui, sans-serif'},
       T3:{bg:'#f1f5f9',card:'#ffffff',ink:'#0f172a',muted:'#475569',font:'system-ui, sans-serif'},
-      T4:{bg:'#f4f4f5',card:'#ffffff',ink:'#18181b',muted:'#52525b',font:'"Trebuchet MS", sans-serif'}, ST1:{bg:'#0b0e17',card:'#131826',ink:'#f8fafc',muted:'#94a3b8',font:'Georgia, serif'}
+      T4:{bg:'#f4f4f5',card:'#ffffff',ink:'#18181b',muted:'#52525b',font:'"Trebuchet MS", sans-serif'},
+      ST1:{bg:'#0b0e17',card:'#131826',ink:'#f8fafc',muted:'#94a3b8',font:'Georgia, serif'}
     };
 
-        let edition = 'std';
-    function setEdition(ed) {
-      edition = ed;
-      const isStu = (ed === 'studio');
-      const bStd = document.getElementById('tabStd'), bStu = document.getElementById('tabStu');
-      bStd.style.background = isStu ? 'transparent' : '#fff';
-      bStd.style.color = isStu ? '#475569' : '#0f172a';
-      bStd.style.boxShadow = isStu ? 'none' : '0 2px 8px rgba(0,0,0,.08)';
-      bStu.style.background = isStu ? 'linear-gradient(135deg,#e5b84b,#c6922c)' : 'transparent';
-      bStu.style.color = isStu ? '#0f172a' : '#475569';
-      bStu.style.boxShadow = isStu ? '0 4px 12px rgba(198,146,44,.25)' : 'none';
-
-      const toggleOpts = (selId, matchFn, fallbackVal) => {
-        const sel = document.getElementById(selId);
-        Array.from(sel.options).forEach(o => { o.hidden = !matchFn(o.value); });
-        if (sel.selectedOptions[0] && sel.selectedOptions[0].hidden) sel.value = fallbackVal;
-      };
-
-      toggleOpts('selH', v => isStu ? ['H5','H6','H7','H8'].includes(v) : ['H1','H2','H3','H4'].includes(v), isStu ? 'H5' : 'H2');
-      toggleOpts('selP', v => isStu ? ['SP1','SP2','P01','P05','P06'].includes(v) : !['SP1','SP2'].includes(v), isStu ? 'SP1' : 'P07');
-      toggleOpts('selT', v => isStu ? ['ST1','T2','T1'].includes(v) : v !== 'ST1', isStu ? 'ST1' : 'T3');
-      toggleOpts('selPlan', v => isStu ? ['2495','299','4495'].includes(v) : ['495','129','995'].includes(v), isStu ? '2495' : '495');
-
-      updateCheckoutBtn();
-      renderPreview();
-    }
-    function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2500); }
+    let edition = 'std';
+    function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2400); }
     function updateCheckoutBtn() { document.getElementById('btnCheckout').textContent = LABELS[document.getElementById('selPlan').value]; }
     function launchCheckout() {
-      const plan = document.getElementById('selPlan').value;
       if (document.getElementById('chkGbp').checked) window.open('https://square.link/u/J2YVjceA', '_blank');
-      window.open(LINKS[plan] || LINKS['495'], '_blank');
+      window.open(LINKS[document.getElementById('selPlan').value] || LINKS['495'], '_blank');
     }
     function setVp(w, btn) {
       document.getElementById('previewFrame').style.width = w;
       document.querySelectorAll('.vp-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
+    function setEdition(ed) {
+      edition = ed;
+      const isStu = (ed === 'studio');
+      const bStd = document.getElementById('tabStd'), bStu = document.getElementById('tabStu');
+      bStd.style.background = isStu ? 'transparent' : '#fff';
+      bStd.style.color = isStu ? '#475569' : '#0f172a';
+      bStu.style.background = isStu ? 'linear-gradient(135deg,#e5b84b,#c6922c)' : 'transparent';
+      bStu.style.color = isStu ? '#0f172a' : '#475569';
+      const filterSel = (id, fn, fb) => {
+        const s = document.getElementById(id);
+        Array.from(s.options).forEach(o => { o.hidden = !fn(o.value); });
+        if (s.selectedOptions[0] && s.selectedOptions[0].hidden) s.value = fb;
+      };
+      filterSel('selH', v => isStu ? ['H5','H6','H7','H8'].includes(v) : ['H1','H2','H3','H4'].includes(v), isStu ? 'H5' : 'H2');
+      filterSel('selP', v => isStu ? ['SP1','SP2','P01','P05','P06'].includes(v) : !['SP1','SP2'].includes(v), isStu ? 'SP1' : 'P07');
+      filterSel('selT', v => isStu ? ['ST1','T2','T1'].includes(v) : v !== 'ST1', isStu ? 'ST1' : 'T3');
+      filterSel('selPlan', v => isStu ? ['2495','299','4495'].includes(v) : ['495','129','995'].includes(v), isStu ? '2495' : '495');
+      updateCheckoutBtn();
+      renderPreview();
+    }
     function shuffleAll() {
-      ['selH','selS','selP','selT','selC'].forEach(id => { const el = document.getElementById(id); const vis = Array.from(el.options).filter(o => !o.hidden); const pick = vis[Math.floor(Math.random() * vis.length)]; if (pick) el.value = pick.value; });
-      renderPreview(); showToast('New design combination generated!');
+      ['selH','selS','selP','selT','selC'].forEach(id => {
+        const el = document.getElementById(id);
+        const vis = Array.from(el.options).filter(o => !o.hidden);
+        const pick = vis[Math.floor(Math.random() * vis.length)];
+        if (pick) el.value = pick.value;
+      });
+      renderPreview();
+      showToast('New design combination generated!');
     }
     function shareDesign() {
       const u = new URL(location.href);
+      u.searchParams.set('ed', edition);
       u.searchParams.set('name', document.getElementById('inName').value);
       u.searchParams.set('city', document.getElementById('inCity').value);
       u.searchParams.set('phone', document.getElementById('inPhone').value);
       u.searchParams.set('svc', document.getElementById('inServices').value);
-      ['selH','selS','selP','selT','selC'].forEach(id => u.searchParams.set(id, document.getElementById(id).value));
-      navigator.clipboard.writeText(u.toString()); showToast('Shareable design link copied!');
+      ['selH','selS','selP','selT','selC','selPlan'].forEach(id => u.searchParams.set(id, document.getElementById(id).value));
+      navigator.clipboard.writeText(u.toString());
+      showToast('Shareable design link copied!');
     }
     function loadFromUrl() {
       const q = new URLSearchParams(location.search);
+      if (q.get('ed')) edition = q.get('ed');
       if (q.get('name')) document.getElementById('inName').value = q.get('name');
       if (q.get('city')) document.getElementById('inCity').value = q.get('city');
       if (q.get('phone')) document.getElementById('inPhone').value = q.get('phone');
       if (q.get('svc')) document.getElementById('inServices').value = q.get('svc');
-      ['selH','selS','selP','selT','selC'].forEach(id => { if (q.get(id)) document.getElementById(id).value = q.get(id); });
+      setEdition(edition);
+      ['selH','selS','selP','selT','selC','selPlan'].forEach(id => { if (q.get(id)) document.getElementById(id).value = q.get(id); });
+      updateCheckoutBtn();
     }
+    function tag(t, css, html) { return '<' + t + (css ? ' style="' + css + '"' : '') + '>' + html + '</' + t + '>'; }
+
     function renderPreview() {
       const name = document.getElementById('inName').value.trim() || 'Your Local Business';
       const city = document.getElementById('inCity').value.trim() || 'Monticello, NY';
       const phone = document.getElementById('inPhone').value.trim() || '(845) 555-0100';
-      const svcs = document.getElementById('inServices').value.split(',').map(s => s.trim()).filter(Boolean);
+      const svcs = document.getElementById('inServices').value.split(',').map(x => x.trim()).filter(Boolean);
       const h = document.getElementById('selH').value;
       const s = document.getElementById('selS').value;
       const pCode = document.getElementById('selP').value;
       let tCode = document.getElementById('selT').value;
       const c = document.getElementById('selC').value;
-      const showReviews = document.getElementById('chkReviews').checked;
-      const showForm = document.getElementById('chkForm').checked;
-      const showTrust = document.getElementById('chkTrust').checked;
+      const curPlan = document.getElementById('selPlan').value;
 
       if ((h === 'H1' || h === 'H2') && tCode === 'T2') { tCode = 'T3'; document.getElementById('selT').value = 'T3'; }
-      document.getElementById('dnaCode').textContent = h + '-' + s + '-' + c + '-' + tCode + '-' + pCode;
+      const isStu = (edition === 'studio');
+      const hasCounty = (curPlan === '4495');
+
+      const gRow = document.getElementById('featGallery'), gTag = document.getElementById('tagGallery');
+      gRow.style.opacity = isStu ? '1' : '0.5';
+      gRow.style.borderColor = isStu ? 'rgba(198,146,44,.55)' : 'rgba(15,23,42,.1)';
+      gRow.style.background = isStu ? '#fffbeb' : '#fff';
+      gTag.textContent = isStu ? 'INCLUDED' : 'STUDIO TIER';
+      gTag.style.color = isStu ? '#926614' : '#64748b';
+
+      const cRow = document.getElementById('featCounty'), cTag = document.getElementById('tagCounty');
+      cRow.style.opacity = hasCounty ? '1' : '0.5';
+      cRow.style.borderColor = hasCounty ? 'rgba(198,146,44,.55)' : 'rgba(15,23,42,.1)';
+      cRow.style.background = hasCounty ? '#fffbeb' : '#fff';
+      cTag.textContent = hasCounty ? 'INCLUDED' : 'DOMINATOR';
+      cTag.style.color = hasCounty ? '#926614' : '#64748b';
+
+      document.getElementById('dnaCode').textContent = hasCounty ? '👑 DOMINATOR' : (isStu ? '★ STUDIO EDITION' : 'STANDARD EDITION');
       document.getElementById('urlDisplay').textContent = 'https://' + name.toLowerCase().replace(/[^a-z0-9]+/g, '') + '.com';
 
-      const pal = PALETTES[pCode], th = THEMES[tCode];
-      const ctaBtn = '<a href="#estimate" style="display:inline-block;background:' + pal.a + ';color:#fff;padding:13px 24px;border-radius:8px;font-weight:700;text-decoration:none;font-size:14px;">Get a Free Estimate</a>';
+      const pal = PALETTES[pCode] || PALETTES.P07, th = THEMES[tCode] || THEMES.T3;
+      const btn = '<a href="#estimate" style="display:inline-block;background:' + pal.a + ';color:#fff;padding:13px 24px;border-radius:8px;font-weight:700;text-decoration:none;font-size:14px;">Get a Free Estimate</a>';
 
-      const heroHtml = h === 'H2'
-        ? '<section style="background:' + pal.p + ';color:#fff;padding:56px 28px;"><div style="max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.3fr .85fr;gap:32px;align-items:center;"><div><span style="background:rgba(255,255,255,.14);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;">SERVING ' + city.toUpperCase() + '</span><h1 style="font-size:38px;margin:14px 0 12px;line-height:1.12;">' + name + '</h1><p style="color:#e2e8f0;font-size:16px;margin-bottom:22px;line-height:1.55;">Trusted, licensed & insured local specialists delivering upfront pricing and dependable craftsmanship in ' + city + '.</p>' + ctaBtn + '</div><div style="background:#fff;color:#0f172a;padding:24px;border-radius:12px;border-top:5px solid ' + pal.a + ';box-shadow:0 18px 36px rgba(0,0,0,.28);"><div style="color:#eab308;font-size:18px;margin-bottom:6px;">★★★★★</div><h3 style="margin:0 0 6px;font-size:18px;">Local ' + city + ' Dispatch</h3><p style="font-size:13px;color:#475569;margin-bottom:14px;">Fast response times, free written estimates, and 100% satisfaction guarantee.</p><strong style="font-size:16px;color:' + pal.p + ';">Call ' + phone + '</strong></div></div></section>'
-        : '<section style="background:' + pal.p + ';color:#fff;padding:64px 28px;' + (h === 'H1' ? 'text-align:center;' : '') + '"><div style="max-width:1040px;margin:0 auto;"><div style="color:' + pal.a + ';font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;">' + city + ' • Licensed & Insured</div><h1 style="font-size:42px;margin:12px 0 14px;line-height:1.1;">' + name + '</h1><p style="color:#cbd5e1;font-size:16px;margin-bottom:24px;">Reliable scheduling, honest quotes, and proven results for every project in ' + city + '.</p>' + ctaBtn + '</div></section>';
+      let hero = '';
+      if (h === 'H1') {
+        hero = tag('section', 'background:' + pal.p + ';color:#fff;padding:68px 28px;text-align:center;',
+          tag('div', 'max-width:780px;margin:0 auto;',
+            tag('div', 'color:' + pal.a + ';font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;', city + ' • Licensed & Insured') +
+            tag('h1', 'font-size:44px;margin:12px 0 14px;line-height:1.1;', name) +
+            tag('p', 'color:#cbd5e1;font-size:17px;margin-bottom:24px;', 'Top-rated local professionals serving homeowners and businesses across ' + city + '.') + btn));
+      } else if (h === 'H2') {
+        const left = tag('div', '',
+          tag('span', 'background:rgba(255,255,255,.14);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;', 'SERVING ' + city.toUpperCase()) +
+          tag('h1', 'font-size:38px;margin:14px 0 12px;line-height:1.12;', name) +
+          tag('p', 'color:#e2e8f0;font-size:16px;margin-bottom:22px;line-height:1.55;', 'Trusted, licensed & insured local specialists delivering upfront pricing in ' + city + '.') + btn);
+        const card = tag('div', 'background:#fff;color:#0f172a;padding:24px;border-radius:12px;border-top:5px solid ' + pal.a + ';box-shadow:0 18px 36px rgba(0,0,0,.28);',
+          tag('div', 'color:#eab308;font-size:18px;margin-bottom:6px;', '★★★★★') +
+          tag('h3', 'margin:0 0 6px;font-size:18px;', 'Local ' + city + ' Dispatch') +
+          tag('p', 'font-size:13px;color:#475569;margin-bottom:14px;', 'Fast response times, free written estimates, and 100% satisfaction guarantee.') +
+          tag('strong', 'font-size:16px;color:' + pal.p + ';', 'Call ' + phone));
+        hero = tag('section', 'background:' + pal.p + ';color:#fff;padding:56px 28px;', tag('div', 'max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.3fr .85fr;gap:32px;align-items:center;', left + card));
+      } else if (h === 'H3') {
+        hero = tag('section', 'background:' + pal.p + ';color:#fff;padding:60px 28px;',
+          tag('div', 'max-width:1040px;margin:0 auto;',
+            tag('div', 'color:' + pal.a + ';font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;', city) +
+            tag('h1', 'font-size:42px;margin:10px 0 14px;max-width:680px;line-height:1.12;', name) +
+            tag('p', 'color:#cbd5e1;font-size:16px;max-width:580px;margin-bottom:24px;', 'Reliable scheduling, honest quotes, and proven results for every project in ' + city + '.') + btn));
+      } else if (h === 'H4') {
+        hero = tag('section', 'background:' + pal.p + ';color:#fff;padding:60px 28px;border-bottom:6px solid ' + pal.a + ';',
+          tag('div', 'max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;',
+            tag('div', '', tag('span', 'font-size:12px;color:#cbd5e1;letter-spacing:.1em;text-transform:uppercase;', 'ESTABLISHED IN ' + city.toUpperCase()) + tag('h1', 'font-size:44px;margin:8px 0 0;line-height:1.08;', name)) + tag('div', '', btn)));
+      } else if (h === 'H6') {
+        hero = tag('section', 'background:radial-gradient(circle at top right,' + pal.p + ',#05070c 72%);color:#f8fafc;padding:74px 28px;text-align:center;border-bottom:2px solid #d4af37;',
+          tag('div', 'max-width:820px;margin:0 auto;',
+            tag('div', 'color:#f3d678;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px;', 'BESPOKE ARCHITECTURAL SHOWCASE • ' + city.toUpperCase()) +
+            tag('h1', 'font-family:Georgia,serif;font-size:46px;line-height:1.08;margin-bottom:16px;', name) +
+            tag('p', 'color:#cbd5e1;font-size:17px;line-height:1.6;margin-bottom:26px;', 'Signature residential & commercial builds executed with uncompromising precision in ' + city + '.') + btn));
+      } else if (h === 'H7') {
+        const mono = tag('div', 'width:44px;height:44px;border-radius:50%;border:1px solid #d4af37;color:#f3d678;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;margin-bottom:14px;', name.charAt(0).toUpperCase());
+        const l7 = tag('div', '', mono + tag('h1', 'font-family:Georgia,serif;font-size:40px;line-height:1.12;margin-bottom:12px;', name) + tag('p', 'color:#cbd5e1;font-size:15.5px;margin-bottom:20px;', 'Private on-site consultations and custom proposals for discerning property owners in ' + city + '.') + btn);
+        const r7 = tag('div', 'background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.3);border-radius:12px;padding:22px;', tag('strong', 'display:block;color:#f3d678;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;', 'VIP CONSULTATION DESK') + tag('p', 'font-size:13px;color:#e2e8f0;margin-bottom:10px;', 'Direct Principal Contact:<br><strong>' + phone + '</strong>') + tag('span', 'font-size:12px;color:#94a3b8;', 'Serving ' + city + ' & Surrounding Towns'));
+        hero = tag('section', 'background:#080a10;color:#f8fafc;padding:64px 28px;border-bottom:2px solid #d4af37;', tag('div', 'max-width:1040px;margin:0 auto;border:1px solid rgba(212,175,55,.4);border-radius:16px;padding:38px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;', l7 + r7));
+      } else {
+        const badgeTxt = (h === 'H8' ? 'COUNTY-WIDE PRIORITY HUB • ' : 'STUDIO EDITORIAL SPLIT • ') + city.toUpperCase();
+        const l5 = tag('div', '',
+          tag('div', 'display:inline-block;border:1px solid rgba(212,175,55,.45);color:#f3d678;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;', badgeTxt) +
+          tag('h1', 'font-family:Georgia,serif;font-size:42px;line-height:1.1;margin-bottom:14px;', name) +
+          tag('p', 'color:#cbd5e1;font-size:16px;line-height:1.6;margin-bottom:22px;', 'Architectural craftsmanship, dedicated project management, and priority scheduling across ' + city + '.') + btn);
+        const r5 = tag('div', 'background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:24px;',
+          tag('div', 'color:#f3d678;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;', 'STUDIO SPECIFICATIONS') +
+          tag('p', 'font-size:13.5px;color:#e2e8f0;margin-bottom:12px;', '✓ Licensed, Bonded & Insured<br>✓ Written Project Timeline<br>✓ 5.0 ★ Local Client Rating') +
+          tag('strong', 'color:#f3d678;', 'Call ' + phone));
+        hero = tag('section', 'background:linear-gradient(135deg,#07090f 0%,' + pal.p + ' 100%);color:#f8fafc;padding:64px 28px;border-bottom:2px solid #d4af37;', tag('div', 'max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.25fr .9fr;gap:32px;align-items:center;', l5 + r5));
+      }
+      const trust = tag('div', 'background:' + th.card + ';border-bottom:1px solid rgba(148,163,184,.2);padding:14px 28px;',
+        tag('div', 'max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px;font-size:13px;font-weight:700;color:' + th.ink + ';',
+          '<span>✓ Fully Licensed & Insured</span><span>✓ Local ' + city + ' Team</span><span>✓ Free Upfront Estimates</span><span>✓ 5-Star Rated Service</span>'));
 
-      const trustHtml = showTrust ? '<div style="background:' + th.card + ';border-bottom:1px solid rgba(148,163,184,.2);padding:14px 28px;"><div style="max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px;font-size:13px;font-weight:700;color:' + th.ink + ';"><span>✓ Fully Licensed & Insured</span><span>✓ Local ' + city + ' Team</span><span>✓ Free Upfront Estimates</span><span>✓ 5-Star Rated Service</span></div></div>' : '';
+      const list = svcs.length ? svcs : ['Core Service 1', 'Core Service 2', 'Core Service 3'];
+      const cols = (s === 'S2' || s === 'S3') ? '1fr 1fr' : (s === 'S4' ? '1fr' : 'repeat(auto-fit, minmax(250px, 1fr))');
+      const cards = list.map((item, idx) => tag('div', 'background:' + th.card + ';border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:24px;',
+        tag('div', 'color:' + pal.a + ';font-weight:800;font-size:12px;margin-bottom:6px;', '0' + (idx + 1)) +
+        tag('h3', 'margin:0 0 8px;font-size:18px;', item) +
+        tag('p', 'margin:0;font-size:14px;color:' + th.muted + ';line-height:1.55;', 'Professional ' + item.toLowerCase() + ' tailored to your property in ' + city + '.'))).join('');
+      const svcSec = tag('section', 'max-width:1040px;margin:0 auto;padding:52px 28px;',
+        tag('h2', 'font-size:28px;margin-bottom:8px;', 'Our Services in ' + city) +
+        tag('p', 'color:' + th.muted + ';margin-bottom:24px;', 'Quality workmanship backed by local reputation.') +
+        tag('div', 'display:grid;grid-template-columns:' + cols + ';gap:18px;', cards));
 
-      const cards = (svcs.length ? svcs : ['Core Service 1','Core Service 2','Core Service 3']).map((item, idx) =>
-        '<div style="background:' + th.card + ';border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:24px;"><div style="color:' + pal.a + ';font-weight:800;font-size:12px;margin-bottom:6px;">0' + (idx + 1) + '</div><h3 style="margin:0 0 8px;font-size:18px;">' + item + '</h3><p style="margin:0;font-size:14px;color:' + th.muted + ';line-height:1.55;">Professional ' + item.toLowerCase() + ' tailored to your property in ' + city + '.</p></div>'
-      ).join('');
-      const cols = (s === 'S2' || s === 'S4') ? '1fr 1fr' : 'repeat(auto-fit, minmax(250px, 1fr))';
-      const svcHtml = '<section style="max-width:1040px;margin:0 auto;padding:52px 28px;"><h2 style="font-size:28px;margin-bottom:8px;">Our Services in ' + city + '</h2><p style="color:' + th.muted + ';margin-bottom:24px;">Quality workmanship backed by local reputation.</p><div style="display:grid;grid-template-columns:' + cols + ';gap:18px;">' + cards + '</div></section>';
+      const galSec = isStu ? tag('section', 'max-width:1040px;margin:0 auto 48px;padding:0 28px;',
+        tag('div', 'border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:28px;background:' + th.card + ';',
+          tag('div', 'color:#d4af37;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;', 'STUDIO PORTFOLIO SHOWCASE') +
+          tag('h3', 'font-family:Georgia,serif;font-size:24px;margin-bottom:16px;', 'Featured ' + city + ' Projects') +
+          tag('div', 'display:grid;grid-template-columns:repeat(3,1fr);gap:14px;',
+            tag('div', 'height:120px;border-radius:10px;background:linear-gradient(135deg,#1e293b,#0f172a);display:flex;align-items:flex-end;padding:12px;color:#fff;font-size:12px;font-weight:700;', 'Custom Build • ' + city) +
+            tag('div', 'height:120px;border-radius:10px;background:linear-gradient(135deg,#134e4a,#06201b);display:flex;align-items:flex-end;padding:12px;color:#fff;font-size:12px;font-weight:700;', 'Full Renovation • Hudson Valley') +
+            tag('div', 'height:120px;border-radius:10px;background:linear-gradient(135deg,#292524,#090b10);display:flex;align-items:flex-end;padding:12px;color:#f3d678;font-size:12px;font-weight:700;', 'Signature Craftsmanship')))) : '';
 
-      const revHtml = showReviews ? '<section style="max-width:1040px;margin:0 auto 48px;padding:0 28px;"><div style="background:' + th.card + ';border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:28px;"><div style="color:#eab308;font-size:18px;margin-bottom:6px;">★★★★★ 5.0 Local Rating</div><h3 style="font-size:20px;margin-bottom:14px;">What Homeowners in ' + city + ' Say</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;"><div style="padding:14px;border-radius:10px;background:rgba(148,163,184,.08);"><p style="font-size:13.5px;margin-bottom:8px;">"Showed up right on time, gave an honest written quote, and finished ahead of schedule. Highly recommend ' + name + '!"</p><strong style="font-size:12px;color:' + th.muted + ';">— M. Reynolds</strong></div><div style="padding:14px;border-radius:10px;background:rgba(148,163,184,.08);"><p style="font-size:13.5px;margin-bottom:8px;">"Clean, professional crew and great communication from start to finish. Best local contractor we have hired."</p><strong style="font-size:12px;color:' + th.muted + ';">— D. Kovacs</strong></div></div></div></section>' : '';
+      const towns = ['Monticello','Middletown','Liberty','Newburgh','Monroe','New City'].map(t => tag('span', 'padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);', t)).join('');
+      const countySec = hasCounty ? tag('section', 'max-width:1040px;margin:0 auto 48px;padding:0 28px;',
+        tag('div', 'border:1px solid rgba(212,175,55,.4);border-radius:14px;padding:26px;background:' + th.card + ';',
+          tag('div', 'color:#d4af37;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;', 'MARKET DOMINATOR COVERAGE') +
+          tag('h3', 'font-size:20px;margin-bottom:12px;', 'Serving Sullivan, Orange & Rockland Counties') +
+          tag('div', 'display:flex;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:600;', towns))) : '';
 
-      const formHtml = showForm ? '<section id="estimate" style="max-width:720px;margin:0 auto 56px;padding:0 28px;"><div style="background:' + th.card + ';border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:30px;box-shadow:0 12px 30px rgba(0,0,0,.06);"><h3 style="font-size:24px;margin-bottom:6px;">Request Your Free Estimate</h3><p style="font-size:14px;color:' + th.muted + ';margin-bottom:18px;">Fill out the quick form below or call ' + name + ' directly at ' + phone + '.</p><div style="display:grid;gap:12px;"><input placeholder="Your Full Name" style="padding:12px;border:1px solid rgba(148,163,184,.35);border-radius:8px;" /><input placeholder="Phone Number" style="padding:12px;border:1px solid rgba(148,163,184,.35);border-radius:8px;" /><textarea rows="3" placeholder="Tell us about your project..." style="padding:12px;border:1px solid rgba(148,163,184,.35);border-radius:8px;"></textarea><button type="button" style="background:' + pal.a + ';color:#fff;border:none;padding:14px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;">Send Estimate Request</button></div></div></section>' : '';
+      const revSec = tag('section', 'max-width:1040px;margin:0 auto 48px;padding:0 28px;',
+        tag('div', 'background:' + th.card + ';border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:28px;',
+          tag('div', 'color:#eab308;font-size:16px;margin-bottom:6px;', '★★★★★ 5.0 Local Rating') +
+          tag('h3', 'margin:0 0 14px;font-size:20px;', 'What Homeowners in ' + city + ' Say') +
+          tag('div', 'display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px;color:' + th.muted + ';',
+            tag('p', '', '"Showed up right on time, gave an honest written quote, and finished ahead of schedule. Highly recommend ' + name + '!" — <strong style="color:' + th.ink + ';">M. Reynolds</strong>') +
+            tag('p', '', '"Clean, professional crew and great communication from start to finish. Best local contractor we have hired." — <strong style="color:' + th.ink + ';">D. Kovacs</strong>'))));
 
-      const galHtml = hasGallery ? '<section style="max-width:1040px;margin:0 auto 48px;padding:0 28px;"><div style="border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:28px;background:' + th.card + ';"><div style="color:#d4af37;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;">STUDIO PORTFOLIO SHOWCASE</div><h3 style="font-family:Georgia,serif;font-size:24px;margin-bottom:16px;">Featured ' + city + ' Projects</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;"><div style="height:130px;border-radius:10px;background:linear-gradient(135deg,#1e293b,#0f172a);display:flex;align-items:flex-end;padding:12px;color:#fff;font-size:12px;font-weight:700;">Custom Build • ' + city + '</div><div style="height:130px;border-radius:10px;background:linear-gradient(135deg,#134e4a,#06201b);display:flex;align-items:flex-end;padding:12px;color:#fff;font-size:12px;font-weight:700;">Full Renovation • Sullivan County</div><div style="height:130px;border-radius:10px;background:linear-gradient(135deg,#292524,#090b10);display:flex;align-items:flex-end;padding:12px;color:#f3d678;font-size:12px;font-weight:700;">Signature Craftsmanship</div></div></div></section>' : '';
-      const countyHtml = hasCounty ? '<section style="max-width:1040px;margin:0 auto 48px;padding:0 28px;"><div style="border:1px solid rgba(212,175,55,.4);border-radius:14px;padding:26px;background:' + th.card + ';"><div style="color:#d4af37;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;">MARKET DOMINATOR COVERAGE</div><h3 style="font-size:20px;margin-bottom:12px;">Serving All Towns Across Sullivan, Orange & Rockland Counties</h3><div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:600;"><span style="padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);">Monticello</span><span style="padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);">Middletown</span><span style="padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);">Liberty</span><span style="padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);">Newburgh</span><span style="padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);">Monroe</span><span style="padding:5px 11px;border-radius:99px;background:rgba(212,175,55,.15);">New City</span></div></div></section>' : '';
-      const ctaHtml = galHtml + countyHtml + '<section style="background:' + pal.p + ';color:#fff;padding:48px 28px;text-align:center;"><h2 style="font-size:28px;margin-bottom:10px;">Ready to Get Started With ' + name + '?</h2><p style="color:#cbd5e1;margin-bottom:20px;">Call ' + phone + ' for fast scheduling in ' + city + '.</p>' + ctaBtn + '</section>';
+      const formSec = '<section id="estimate" style="max-width:720px;margin:0 auto 54px;padding:0 28px;">' +
+        tag('div', 'background:' + th.card + ';border:1px solid rgba(148,163,184,.28);border-radius:14px;padding:30px;',
+          tag('h2', 'margin:0 0 6px;font-size:24px;', 'Request Your Free Estimate') +
+          tag('p', 'color:' + th.muted + ';font-size:14px;margin-bottom:18px;', 'Fill out the quick form below or call ' + name + ' directly at ' + phone + '.') +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;"><input placeholder="Your Name" style="padding:11px;border:1px solid #cbd5e1;border-radius:8px;" /><input placeholder="Phone Number" style="padding:11px;border:1px solid #cbd5e1;border-radius:8px;" /></div>' +
+          '<button type="button" style="width:100%;background:' + pal.a + ';color:#fff;border:none;padding:13px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;">Send Estimate Request</button>') + '</section>';
 
-      const doc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{background:' + th.bg + ';color:' + th.ink + ';font-family:' + th.font + ';line-height:1.5}</style></head><body><header style="background:' + th.card + ';padding:16px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(148,163,184,.2);"><strong style="font-size:17px;">' + name + '</strong><span style="font-weight:700;color:' + pal.a + ';font-size:14px;">' + phone + '</span></header>' + heroHtml + trustHtml + svcHtml + revHtml + formHtml + ctaHtml + '<footer style="padding:22px;text-align:center;font-size:12px;color:' + th.muted + ';">© ' + new Date().getFullYear() + ' ' + name + ' • ' + city + '</footer></body></html>';
-      document.getElementById('previewFrame').srcdoc = doc;
+      let ctaSec = '';
+      if (c === 'C2') {
+        ctaSec = tag('section', 'max-width:1040px;margin:0 auto 54px;padding:0 28px;', tag('div', 'background:' + pal.p + ';color:#fff;border-radius:14px;padding:34px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;', tag('div', '', tag('h2', 'margin:0 0 4px;font-size:24px;', 'Get a Free Estimate in ' + city) + tag('p', 'margin:0;color:#cbd5e1;font-size:14px;', 'Speak directly with ' + name + ' today.')) + btn));
+      } else if (c === 'C3') {
+        ctaSec = tag('section', 'max-width:920px;margin:0 auto 54px;padding:0 28px;', tag('div', 'background:' + th.card + ';border:2px solid ' + pal.a + ';border-radius:14px;padding:32px;text-align:center;', tag('h2', 'font-size:24px;margin-bottom:8px;', '100% Satisfaction Guarantee in ' + city) + tag('p', 'color:' + th.muted + ';margin-bottom:18px;', 'Call ' + phone + ' for written upfront pricing with zero hidden fees.') + btn));
+      } else if (c === 'C4') {
+        ctaSec = tag('section', 'background:' + pal.a + ';color:#fff;padding:34px 28px;text-align:center;', tag('h2', 'font-size:24px;', 'Need Fast Service in ' + city + '? Call ' + phone));
+      } else {
+        ctaSec = tag('section', 'background:' + pal.p + ';color:#fff;padding:44px 28px;text-align:center;', tag('h2', 'font-size:26px;margin-bottom:8px;', 'Ready to Get Started With ' + name + '?') + tag('p', 'color:#cbd5e1;margin-bottom:18px;', 'Call ' + phone + ' for fast scheduling in ' + city + '.') + btn);
+      }
+
+      const header = tag('header', 'background:' + th.card + ';padding:16px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(148,163,184,.2);', tag('strong', 'font-size:17px;', name) + tag('span', 'font-weight:700;color:' + pal.a + ';font-size:14px;', phone));
+      const footer = tag('footer', 'padding:22px;text-align:center;font-size:12px;color:' + th.muted + ';', '© ' + new Date().getFullYear() + ' ' + name + ' • ' + city);
+      document.getElementById('previewFrame').srcdoc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{background:' + th.bg + ';color:' + th.ink + ';font-family:' + th.font + ';line-height:1.5}</style></head><body>' + header + hero + trust + svcSec + galSec + countySec + revSec + formSec + ctaSec + footer + '</body></html>';
     }
 
     document.addEventListener('keydown', e => {
@@ -317,10 +403,7 @@
     });
 
     loadFromUrl();
-    setEdition(edition);
+    renderPreview();
   </script>
 </body>
 </html>
-
-
-
