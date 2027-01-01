@@ -253,23 +253,28 @@
 
 <script id="nl-sq-router">
 document.addEventListener('click', function(e) {
-  const el = e.target.closest('button, a, [onclick]');
-  if (!el) return;
-  const txt = (el.innerText || el.textContent || '').replace(/,/g, '');
-  if (!/tier\s*[123]/i.test(txt)) return;
-  e.preventDefault();
-  e.stopImmediatePropagation();
-  const gbp = document.getElementById('nl-opt-gbp');
-  if (gbp && gbp.checked) window.open('https://square.link/u/J2YVjceA', '_blank');
-  if (txt.includes('4495')) { window.open('https://square.link/u/EXm2HZKn', '_blank'); return; }
-  if (txt.includes('299'))  { window.open('https://square.link/u/ldwZgVUw', '_blank'); return; }
-  if (txt.includes('2495')) { window.open('https://square.link/u/T1n86C92', '_blank'); return; }
-  if (txt.includes('129'))  { window.open('https://square.link/u/nokcY1Hg', '_blank'); return; }
-  if (txt.includes('495'))  { window.open('https://square.link/u/Ni5ahRNx', '_blank'); return; }
+  let el = e.target;
+  while (el && el !== document.body) {
+    const txt = (el.innerText || '').replace(/,/g, '');
+    if (/tier\s*[123]/i.test(txt) && txt.length < 400) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const gbp = document.getElementById('nl-opt-gbp');
+      if (gbp && gbp.checked) window.open('https://square.link/u/J2YVjceA', '_blank');
+      if (txt.includes('4495')) { window.open('https://square.link/u/EXm2HZKn', '_blank'); return; }
+      if (txt.includes('299'))  { window.open('https://square.link/u/ldwZgVUw', '_blank'); return; }
+      if (txt.includes('2495')) { window.open('https://square.link/u/T1n86C92', '_blank'); return; }
+      if (txt.includes('129'))  { window.open('https://square.link/u/nokcY1Hg', '_blank'); return; }
+      if (txt.includes('495'))  { window.open('https://square.link/u/Ni5ahRNx', '_blank'); return; }
+      return;
+    }
+    el = el.parentElement;
+  }
 }, true);
 </script>
 </body>
 </html>
+
 
 
 
