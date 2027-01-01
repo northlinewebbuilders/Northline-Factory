@@ -254,7 +254,7 @@
 
       pane.innerHTML = `
         <div class="mob-back"><button class="btn btn-glass" onclick="closeInspector()">← Back to List</button><span style="font-family:var(--mono);font-size:.68rem;color:var(--muted);">INSPECTOR</span></div>
-        <div class="preview-frame"><img src="${x.preview_png}?t=${Date.now()}" alt="${x.business_name}" onerror="this.style.display='none'" /></div>
+        <div class="preview-frame"><img src="${x.preview_png}?t=${Date.now()}" alt="${x.business_name}" onerror="if(!this.dataset.triedDist){this.dataset.triedDist=1;this.src='dist/'+this.getAttribute('src');}else{this.style.display='none';}" /></div>
         <div class="insp-title">${x.business_name}</div>
         <div class="insp-tags">
           <span class="badge ${ht ? 'b-ht' : 'b-std'}">${ht ? 'Studio Tier' : 'Standard Trade Tier'}</span>
@@ -338,5 +338,6 @@
   </script>
 </body>
 </html>
+
 
 
