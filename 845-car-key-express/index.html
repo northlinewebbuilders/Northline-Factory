@@ -94,4 +94,70 @@ function sendQuote(){
   const m='Hi 845 Car Key Express, I need a car key quote:\n- Vehicle: '+y+'\n- Service: '+n+'\n- Location: '+t;
   window.location.href='sms:'+DISPATCH_PHONE+'?&body='+encodeURIComponent(m);
 }
+</script></body></html><body>
+<div class="top">&#9733; Mobile Precision Key Cutting &amp; Smart Fob Programming &bull; Orange County to Rockland County NY</div>
+<header><div class="brand">845 <span>Car Key Express</span></div><a href="tel:8455550199" class="pill">Call Dispatch</a></header>
+<div class="hero-bg"><section class="hero">
+  <div>
+    <div class="badge">Mobile Automotive Locksmith &bull; Zero Towing Required</div>
+    <h1>Lost Your Car Keys? We Come to You &amp; Program New Ones On-Site.</h1>
+    <p class="sub">Skip the $150+ tow truck and multi-day dealership wait. <strong>845 Car Key Express</strong> brings commercial laser key cutting, transponder cloning, and push-to-start smart fob programming straight to your driveway or parking space across Orange &amp; Rockland County.</p>
+    <div class="btns">
+      <a href="tel:8455550199" class="btn1">Call Direct: (845) 555-0199</a>
+      <a href="#quote" class="btn2">Text Vehicle for Quote &darr;</a>
+    </div>
+    <div class="stats">
+      <div><strong>On-Site</strong><span>Mobile Dispatch Van</span></div>
+      <div><strong>Same-Day</strong><span>Cut &amp; Programmed</span></div>
+      <div><strong>All Makes</strong><span>Domestic &amp; Foreign</span></div>
+    </div>
+  </div>
+  <div id="quote" class="qcard">
+    <div class="eyebrow">30-Second Vehicle Check</div>
+    <h2>Instant Text Quote &amp; ETA</h2>
+    <p>Enter your vehicle below to pre-fill a direct dispatch text with your exact key type and town.</p>
+    <label>Vehicle Year, Make &amp; Model</label>
+    <input id="ymm" type="text" placeholder="e.g. 2021 BMW X3 or 2019 Honda Accord" />
+    <label>Service Needed</label>
+    <select id="need">
+      <option value="All Keys Lost (Cut & program on-site)">All Keys Lost (Cut &amp; program on-site)</option>
+      <option value="Push-to-Start Smart Fob / Proximity Key">Push-to-Start Smart Fob / Proximity Key</option>
+      <option value="Spare Key / Transponder Chip Clone">Spare Key / Transponder Chip Clone</option>
+      <option value="Emergency Vehicle Lockout">Emergency Vehicle Lockout</option>
+      <option value="Broken Key Extraction / Ignition Repair">Broken Key Extraction / Ignition Repair</option>
+    </select>
+    <label>Your Town or Landmark</label>
+    <input id="town" type="text" placeholder="e.g. Middletown, Monroe, Suffern, Nanuet..." />
+    <button onclick="sendQuote()" class="btn1" style="width:100%">Text My Vehicle for Instant Quote &rarr;</button>
+  </div>
+</section></div>
+<section class="sec">
+  <div class="eyebrow">Precision Mobile Equipment</div>
+  <h2 class="stitle">Dealership-Grade Key Technology at Your Location</h2>
+  <div class="grid3">
+    <div class="box"><div class="eyebrow">01 &bull; ZERO TOWING FEES</div><h3>Mobile On-Site Dispatch</h3><p>Dealerships require towing your locked vehicle to their service bay. Our mobile unit meets you at home, work, or any parking lot across Orange and Rockland.</p></div>
+    <div class="box"><div class="eyebrow">02 &bull; LASER CUTTING &amp; CLONING</div><h3>High-Security Key Duplication</h3><p>Equipped with precision key cutting and transponder cloning machines for standard, laser-cut sidewinder, and encrypted chip keys.</p></div>
+    <div class="box"><div class="eyebrow">03 &bull; SMART PROXIMITY FOBS</div><h3>Push-to-Start Programming</h3><p>We program OEM-grade smart proximity fobs on-site and erase lost or stolen keys from your vehicle's immobilizer system for complete security.</p></div>
+  </div>
+</section>
+<section class="sec" style="padding-top:0">
+  <div class="box">
+    <div class="eyebrow">Rapid Corridor Coverage</div>
+    <h2 class="stitle" style="margin-bottom:8px">Serving Orange County to Rockland County, NY</h2>
+    <p>Direct mobile dispatch along <strong>I-84, I-87 (NYS Thruway), Route 17, Route 6, and Route 9W</strong>:</p>
+    <div class="towns">
+      <span class="tpill">Middletown</span><span class="tpill">Newburgh</span><span class="tpill">Monroe &amp; Woodbury Common</span><span class="tpill">Goshen</span><span class="tpill">Warwick</span><span class="tpill">Chester</span><span class="tpill">New Windsor</span><span class="tpill">Suffern</span><span class="tpill">Spring Valley</span><span class="tpill">Nanuet</span><span class="tpill">West Nyack &amp; Palisades Center</span><span class="tpill">New City</span><span class="tpill">Haverstraw</span><span class="tpill">Stony Point</span>
+    </div>
+  </div>
+</section>
+<footer><strong>845 Car Key Express</strong> &bull; Executive Mobile Key Cutting, Cloning &amp; Fob Programming &bull; <a href="./partners.html" style="color:#f3d266">Dealer &amp; Tow Partners</a></footer>
+<script>
+const DISPATCH_PHONE = '8455550199';
+function sendQuote(){
+  const y=(document.getElementById('ymm').value||'Not specified').trim();
+  const n=document.getElementById('need').value;
+  const t=(document.getElementById('town').value||'Orange/Rockland area').trim();
+  const m='Hi 845 Car Key Express, I need a car key quote:\n- Vehicle: '+y+'\n- Service: '+n+'\n- Location: '+t;
+  window.location.href='sms:'+DISPATCH_PHONE+'?&body='+encodeURIComponent(m);
+}
 </script></body></html>

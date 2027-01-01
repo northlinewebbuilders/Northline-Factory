@@ -1,0 +1,327 @@
+{
+  "nobleheatingairconditioning": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "24/7",
+    "audit_reason": "Unreachable / expired SSL website",
+    "existing_url": "https://www.noblehvac.net/"
+  },
+  "hdvconcreteinc": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Unsecured HTTP-only website (Not Secure warning)",
+    "existing_url": "http://www.hdvconcrete.com/"
+  },
+  "kaasconstructioninc": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Established trade with no website",
+    "existing_url": ""
+  },
+  "homesteadbuildingcorp": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Established trade with no website",
+    "existing_url": ""
+  },
+  "cmcconstructiongroupinc": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Established trade with no website",
+    "existing_url": ""
+  },
+  "midtownexcavating": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Established trade with no website",
+    "existing_url": ""
+  },
+  "cdnhomeimprovements": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Established trade with no website",
+    "existing_url": ""
+  },
+  "prosperitystairsrailsinc": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Unsecured HTTP-only website (Not Secure warning)",
+    "existing_url": "http://www.prosperitystairsandrails.com/"
+  },
+  "walkercompanies": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Unreachable / expired SSL website",
+    "existing_url": "https://walkercompanies.net"
+  },
+  "warnerconstructioninc": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Established trade with no website",
+    "existing_url": ""
+  },
+  "tamenterprises": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "neatnesscounts": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "claudiajacobsdesignsllc": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "avalonhillwoodworks": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "ivcustom": {
+    "pitch_type": "no_phone",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "blacksmithcraft": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "swiftelectric": {
+    "pitch_type": "no_site",
+    "opening_hours": "Mo-Fr 07:00-16:00",
+    "social_url": ""
+  },
+  "hudsonmasonry": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "raystowinginc": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "alittlegetogether": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "maxhomeimprovement": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Established trade with no website",
+    "existing_url": ""
+  },
+  "northgateconstructioninc": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Established trade with no website",
+    "existing_url": ""
+  },
+  "abcaulkingcompany": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Established trade with no website",
+    "existing_url": ""
+  },
+  "midorangeplumbingheatinginc": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Established trade with no website",
+    "existing_url": ""
+  },
+  "ravconstruction": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Established trade with no website",
+    "existing_url": ""
+  },
+  "patslocksmith": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "harryfrotolosons": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "schulerelectric": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "affordablelandscaping": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "wagnerlandscaping": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "fiskecustommachiningllc": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Broken website (HTTP 403)",
+    "existing_url": "https://www.fiskemachining.com"
+  },
+  "johnmccaslinplumbingheating": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "24/7",
+    "audit_reason": "Unsecured HTTP-only website (Not Secure warning)",
+    "existing_url": "http://johnmccaslinplumbing.com"
+  },
+  "onpointplumbingandheating": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Unreachable / expired SSL website",
+    "existing_url": "https://www.onpointplumbing.org"
+  },
+  "sicklersglass": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "Mo-Fr 09:00-16:30; Su off",
+    "audit_reason": "Unreachable / expired SSL website",
+    "existing_url": "https://sicklersglass.com"
+  },
+  "lattimoreconstructioncorporation": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Established trade with no website",
+    "existing_url": ""
+  },
+  "superiorhomeservices": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "houstonecocleaningservices": {
+    "pitch_type": "social_only",
+    "opening_hours": "09:00-17:00",
+    "social_url": "https://www.facebook.com/houstonecocleaningservices/"
+  },
+  "ricksqualitylawncareinc": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "troybrightonfarrierservice": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "daveslawncare": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "galeaslandscaping": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "aaaautotrucksvcllc": {
+    "pitch_type": "no_phone",
+    "opening_hours": "Mo-Fr 08:30-18:00; Sa 09:30-17:00",
+    "social_url": ""
+  },
+  "valleyautomotiveservices": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "woodstockblacksmith": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "beaconautomotive": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "hudsonhighlandshome": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Unsecured HTTP-only website (Not Secure warning)",
+    "existing_url": "http://www.hudsonhighlandshome.com/"
+  },
+  "britishamericanrestorations": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Unreachable / expired SSL website",
+    "existing_url": "https://www.britishamericanrestorations.com"
+  },
+  "rotheweldingsteelfabrication": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "Mo-Fr 07:00-16:00",
+    "audit_reason": "Unreachable / expired SSL website",
+    "existing_url": "https://www.rothewelding.com"
+  },
+  "valbruniplumbingheatinginc": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "Mo-Fr 08:00-16:30",
+    "audit_reason": "Established trade with no website",
+    "existing_url": ""
+  },
+  "empireimprovementco": {
+    "pitch_type": "high_ticket",
+    "opening_hours": "",
+    "audit_reason": "Unreachable / expired SSL website",
+    "existing_url": "https://www.empireimprovementco.com"
+  },
+  "catskillmountainglassmirror": {
+    "pitch_type": "social_only",
+    "opening_hours": "Mo-Fr 08:00-16:30",
+    "social_url": "https://www.facebook.com/catskill-mountain-glass-mirror-1566403100312051/"
+  },
+  "fleetservicecenter": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "dboyzautomotive": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "mariosservice": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "rjautorepairandservice": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "comfortzonemechanicalservicesinc": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "thesmallenginerepairshop": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "flanagandesignanddisplayinc": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "nappelectriccontractorsco": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  },
+  "federalcabinetco": {
+    "pitch_type": "no_site",
+    "opening_hours": "",
+    "social_url": ""
+  }
+}

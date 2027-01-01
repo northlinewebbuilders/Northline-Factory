@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{BUSINESS_NAME}} | {{CITY}}</title>
+  <style>
+    :root { --primary: {{PRIMARY_COLOR}}; --accent: {{ACCENT_COLOR}}; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Georgia, "Times New Roman", serif; background: #fafaf9; color: #1c1917; line-height: 1.6; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    a { text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .preview-bar { background: #1c1917; color: #e7e5e4; font-size: 12px; padding: 9px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .preview-btn { background: #f59e0b; color: #1c1917; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+    .topbar { background: #ffffff; border-bottom: 1px solid #e7e5e4; padding: 20px 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 22px; font-weight: 700; color: var(--primary); }
+    .cta-pill { background: var(--primary); color: #fff; padding: 11px 22px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+    .hero { background: #f5f5f4; padding: 72px 24px; border-bottom: 1px solid #e7e5e4; }
+    .hero-inner { max-width: 820px; margin: 0 auto; text-align: center; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+    .hero h1 { font-size: 46px; font-weight: 700; color: #1c1917; line-height: 1.15; margin-bottom: 20px; }
+    .hero p { font-size: 18px; color: #57534e; max-width: 620px; margin: 0 auto 30px; }
+    .btn-main { display: inline-block; background: var(--accent); color: #fff; padding: 15px 34px; border-radius: 999px; font-size: 16px; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+    .services { padding: 68px 24px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .card { background: #ffffff; padding: 32px; border-radius: 20px; border: 1px solid #e7e5e4; }
+    .num { display: inline-block; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+    .card h3 { font-size: 20px; margin-bottom: 10px; color: #1c1917; }
+    .card p { font-size: 15px; color: #57534e; }
+    .banner { background: var(--primary); color: #fff; border-radius: 24px; padding: 48px 32px; text-align: center; margin-bottom: 64px; }
+    .banner h2 { font-size: 32px; margin-bottom: 12px; }
+    .banner p { color: #e7e5e4; margin-bottom: 24px; }
+    .bottom-bar { text-align: center; padding: 24px; font-size: 12px; color: #78716c; border-top: 1px solid #e7e5e4; }
+    @media (max-width: 820px) { .hero h1 { font-size: 34px; } .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="preview-bar sans">
+    <span><strong>Custom Preview</strong> prepared for <strong>{{BUSINESS_NAME}}</strong> &bull; Northline Web Builders</span>
+    <a href="mailto:northlinewebbuilders@gmail.com?subject=Claim%20Website%20Preview%3A%20My%20Business&body=Hi%20Northline%20Web%20Builders%2C%0A%0AI%20saw%20the%20custom%20website%20preview%20you%20built%20for%20My%20Business%20and%20would%20like%20to%20claim%20it%20and%20get%20it%20live.%0A%0ABest%2C%0AMy%20Business" class="preview-btn">Claim This Site</a>
+  </div>
+  <div class="topbar">
+    <div class="container nav">
+      <div class="brand">{{BUSINESS_NAME}}</div>
+      <a href="tel:{{PHONE}}" class="cta-pill sans">Call {{PHONE}}</a>
+    </div>
+  </div>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow sans">{{LOCAL_TRUST_BADGE}}</div>
+      <h1>{{TAGLINE}}</h1>
+      <p class="sans">{{HERO_SUBTEXT}}</p>
+      <a href="tel:{{PHONE}}" class="btn-main sans">Request Free Quote &bull; {{PHONE}}</a>
+    </div>
+  </section>
+  <section class="services container">
+    <div class="grid">
+      <div class="card"><div class="num sans">01</div><h3>{{SERVICE_1_TITLE}}</h3><p class="sans">{{SERVICE_1_DESC}}</p></div>
+      <div class="card"><div class="num sans">02</div><h3>{{SERVICE_2_TITLE}}</h3><p class="sans">{{SERVICE_2_DESC}}</p></div>
+      <div class="card"><div class="num sans">03</div><h3>{{SERVICE_3_TITLE}}</h3><p class="sans">{{SERVICE_3_DESC}}</p></div>
+    </div>
+  </section>
+  <div class="container">
+    <div class="banner">
+      <h2>Ready to Schedule in {{CITY}}?</h2>
+      <p class="sans">Call {{BUSINESS_NAME}} directly for dependable service and a free estimate.</p>
+      <a href="tel:{{PHONE}}" class="btn-main sans">Call {{PHONE}}</a>
+    </div>
+  </div>
+  <div class="bottom-bar sans">&copy; 2026 {{BUSINESS_NAME}} &bull; {{CITY}} &bull; Demo by Northline Web Builders</div>
+</body>
+</html>
+

@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{BUSINESS_NAME}} | {{CITY}}</title>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: {{PRIMARY_COLOR}};
+      --accent: {{ACCENT_COLOR}};
+    }
+    .bg-primary { background-color: var(--primary); }
+    .bg-accent { background-color: var(--accent); }
+    .text-accent { color: var(--accent); }
+    .border-accent { border-color: var(--accent); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Northline Preview Bar -->
+  <div class="bg-slate-950 text-slate-200 text-xs py-2 px-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800">
+    <span><strong>Custom Preview</strong> prepared exclusively for <strong>{{BUSINESS_NAME}}</strong> by Northline Web Builders</span>
+    <a href="mailto:northlinewebbuilders@gmail.com?subject=Claim%20Website%20Preview%3A%20My%20Business&body=Hi%20Northline%20Web%20Builders%2C%0A%0AI%20saw%20the%20custom%20website%20preview%20you%20built%20for%20My%20Business%20and%20would%20like%20to%20claim%20it%20and%20get%20it%20live.%0A%0ABest%2C%0AMy%20Business" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-3 py-1 rounded transition">
+      Claim This Site
+    </a>
+  </div>
+
+  <!-- Navigation -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div>
+        <span class="text-xl font-extrabold tracking-tight text-slate-900">{{BUSINESS_NAME}}</span>
+        <span class="hidden sm:inline-block ml-3 text-xs font-medium text-slate-500">{{LOCAL_TRUST_BADGE}}</span>
+      </div>
+      <a href="tel:{{PHONE}}" class="bg-accent text-white font-bold px-4 py-2.5 rounded-lg shadow hover:opacity-95 transition text-sm">
+        Call {{PHONE}}
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-primary text-white py-20 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="inline-block text-xs uppercase tracking-widest font-semibold px-3 py-1 rounded-full bg-white/10 text-amber-300 mb-5">
+        {{LOCAL_TRUST_BADGE}}
+      </p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight mb-6">
+        {{TAGLINE}}
+      </h1>
+      <p class="text-lg text-slate-300 max-w-2xl mx-auto mb-8">
+        Dependable, licensed, and insured local service in {{CITY}}. Fast scheduling, honest upfront estimates, and workmanship guaranteed.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="tel:{{PHONE}}" class="w-full sm:w-auto bg-accent text-white font-bold px-8 py-4 rounded-xl text-lg shadow-lg hover:opacity-95 transition">
+          Call Now: {{PHONE}}
+        </a>
+        <a href="#services" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-4 rounded-xl text-lg transition">
+          View Our Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Strip -->
+  <section class="bg-white border-b border-slate-200 py-6 px-4">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-sm font-semibold text-slate-700">
+      <div>&#10003; Licensed &amp; Fully Insured</div>
+      <div>&#10003; Fast Local Response in {{CITY}}</div>
+      <div>&#10003; Free, No-Obligation Estimates</div>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section id="services" class="py-16 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-extrabold text-slate-900">Core Services</h2>
+      <p class="text-slate-600 mt-2">Professional solutions tailored for homeowners and businesses in {{CITY}}.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 border-t-4 border-accent">
+        <h3 class="text-xl font-bold text-slate-900 mb-3">{{SERVICE_1_TITLE}}</h3>
+        <p class="text-slate-600 leading-relaxed">{{SERVICE_1_DESC}}</p>
+      </div>
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 border-t-4 border-accent">
+        <h3 class="text-xl font-bold text-slate-900 mb-3">{{SERVICE_2_TITLE}}</h3>
+        <p class="text-slate-600 leading-relaxed">{{SERVICE_2_DESC}}</p>
+      </div>
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 border-t-4 border-accent">
+        <h3 class="text-xl font-bold text-slate-900 mb-3">{{SERVICE_3_TITLE}}</h3>
+        <p class="text-slate-600 leading-relaxed">{{SERVICE_3_DESC}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="bg-slate-900 text-white py-14 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-3xl font-extrabold mb-4">Need Service in {{CITY}}?</h2>
+      <p class="text-slate-300 mb-8">Speak directly with {{BUSINESS_NAME}} today for fast local availability and a straightforward quote.</p>
+      <a href="tel:{{PHONE}}" class="inline-block bg-accent text-white font-bold px-8 py-4 rounded-xl text-lg shadow-lg hover:opacity-95 transition">
+        Call {{PHONE}}
+      </a>
+    </div>
+  </section>
+
+  <footer class="bg-slate-950 text-slate-500 text-xs py-6 px-4 text-center">
+    &copy; 2026 {{BUSINESS_NAME}} &bull; {{CITY}} &bull; Demo built by Northline Web Builders
+  </footer>
+
+</body>
+</html>
+
+

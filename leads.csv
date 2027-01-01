@@ -1,0 +1,111 @@
+business_name,category,city,phone,email,status
+Sullivan County Roofing and Siding,Roofing Contractor,"Monticello, NY",(845) 555-0181,info@scroofingdemo.com,QA_PASSED
+Liberty Lawn and Landscape,Landscaping,"Liberty, NY",(845) 555-0194,contact@libertylawndemo.com,QA_PASSED
+Catskill Valley General Contracting,General Contracting,"Wurtsboro, NY",(845) 555-0163,hello@cvgcdemo.com,QA_PASSED
+James AKT Excavating Inc,,,,,
+Gary Myers Excavation Inc,Excavating & Land Clearing,"Swan Lake, NY",(845) 292-8309,,QA_PASSED
+John's Tree Service,Tree Removal & Storm Service,"Monticello, NY",(845) 794-8457,,QA_PASSED
+Kavleski Excavation and Construction,Excavating & Site Construction,"Liberty, NY",(845) 292-8398,,QA_PASSED
+W Fedun Electric,Electrical Contractor,"Monticello, NY",(845) 796-4991,,QA_PASSED
+Dynaco Transmission,Car Repair Service,"Monticello, NY",(845) 342-3313,,QA_PASSED
+Henry Devries Inc,Masonry Contractor Service,"Middletown, NY",(845) 342-2148,,QA_PASSED
+Tony Riccio Painting Contractor,Painter Service,"Monticello, NY",(845) 343-7902,,QA_PASSED
+Force Power LLC,Metal Construction Service,"New Hampton, NY",(845) 374-2744,,QA_PASSED
+B & B Ironworks of Peekskill Inc,Metal Construction Service,"New Hampton, NY",(845) 374-4744,,QA_PASSED
+Dave's Cooling & Heating,Hvac Service,"Monticello, NY",(845) 239-6298,,QA_PASSED
+Gmse,Builder Service,"New Hampton, NY",(845) 374-3720,,QA_PASSED
+Monroe Electric Inc.,Electrician Service,"New Hampton, NY",(845) 374-7929,,QA_PASSED
+Noble Heating & Air Conditioning,Hvac (High-Ticket),"Montague Township, NY",(973) 362-6077,,QA_PASSED
+"HDV Concrete, Inc.",Concrete Contractor (High-Ticket),"Middletown, NY",(845) 234-7677,tim@hdvconcrete.com,QA_PASSED
+"Kaas Construction, Inc.",Builder (High-Ticket),"New Hampton, NY",(845) 629-5128,,QA_PASSED
+Homestead Building Corp,Builder (High-Ticket),"Middletown, NY",(845) 642-6867,,QA_PASSED
+"CMC Construction Group, Inc.",Concrete Contractor (High-Ticket),"Slate Hill, NY",(845) 355-8600,,QA_PASSED
+Mid-Town Excavating,Excavating Contractor (High-Ticket),"Middletown, NY",(845) 343-8459,,QA_PASSED
+CDN Home Improvements,Builder (High-Ticket),"Middletown, NY",(845) 742-5048,,QA_PASSED
+"Prosperity Stairs & Rails, Inc.",Builder (High-Ticket),"Middletown, NY",(845) 544-4451,DougL@PSR-1.com,QA_PASSED
+Walker Companies,Builder (High-Ticket),"Middletown, NY",(845) 494-4203,MICHAEL@WALKERCOMPANIES.NET,QA_PASSED
+Warner Construction Inc.,Builder (High-Ticket),"Middletown, NY",(845) 467-1782,,QA_PASSED
+Noble Heating & Air Conditioning,Hvac (High-Ticket),"Montague Township, NY",(973) 362-6077,,QA_PASSED
+"HDV Concrete, Inc.",Concrete Contractor (High-Ticket),"Middletown, NY",(845) 234-7677,tim@hdvconcrete.com,QA_PASSED
+"Kaas Construction, Inc.",Builder (High-Ticket),"New Hampton, NY",(845) 629-5128,,QA_PASSED
+Homestead Building Corp,Builder (High-Ticket),"Middletown, NY",(845) 642-6867,,QA_PASSED
+"CMC Construction Group, Inc.",Concrete Contractor (High-Ticket),"Slate Hill, NY",(845) 355-8600,,QA_PASSED
+Mid-Town Excavating,Excavating Contractor (High-Ticket),"Middletown, NY",(845) 343-8459,,QA_PASSED
+CDN Home Improvements,Builder (High-Ticket),"Middletown, NY",(845) 742-5048,,QA_PASSED
+"Prosperity Stairs & Rails, Inc.",Builder (High-Ticket),"Middletown, NY",(845) 544-4451,DougL@PSR-1.com,QA_PASSED
+Walker Companies,Builder (High-Ticket),"Middletown, NY",(845) 494-4203,MICHAEL@WALKERCOMPANIES.NET,QA_PASSED
+Warner Construction Inc.,Builder (High-Ticket),"Middletown, NY",(845) 467-1782,,QA_PASSED
+Noble Heating & Air Conditioning,Hvac (High-Ticket),"Montague Township, NY",(973) 362-6077,,QA_PASSED
+"HDV Concrete, Inc.",Concrete Contractor (High-Ticket),"Middletown, NY",(845) 234-7677,tim@hdvconcrete.com,QA_PASSED
+"Kaas Construction, Inc.",Builder (High-Ticket),"New Hampton, NY",(845) 629-5128,,QA_PASSED
+Homestead Building Corp,Builder (High-Ticket),"Middletown, NY",(845) 642-6867,,QA_PASSED
+"CMC Construction Group, Inc.",Concrete Contractor (High-Ticket),"Slate Hill, NY",(845) 355-8600,,QA_PASSED
+Mid-Town Excavating,Excavating Contractor (High-Ticket),"Middletown, NY",(845) 343-8459,,QA_PASSED
+Sullivan County Roofing and Siding,Roofing Contractor,"Monticello, NY",(845) 555-0181,info@scroofingdemo.com,QA_PASSED
+Gary Myers Excavation Inc,Excavating & Land Clearing,"Swan Lake, NY",(845) 292-8309,,QA_PASSED
+John's Tree Service,Tree Removal & Storm Service,"Monticello, NY",(845) 794-8457,,QA_PASSED
+Kavleski Excavation and Construction,Excavating & Site Construction,"Liberty, NY",(845) 292-8398,,QA_PASSED
+Dave's Cooling & Heating,Hvac Service,"Monticello, NY",(845) 239-6298,,QA_PASSED
+Gmse,Builder Service,"New Hampton, NY",(845) 374-3720,,QA_PASSED
+CDN Home Improvements,Builder (High-Ticket),"Middletown, NY",(845) 742-5048,,QA_PASSED
+"Prosperity Stairs & Rails, Inc.",Builder (High-Ticket),"Middletown, NY",(845) 544-4451,DougL@PSR-1.com,QA_PASSED
+Walker Companies,Builder (High-Ticket),"Middletown, NY",(845) 494-4203,MICHAEL@WALKERCOMPANIES.NET,QA_PASSED
+Warner Construction Inc.,Builder (High-Ticket),"Middletown, NY",(845) 467-1782,,QA_PASSED
+Noble Heating & Air Conditioning,Hvac (High-Ticket),"Montague Township, NY",(973) 362-6077,,QA_PASSED
+"HDV Concrete, Inc.",Concrete Contractor (High-Ticket),"Middletown, NY",(845) 234-7677,tim@hdvconcrete.com,QA_PASSED
+"Kaas Construction, Inc.",Builder (High-Ticket),"New Hampton, NY",(845) 629-5128,,QA_PASSED
+Homestead Building Corp,Builder (High-Ticket),"Middletown, NY",(845) 642-6867,,QA_PASSED
+"CMC Construction Group, Inc.",Concrete Contractor (High-Ticket),"Slate Hill, NY",(845) 355-8600,,QA_PASSED
+Mid-Town Excavating,Excavating Contractor (High-Ticket),"Middletown, NY",(845) 343-8459,,QA_PASSED
+CDN Home Improvements,Builder (High-Ticket),"Middletown, NY",(845) 742-5048,,QA_PASSED
+"Prosperity Stairs & Rails, Inc.",Builder (High-Ticket),"Middletown, NY",(845) 544-4451,DougL@PSR-1.com,QA_PASSED
+Tam Enterprises,Plumber Contractor,"New Hampton, NY",(845) 374-1161,,QA_PASSED
+Neatness Counts,Painter Contractor,"Middletown, NY",(845) 386-1583,,QA_PASSED
+"Claudia Jacobs Designs, LLC",Interior Decorator Contractor,"Middletown, NY",(845) 551-1467,claudiajacobsdesigns@gmail.com,QA_PASSED
+Avalon Hill Woodworks,Carpenter Contractor,"Middletown, NY",(845) 386-5500,,QA_PASSED
+IV Custom,Metal Construction Contractor,"Slate Hill, NY",,ivcustometal@gmail.com,QA_PASSED
+Blacksmith Craft,Blacksmith Contractor,"Slate Hill, NY",(845) 355-6222,,QA_PASSED
+Swift Electric,Electrician Contractor,"Middletown, NY",(845) 343-2677,,QA_PASSED
+Hudson Masonry,Stonemason Contractor,"Middletown, NY",(845) 343-4508,,QA_PASSED
+Ray's Towing Inc,Car Repair Contractor,"Middletown, NY",(845) 355-3762,,QA_PASSED
+A Little Getogether,Event Planner Contractor,"Middletown, NY",(845) 343-3238,,QA_PASSED
+Max Homeimprovement,Builder (High-Ticket),"Middletown, NY",(732) 803-6536,,QA_PASSED
+"Northgate Construction, Inc.",Builder (High-Ticket),"New Hampton, NY",(845) 374-2900,,QA_PASSED
+A & B Caulking Company,Builder (High-Ticket),"Middletown, NY",(845) 344-8540,,QA_PASSED
+Mid Orange Plumbing & Heating Inc,Plumber (High-Ticket),"Middletown, NY",(845) 343-7926,,QA_PASSED
+R.A.V. Construction,Plasterer (High-Ticket),"Slate Hill, NY",(845) 239-1600,,QA_PASSED
+Pat's Locksmith,Locksmith Contractor,"Middletown, NY",(845) 342-3400,,QA_PASSED
+Harry F. Rotolo & Sons,Electrician Contractor,"Middletown, NY",(845) 343-8160,,QA_PASSED
+Schuler Electric,Electrician Contractor,"New Hampton, NY",(845) 224-5365,,QA_PASSED
+Affordable Landscaping,Gardener Contractor,"Middletown, NY",(845) 374-3744,,QA_PASSED
+Wagner Landscaping,Gardener Contractor,"Middletown, NY",(845) 355-8006,,QA_PASSED
+Fiske Custom Machining LLC,Metal Construction (High-Ticket),"New Hampton, NY",(845) 355-1657,FiskeMachining@gmail.com,QA_PASSED
+John McCaslin Plumbing & Heating,Plumber (High-Ticket),"Milford, NY",(570) 686-3151,,QA_PASSED
+On Point Plumbing and Heating,Plumber (High-Ticket),"Monticello, NY",(845) 321-6093,,QA_PASSED
+Sickler's Glass,Window Construction (High-Ticket),"Ulster Park, NY",(845) 331-4455,,QA_PASSED
+Lattimore Construction Corporation,Construction Company (High-Ticket),"Milford, NY",(570) 296-5369,,QA_PASSED
+Superior Home Services,Gardener Contractor,"New Hampton, NY",(914) 443-4907,,QA_PASSED
+Houston Eco Cleaning Services,Cleaning Contractor,"Middletown, NY",(845) 244-0503,,QA_PASSED
+Rick's Quality Lawncare Inc,Gardener Contractor,"Middletown, NY",(845) 692-2373,,QA_PASSED
+Troy Brighton Farrier Service,Blacksmith Contractor,"Middletown, NY",(845) 421-7333,,QA_PASSED
+Dave's Lawn Care,Gardener Contractor,"Monticello, NY",(845) 651-0095,,QA_PASSED
+Galeas Landscaping,Gardener Contractor,"Middletown, NY",(845) 321-2764,,QA_PASSED
+A A A Auto & Truck Svc LLC,Car Repair Contractor,"Middletown, NY",,llara121586@gmail.com,QA_PASSED
+Valley Automotive Services,Car Repair Contractor,"Cornwall, NY",(845) 534-7435,,QA_PASSED
+Woodstock Blacksmith,Blacksmith Contractor,"Monticello, NY",(518) 248-1342,,QA_PASSED
+Beacon Automotive,Car Repair Contractor,"New Paltz, NY",(845) 255-9851,,QA_PASSED
+Hudson Highlands Home,Construction Company (High-Ticket),"Cold Spring, NY",(845) 666-7377,ak@hudsonhighlandshome.com,QA_PASSED
+British-American Restorations,Furniture Restorer (High-Ticket),"Hurley, NY",(845) 331-6224,,QA_PASSED
+Rothe Welding & Steel Fabrication,Metal Construction (High-Ticket),"Saugerties, NY",(845) 246-3051,,QA_PASSED
+Val Bruni Plumbing & Heating Inc,Plumber (High-Ticket),"Middletown, NY",(845) 342-4356,,QA_PASSED
+Empire Improvement Co.,Carpenter (High-Ticket),"Middletown, NY",(845) 343-3550,emimco@frontier.com,QA_PASSED
+Catskill Mountain Glass & Mirror,Glaziery Contractor,"Kingston, NY",(845) 331-3357,,QA_PASSED
+Fleet Service Center,Car Repair Contractor,"New Paltz, NY",(845) 255-4812,,QA_PASSED
+Dboyz Automotive,Car Repair Contractor,"Middletown, NY",(845) 775-3335,,QA_PASSED
+Mario's Service,Car Repair Contractor,"Middletown, NY",(845) 343-1325,,QA_PASSED
+R&J Auto Repair and Service,Car Repair Contractor,"Monticello, NY",(845) 346-0224,,QA_PASSED
+Comfortzone Mechanical Services Inc.,Plumber Contractor,"Middletown, NY",(845) 344-4424,,QA_PASSED
+The Small Engine Repair Shop,Mechanic Contractor,"Middletown, NY",(845) 343-1860,,QA_PASSED
+"Flanagan Design and Display, Inc.",Embroiderer Contractor,"Monticello, NY",(845) 343-5282,,QA_PASSED
+Napp Electric Contractors Co,Electrician Contractor,"Middletown, NY",(845) 342-3748,,QA_PASSED
+Federal Cabinet Co.,Cabinet Maker Contractor,"Middletown, NY",(845) 342-1511,,QA_PASSED
