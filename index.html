@@ -329,7 +329,7 @@
     fetch('./manifest.json?t=' + Date.now()).then(r => r.json()).then(d => {
       allItems = d.slice().reverse().map(x => ({
         ...x,
-        live_url: String(x.live_url || '').replace(/^local:\/\/dist[\\/]/i, ghBase).replace(/\\/g, '/'),
+        live_url: String(x.live_url || '').replace(/^local:\/\//i, ghBase).replace(/\\/g, '/'),
         preview_png: String(x.preview_png || '').replace(/\\/g, '/')
       }));
       renderStream();
@@ -337,3 +337,4 @@
   </script>
 </body>
 </html>
+
