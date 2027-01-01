@@ -331,13 +331,14 @@
       allItems = d.slice().reverse().map(x => ({
         ...x,
         live_url: String(x.live_url || '').replace(/^local:\/\//i, ghBase).replace(/\\/g, '/'),
-        preview_png: String(x.preview_png || '').replace(/\\/g, '/')
+        preview_png: String(x.preview_png || '').replace(/\\/g, '/').replace(/^\.\//, '')
       }));
       renderStream();
     });
   </script>
 </body>
 </html>
+
 
 
 
