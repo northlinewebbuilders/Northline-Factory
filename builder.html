@@ -179,6 +179,11 @@
       <div id="priceBreakdown" style="font-size:.75rem;color:#475569;background:rgba(15,23,42,.05);padding:.52rem .72rem;border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-weight:600;"><span>Total Due:</span><span id="totalAmt" style="color:#0f172a;font-weight:800;">$495 one-time</span></div>
       <button class="btn btn-soft" onclick="shareDesign()" style="width:100%;">🔗 Share Design Link</button>
       <button class="btn btn-gold" id="btnCheckout" onclick="launchCheckout()">Launch My Website ($495) →</button>
+      <div id="twoStepBox" style="display:none;background:#fffbeb;border:1px solid rgba(198,146,44,.45);border-radius:10px;padding:.75rem;gap:.5rem;">
+        <div style="font-size:.73rem;font-weight:700;color:#926614;">2-Item Checkout (Complete Both Steps):</div>
+        <a id="step1Link" target="_blank" class="btn btn-gold" style="width:100%;font-size:.77rem;">1. Pay Website Package →</a>
+        <a id="step2Link" href="https://square.link/u/J2YVjceA" target="_blank" class="btn btn-soft" style="width:100%;font-size:.77rem;border-color:#c6922c;">2. Pay GBP + 5-Star Review Tool ($250) →</a>
+      </div>
     </div></details></aside>
 
     <main class="stage">
@@ -292,9 +297,17 @@
       const p = document.getElementById('selPlan').value;
       const isStu = ['2495','299','4495'].includes(p);
       const mainUrl = LINKS[p] || LINKS['495'];
+      const box = document.getElementById('twoStepBox');
       if (!isStu && document.getElementById('chkGbp').checked) {
-        window.open('https://square.link/u/J2YVjceA', '_blank');
-        setTimeout(() => { window.location.href = mainUrl; }, 250);
+        document.getElementById('step1Link').href = mainUrl;
+        document.getElementById('step1Link').textContent = '1. Pay Website Package (' + (p==='129' ? '$0 Down + $129/mo' : '$'+Number(p).toLocaleString()) + ') →';
+        box.style.display = 'grid';
+        window.open(mainUrl, '_blank');
+      } else {
+        box.style.display = 'none';
+        window.open(mainUrl, '_blank');
+      }
+    }, 250);
       } else {
         window.open(mainUrl, '_blank');
       }
@@ -516,6 +529,7 @@
   </script>
 </body>
 </html>
+
 
 
 
