@@ -72,6 +72,7 @@
       <button class="nav-btn on" id="fAll" onclick="setFilter('all', this)"><span>All Builds</span><span class="cnt" id="cntAll">0</span></button>
       <button class="nav-btn" id="fHt" onclick="setFilter('ht', this)"><span>Studio ($2,495+)</span><span class="cnt" id="cntHt">0</span></button>
       <button class="nav-btn" id="fReady" onclick="setFilter('ready', this)"><span>Ready to Pitch</span><span class="cnt" id="cntReady">0</span></button>
+      <button class="nav-btn" id="fWalkin" onclick="setFilter('walkin', this)"><span>Walk-In Queue 🚶</span><span class="cnt" id="cntWalkin">0</span></button>
       <button class="nav-btn" id="fSent" onclick="setFilter('sent', this)"><span>Pitched / Sent</span><span class="cnt" id="cntSent">0</span></button>
 
       <div class="sec-lbl">Square Checkout Vault</div>
@@ -1301,14 +1302,23 @@
     function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2200); }
     function copyText(txt, msg) { navigator.clipboard.writeText(txt); showToast(msg || 'Copied!'); }
     function getSent() { try { return JSON.parse(localStorage.getItem('nl_sent') || '{}'); } catch { return {}; } }
+    function getWalkin() { try { return JSON.parse(localStorage.getItem('nl_walkin') || '{}'); } catch { return {}; } }
     function isHighTicket(x) { return /HIGHTICKET|High-Ticket|STUDIO/i.test((x.template || '') + ' ' + (x.category || '')); }
 
     function setFilter(f, btn) {
       activeFilter = f;
       document.querySelectorAll('.rail .nav-btn').forEach(b => b.classList.remove('on'));
       if (btn) btn.classList.add('on');
-      const names = { all:'All Builds', ht:'Studio ($2,495+)', ready:'Ready to Pitch', sent:'Pitched / Sent' };
+      const names = { all:'All Builds', ht:'Studio ($2,495+)', ready:'Ready to Pitch', walkin:'Walk-In Pitch Staging 🚶', sent:'Pitched / Sent' };
       document.getElementById('streamTitle').textContent = names[f] || 'All Builds';
+      renderStream();
+    }
+
+    function toggleWalkin(slug) {
+      const w = getWalkin();
+      if (w[slug]) delete w[slug]; else w[slug] = true;
+      localStorage.setItem('nl_walkin', JSON.stringify(w));
+      showToast(w[slug] ? 'Added to Walk-In Queue 🚶' : 'Removed from Walk-In Queue');
       renderStream();
     }
 
@@ -1337,15 +1347,18 @@
     function renderStream() {
       const q = (document.getElementById('searchBox').value || '').toLowerCase().trim();
       const sent = getSent();
+      const walkin = getWalkin();
 
       document.getElementById('cntAll').textContent = allItems.length;
       document.getElementById('cntHt').textContent = allItems.filter(isHighTicket).length;
       document.getElementById('cntReady').textContent = allItems.filter(x => !sent[x.slug]).length;
+      document.getElementById('cntWalkin').textContent = allItems.filter(x => !!walkin[x.slug]).length;
       document.getElementById('cntSent').textContent = allItems.filter(x => !!sent[x.slug]).length;
 
       visibleItems = allItems.filter(x => {
         if (activeFilter === 'ht' && !isHighTicket(x)) return false;
         if (activeFilter === 'ready' && sent[x.slug]) return false;
+        if (activeFilter === 'walkin' && !walkin[x.slug]) return false;
         if (activeFilter === 'sent' && !sent[x.slug]) return false;
         if (q && !((x.business_name + ' ' + x.category + ' ' + x.city).toLowerCase().includes(q))) return false;
         return true;
@@ -1381,6 +1394,7 @@
       if (!x) return;
       const ht = isHighTicket(x);
       const isSent = !!getSent()[x.slug];
+      const isWalkin = !!getWalkin()[x.slug];
       const pitch = getPitch(x);
       const mainLink = ht ? SQ.stu : SQ.std;
       const moLink = ht ? SQ.stumo : SQ.mo;
@@ -1402,6 +1416,7 @@
           '<a class="btn btn-gold" href="' + x.live_url + '" target="_blank">Open Live Demo ↗</a>' +
           '<button class="btn" onclick="copyText(\'' + x.live_url + '\', \'Live Demo URL copied!\')">Copy Demo URL</button>' +
           (smsHref ? '<a class="btn" href="' + smsHref + '">📱 Text Lead</a>' : '') +
+          '<button class="btn ' + (isWalkin ? 'btn-gold' : '') + '" onclick="toggleWalkin(\'' + x.slug + '\')">' + (isWalkin ? 'Staged for Walk-In 🚶 ✓' : '+ Stage for Walk-In 🚶') + '</button>' +
           '<button class="btn ' + (isSent ? 'btn-green' : '') + '" onclick="toggleSent(\'' + x.slug + '\')">' + (isSent ? 'Sent ✓ (Undo)' : 'Mark Sent ✓') + '</button>' +
           '<button class="btn" onclick="copyText(\'' + mainLink + '\', \'Checkout link copied!\')">' + (ht ? 'Copy $2,495 Link' : 'Copy  Link') + '</button>' +
           '<button class="btn" onclick="copyText(\'' + moLink + '\', \'Monthly link copied!\')">' + (ht ? 'Copy $299/mo Link' : 'Copy $129/mo Link') + '</button>' +
