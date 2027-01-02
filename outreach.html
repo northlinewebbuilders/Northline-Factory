@@ -133,6 +133,12 @@
         <h1 id="viewTitle">All Builds</h1>
         <span class="kbd-hint">↑ / ↓ or J / K to browse</span>
       </div>
+      <div class="crm-bar" style="padding:0 .85rem;">
+        <button class="crm-btn crm-f on" onclick="setCrmFilter('all', this)">All</button>
+        <button class="crm-btn crm-f" onclick="setCrmFilter('new', this)">Untouched</button>
+        <button class="crm-btn crm-f" onclick="setCrmFilter('sent', this)">Sent / Visited</button>
+        <button class="crm-btn crm-f" onclick="setCrmFilter('replied', this)">💬 Replied</button>
+      </div>
       <div class="stream-list" id="streamList"></div>
     </section>
 
@@ -1547,6 +1553,7 @@
   </script>
 </body>
 </html>
+
 
 
 
