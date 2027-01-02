@@ -58,7 +58,7 @@
 
       <div class="sec-lbl">Demo Pipeline</div>
       <button class="nav-btn on" id="fAll" onclick="setFilter('all', this)"><span>All Builds</span><span class="cnt" id="cntAll">0</span></button>
-      <button class="nav-btn" id="fHt" onclick="setFilter('ht', this)"><span>Studio ($2,495+)</span><span class="cnt" id="cntHt">0</span></button>
+      <button class="nav-btn" id="fHt" onclick="setFilter('ht', this)"><span>Studio ($2$2,495+)</span><span class="cnt" id="cntHt">0</span></button>
       <button class="nav-btn" id="fReady" onclick="setFilter('ready', this)"><span>Ready to Pitch</span><span class="cnt" id="cntReady">0</span></button>
       <button class="nav-btn" id="fSent" onclick="setFilter('sent', this)"><span>Pitched / Sent</span><span class="cnt" id="cntSent">0</span></button>
 
@@ -1295,7 +1295,7 @@
       activeFilter = f;
       document.querySelectorAll('.rail .nav-btn').forEach(b => b.classList.remove('on'));
       if (btn) btn.classList.add('on');
-      const names = { all:'All Builds', ht:'Studio (,495+)', ready:'Ready to Pitch', sent:'Pitched / Sent' };
+      const names = { all:'All Builds', ht:'Studio ($2,495+)', ready:'Ready to Pitch', sent:'Pitched / Sent' };
       document.getElementById('streamTitle').textContent = names[f] || 'All Builds';
       renderStream();
     }
@@ -1351,7 +1351,7 @@
         return '<div class="row' + sel + '" onclick="selectBuild(\'' + x.slug + '\')">' +
           '<div class="row-top"><div class="row-biz"><span class="dot' + (ht ? ' ht' : '') + '"></span>' + x.business_name + '</div>' +
           '<div style="display:flex;gap:.35rem;">' + (isSent ? '<span class="badge b-sent">Sent ✓</span>' : '') +
-          '<span class="badge ' + (ht ? 'b-ht' : 'b-std') + '">' + (ht ? ',495+ Studio' : ' Trade') + '</span></div></div>' +
+          '<span class="badge ' + (ht ? 'b-ht' : 'b-std') + '">' + (ht ? '$2,495+ Studio' : ' Trade') + '</span></div></div>' +
           '<div class="row-sub">' + (x.category || 'Local Business') + ' • ' + (x.city || 'Hudson Valley, NY') + '</div></div>';
       }).join('');
 
@@ -1374,7 +1374,7 @@
         '<div class="preview-box"><img src="' + x.preview_png + '" alt="' + x.business_name + '" onerror="this.style.display=\'none\'" /></div>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">' +
           '<h2 style="font-size:1.35rem;">' + x.business_name + '</h2>' +
-          '<span class="badge ' + (ht ? 'b-ht' : 'b-std') + '">' + (ht ? 'Studio Edition (,495+)' : 'Standard Trade (+)') + '</span>' +
+          '<span class="badge ' + (ht ? 'b-ht' : 'b-std') + '">' + (ht ? 'Studio Edition ($2,495+)' : 'Standard Trade (+)') + '</span>' +
         '</div>' +
         '<div class="meta-grid">' +
           '<div class="meta-cell"><small>Category</small><span>' + (x.category || 'Contractor') + '</span></div>' +
@@ -1386,8 +1386,8 @@
           '<button class="btn" onclick="copyText(\'' + x.live_url + '\', \'Live Demo URL copied!\')">Copy Demo URL</button>' +
           (smsHref ? '<a class="btn" href="' + smsHref + '">📱 Text Lead</a>' : '') +
           '<button class="btn ' + (isSent ? 'btn-green' : '') + '" onclick="toggleSent(\'' + x.slug + '\')">' + (isSent ? 'Sent ✓ (Undo)' : 'Mark Sent ✓') + '</button>' +
-          '<button class="btn" onclick="copyText(\'' + mainLink + '\', \'Checkout link copied!\')">' + (ht ? 'Copy ,495 Link' : 'Copy  Link') + '</button>' +
-          '<button class="btn" onclick="copyText(\'' + moLink + '\', \'Monthly link copied!\')">' + (ht ? 'Copy /mo Link' : 'Copy /mo Link') + '</button>' +
+          '<button class="btn" onclick="copyText(\'' + mainLink + '\', \'Checkout link copied!\')">' + (ht ? 'Copy $2,495 Link' : 'Copy  Link') + '</button>' +
+          '<button class="btn" onclick="copyText(\'' + moLink + '\', \'Monthly link copied!\')">' + (ht ? 'Copy $299/mo Link' : 'Copy $299/mo Link') + '</button>' +
         '</div>' +
         '<div class="sec-lbl">Ready-to-Send Pitch Message</div>' +
         '<textarea class="pitch" id="pitchBox">' + pitch + '</textarea>' +
@@ -1417,3 +1417,4 @@
   </script>
 </body>
 </html>
+
