@@ -1,6 +1,6 @@
 {
-  "totalRuns": 34,
-  "blockedRuns": 7,
+  "totalRuns": 36,
+  "blockedRuns": 9,
   "totalCaught": 3,
   "totalFixed": 2,
   "cleanStreak": 0,
@@ -8,16 +8,6 @@
     "outreach.html has stripped dollar sign in price label"
   ],
   "history": [
-    {
-      "ts": "2027-01-02T00:45:20.229Z",
-      "status": "PASSED",
-      "fixedThisRun": 0
-    },
-    {
-      "ts": "2027-01-02T00:47:10.312Z",
-      "status": "PASSED",
-      "fixedThisRun": 0
-    },
     {
       "ts": "2027-01-02T00:47:11.974Z",
       "status": "PASSED",
@@ -167,6 +157,20 @@
     },
     {
       "ts": "2027-01-02T01:32:55.370Z",
+      "status": "BLOCKED",
+      "errors": [
+        "outreach.html has stripped dollar sign in price label"
+      ]
+    },
+    {
+      "ts": "2027-01-02T01:32:56.801Z",
+      "status": "BLOCKED",
+      "errors": [
+        "outreach.html has stripped dollar sign in price label"
+      ]
+    },
+    {
+      "ts": "2027-01-02T01:47:21.159Z",
       "status": "BLOCKED",
       "errors": [
         "outreach.html has stripped dollar sign in price label"
