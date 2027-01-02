@@ -281,14 +281,20 @@
       const isMo = (p === '129' || p === '299');
       const btn = document.getElementById('btnCheckout');
       const tot = document.getElementById('totalAmt');
+      document.getElementById('twoStepBox').style.display = 'none'; btn.style.display = 'inline-flex';
       if (!gbp) {
         btn.textContent = LABELS[p];
         tot.textContent = isMo ? (' down + $' + base + '/mo') : ('$' + base.toLocaleString() + ' one-time');
       } else if (isMo) {
+        document.getElementById('step1Link').href = LINKS[p]; document.getElementById('step1Link').textContent = '1. Start Website ( Down + $' + base + '/mo) →'; document.getElementById('twoStepBox').style.display = 'grid'; btn.style.display = 'none';
         btn.textContent = 'Checkout ( Setup + $' + base + '/mo) →';
         tot.textContent = ' one-time + $' + base + '/mo';
       } else {
         const sum = '$' + (base + 250).toLocaleString();
+        document.getElementById('step1Link').href = LINKS[p] || LINKS['495'];
+        document.getElementById('step1Link').textContent = '1. Pay Website Package (' + (isMo ? '$0 Down + $'+base+'/mo' : '$'+base.toLocaleString()) + ') →';
+        document.getElementById('twoStepBox').style.display = 'grid';
+        btn.style.display = 'none';
         btn.textContent = 'Checkout (' + sum + ' Total — 2 Items) →';
         tot.textContent = '$' + base.toLocaleString() + ' +  GBP = ' + sum;
       }
@@ -525,6 +531,7 @@
   </script>
 </body>
 </html>
+
 
 
 
