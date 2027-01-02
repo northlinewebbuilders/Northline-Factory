@@ -1517,8 +1517,6 @@
       };
     }
 
-    } catch (e) { const p = document.getElementById('inspectorPane'); if (p) p.innerHTML = '<div class="insp-empty">Inspector Notice: ' + e.message + '</div>'; } }
-
     function toggleSent(slug, silent = false) {
       const s = getSent();
       if (s[slug] && !silent) delete s[slug]; else s[slug] = true;
@@ -1555,6 +1553,7 @@
   </script>
 </body>
 </html>
+
 
 
 

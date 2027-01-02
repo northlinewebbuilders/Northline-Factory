@@ -1,12 +1,10 @@
 {
-  "totalRuns": 20,
-  "blockedRuns": 3,
+  "totalRuns": 22,
+  "blockedRuns": 4,
   "totalCaught": 2,
-  "totalFixed": 1,
-  "cleanStreak": 0,
-  "activeErrors": [
-    "outreach.html <script> #2 syntax error: Unexpected token 'catch'"
-  ],
+  "totalFixed": 2,
+  "cleanStreak": 1,
+  "activeErrors": [],
   "history": [
     {
       "ts": "2027-01-02T00:44:18.953Z",
@@ -113,6 +111,18 @@
       "errors": [
         "outreach.html <script> #2 syntax error: Unexpected token 'catch'"
       ]
+    },
+    {
+      "ts": "2027-01-02T01:21:55.385Z",
+      "status": "BLOCKED",
+      "errors": [
+        "outreach.html <script> #2 syntax error: Unexpected token 'catch'"
+      ]
+    },
+    {
+      "ts": "2027-01-02T01:22:27.311Z",
+      "status": "PASSED",
+      "fixedThisRun": 1
     }
   ]
 }
