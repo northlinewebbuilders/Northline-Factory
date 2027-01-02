@@ -59,9 +59,16 @@
     }
 
   
-    /* NL-STUDIO-MOBILE-DRAWER */
+    /* NL-MOBILE-FIT */
+    html, body { max-width: 100%; overflow-x: hidden; }
     .mob-fab { display: none; }
     @media (max-width: 900px) {
+      .studio, .layout, .wrap, .main-grid { display: flex !important; flex-direction: column !important; width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; }
+      .sidebar, .panel, aside, .preview-area, main { width: 100% !important; max-width: 100% !important; min-width: 0 !important; position: static !important; height: auto !important; }
+      .grid-2 { grid-template-columns: 1fr !important; }
+      .vp-bar, .device-bar { display: none !important; }
+      iframe#previewFrame, .frame-wrap { width: 100% !important; max-width: 100% !important; min-width: 0 !important; height: 72vh !important; }
+      input, select, textarea, button, .btn { max-width: 100% !important; font-size: 16px !important; }
       body.mob-preview-mode .sidebar, body.mob-preview-mode aside, body.mob-preview-mode .panel { display: none !important; }
       body:not(.mob-preview-mode) .preview-area, body:not(.mob-preview-mode) main { display: none !important; }
       body { padding-bottom: 68px !important; }
@@ -596,6 +603,23 @@
       });
     })();
 
+  
+    /* NL-MOBILE-BOH-TAP */
+    (function(){
+      let taps = 0, timer = null;
+      document.addEventListener('click', function(e) {
+        const hdr = e.target.closest('header, .brand, .logo, h1');
+        if (!hdr) return;
+        taps++;
+        clearTimeout(timer);
+        timer = setTimeout(() => { taps = 0; }, 1800);
+        if (taps >= 5) {
+          taps = 0;
+          window.location.href = 'boh.html';
+        }
+      });
+    })();
+
     function setMobMode(m) {
       const isPrev = (m === 'preview');
       document.body.classList.toggle('mob-preview-mode', isPrev);
@@ -603,6 +627,7 @@
       document.getElementById('fabView').classList.toggle('on', isPrev);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
   </script>
 </body>
 </html>
