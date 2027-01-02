@@ -70,6 +70,17 @@ if (errors.length) {
   log.history.push({ ts: new Date().toISOString(), status: 'BLOCKED', errors });
   if (log.history.length > 30) log.history = log.history.slice(-30);
   fs.writeFileSync(LOG_PATH, JSON.stringify(log, null, 2), 'utf8');
+const bohPath = path.join(__dirname, 'boh.html');
+if (fs.existsSync(bohPath)) {
+  let bohHtml = fs.readFileSync(bohPath, 'utf8');
+  const tag = '<script id="nl-inline-guard">window.INLINE_GUARDRAIL = ' + JSON.stringify(log) + ';</script>';
+  if (bohHtml.includes('id="nl-inline-guard"')) {
+    bohHtml = bohHtml.replace(/<script id="nl-inline-guard">[\s\S]*?<\/script>/, tag);
+  } else {
+    bohHtml = bohHtml.replace('<script>', tag + '\n  <script>');
+  }
+  fs.writeFileSync(bohPath, bohHtml, 'utf8');
+}
 
   let rules = fs.existsSync(RULES_PATH) ? fs.readFileSync(RULES_PATH, 'utf8') : '# Northline Auto-Learned Guardrail Rules\n\n';
   for (const err of newOnes) {
@@ -88,6 +99,18 @@ log.cleanStreak++;
 log.history.push({ ts: new Date().toISOString(), status: 'PASSED', fixedThisRun: newlyFixed.length });
 if (log.history.length > 30) log.history = log.history.slice(-30);
 fs.writeFileSync(LOG_PATH, JSON.stringify(log, null, 2), 'utf8');
+const bohPath = path.join(__dirname, 'boh.html');
+if (fs.existsSync(bohPath)) {
+  let bohHtml = fs.readFileSync(bohPath, 'utf8');
+  const tag = '<script id="nl-inline-guard">window.INLINE_GUARDRAIL = ' + JSON.stringify(log) + ';</script>';
+  if (bohHtml.includes('id="nl-inline-guard"')) {
+    bohHtml = bohHtml.replace(/<script id="nl-inline-guard">[\s\S]*?<\/script>/, tag);
+  } else {
+    bohHtml = bohHtml.replace('<script>', tag + '\n  <script>');
+  }
+  fs.writeFileSync(bohPath, bohHtml, 'utf8');
+}
 
 console.log(`[NORTHLINE GUARDRAIL PASSED] Audited ${checkedDemos} demos.`);
 console.log(`[SCOREBOARD] Total Audits: ${log.totalRuns} | Errors Caught: ${log.totalCaught} | Errors Fixed: ${log.totalFixed} | Clean Streak: ${log.cleanStreak} run(s)`);
+
