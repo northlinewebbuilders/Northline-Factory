@@ -1453,9 +1453,9 @@
         <div class="mob-back"><button class="btn btn-glass" onclick="closeInspector()">← Back to List</button><span style="font-family:var(--mono);font-size:.68rem;color:var(--muted);">INSPECTOR</span></div>
         <div class="crm-bar">
           <span style="font-size:.7rem;color:#94a3b8;font-weight:700;text-transform:uppercase;">Track Touch:</span>
-          <button class="crm-btn ${crmStatus[item.slug||item.business_name]==='Texted'?'on':''}" onclick="setCrm('${(item.slug||item.business_name).replace(/'/g,"\\'")}', 'Texted')">📱 Texted</button>
-          <button class="crm-btn ${crmStatus[item.slug||item.business_name]==='Walked In'?'on':''}" onclick="setCrm('${(item.slug||item.business_name).replace(/'/g,"\\'")}', 'Walked In')">🚶 Walked In</button>
-          <button class="crm-btn ${crmStatus[item.slug||item.business_name]==='Replied'?'on':''}" onclick="setCrm('${(item.slug||item.business_name).replace(/'/g,"\\'")}', 'Replied')">💬 Replied</button>
+          <button class="crm-btn ${crmStatus[x.slug||x.business_name]==='Texted'?'on':''}" onclick="setCrm('${(x.slug||x.business_name).replace(/'/g,"\\'")}', 'Texted')">📱 Texted</button>
+          <button class="crm-btn ${crmStatus[x.slug||x.business_name]==='Walked In'?'on':''}" onclick="setCrm('${(x.slug||x.business_name).replace(/'/g,"\\'")}', 'Walked In')">🚶 Walked In</button>
+          <button class="crm-btn ${crmStatus[x.slug||x.business_name]==='Replied'?'on':''}" onclick="setCrm('${(x.slug||x.business_name).replace(/'/g,"\\'")}', 'Replied')">💬 Replied</button>
         </div>
         <div class="preview-frame" data-bezel="${ht ? '●  ●  ●   NORTHLINE STUDIO PREVIEW' : '●  ●  ●   NORTHLINE STANDARD PREVIEW'}"><img src="${x.preview_png}?t=${Date.now()}" alt="${x.business_name}" onerror="if(!this.dataset.triedDist){this.dataset.triedDist=1;this.src='dist/'+this.getAttribute('src');}else{this.style.display='none';}" /></div>
         <div class="insp-title">${x.business_name}</div>
@@ -1546,6 +1546,7 @@
   </script>
 </body>
 </html>
+
 
 
 
