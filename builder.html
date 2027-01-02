@@ -572,13 +572,7 @@
 
       const header = tag('header', 'background:' + th.card + ';padding:16px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(148,163,184,.2);', tag('strong', 'font-size:17px;', name) + tag('span', 'font-weight:700;color:' + pal.a + ';font-size:14px;', phone));
       const footer = tag('footer', 'padding:22px;text-align:center;font-size:12px;color:' + th.muted + ';', '© ' + new Date().getFullYear() + ' ' + name + ' • ' + city);
-      document.getElementById('previewFrame').srcdoc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{background:' + th.bg + ';color:' + th.ink + ';font-family:' + th.font + ';line-height:1.5}</style></head><body>' + header + hero + trust + svcSec + galSec + countySec + revSec + formSec + ctaSec + footer + '
-  <div class="mob-fab" id="mobFab">
-    <button id="fabEdit" class="on" onclick="setMobMode('edit')">⚙️ Customize</button>
-    <button id="fabView" onclick="setMobMode('preview')">👁️ Live Preview</button>
-  </div>
-
-</body></html>';
+      document.getElementById('previewFrame').srcdoc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{background:' + th.bg + ';color:' + th.ink + ';font-family:' + th.font + ';line-height:1.5}</style></head><body>' + header + hero + trust + svcSec + galSec + countySec + revSec + formSec + ctaSec + footer + '</body></html>';
     }
 
     document.addEventListener('keydown', e => {
@@ -603,7 +597,13 @@
       });
     })();
 
-  
+  </script>
+
+  <div class="mob-fab" id="mobFab">
+    <button id="fabEdit" class="on" onclick="setMobMode('edit')">⚙️ Customize</button>
+    <button id="fabView" onclick="setMobMode('preview')">👁️ Live Preview</button>
+  </div>
+  <script>
     /* NL-MOBILE-BOH-TAP */
     (function(){
       let taps = 0, timer = null;
@@ -627,8 +627,8 @@
       document.getElementById('fabView').classList.toggle('on', isPrev);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
   </script>
+
 </body>
 </html>
 
