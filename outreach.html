@@ -59,6 +59,7 @@
     }
 
   </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090c14'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='38' fill='%23e5c158'%3EN%3C/text%3E%3C/svg%3E">
 </head>
 <body>
   <div class="app">
@@ -1398,9 +1399,9 @@
           '<div class="meta-cell"><small>Phone</small><span>' + (x.phone || 'On File') + '</span></div>' +
         '</div>' +
         '<div class="btn-row">' +
-          '<a class="btn btn-gold" href="' + x.live_url + '" target="_blank">Open Live Demo ↗</a>' +
+          '<a class="btn btn-gold" href="#top" + x.live_url + '" target="_blank">Open Live Demo ↗</a>' +
           '<button class="btn" onclick="copyText(\'' + x.live_url + '\', \'Live Demo URL copied!\')">Copy Demo URL</button>' +
-          (smsHref ? '<a class="btn" href="' + smsHref + '">📱 Text Lead</a>' : '') +
+          (smsHref ? '<a class="btn" href="#top" + smsHref + '">📱 Text Lead</a>' : '') +
           '<button class="btn ' + (isSent ? 'btn-green' : '') + '" onclick="toggleSent(\'' + x.slug + '\')">' + (isSent ? 'Sent ✓ (Undo)' : 'Mark Sent ✓') + '</button>' +
           '<button class="btn" onclick="copyText(\'' + mainLink + '\', \'Checkout link copied!\')">' + (ht ? 'Copy $2,495 Link' : 'Copy  Link') + '</button>' +
           '<button class="btn" onclick="copyText(\'' + moLink + '\', \'Monthly link copied!\')">' + (ht ? 'Copy $299/mo Link' : 'Copy $129/mo Link') + '</button>' +
