@@ -58,6 +58,25 @@
       input, select, textarea, button, .btn { max-width: 100% !important; font-size: 16px !important; }
     }
 
+  
+    /* NL-STUDIO-MOBILE-DRAWER */
+    .mob-fab { display: none; }
+    @media (max-width: 900px) {
+      body.mob-preview-mode .sidebar, body.mob-preview-mode aside, body.mob-preview-mode .panel { display: none !important; }
+      body:not(.mob-preview-mode) .preview-area, body:not(.mob-preview-mode) main { display: none !important; }
+      body { padding-bottom: 68px !important; }
+      .mob-fab {
+        display: flex !important; position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+        z-index: 9999; background: #0f172a; color: #f8fafc; border: 1px solid rgba(229,193,88,.55);
+        border-radius: 999px; padding: .45rem; gap: .35rem; box-shadow: 0 10px 28px rgba(0,0,0,.35);
+      }
+      .mob-fab button {
+        border: none; border-radius: 999px; padding: .55rem 1rem; font-size: .82rem; font-weight: 700; cursor: pointer;
+        background: transparent; color: #cbd5e1;
+      }
+      .mob-fab button.on { background: linear-gradient(135deg,#f0d078,#c6922c); color: #090c14; }
+    }
+
   </style>
 </head>
 <body>
@@ -299,7 +318,7 @@
       } else {
         chk.style.display = 'inline-block';
         tag.style.display = 'none';
-        lbl.textContent = '🚀 Add Google Profile + 1-Tap 5-Star Review Tool (+)';
+        lbl.textContent = '🚀 Add Google Profile + 1-Tap 5-Star Review Tool (+$250)';
         row.style.background = '#fff';
         row.style.borderColor = 'rgba(15,23,42,.1)';
       }
@@ -546,7 +565,13 @@
 
       const header = tag('header', 'background:' + th.card + ';padding:16px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(148,163,184,.2);', tag('strong', 'font-size:17px;', name) + tag('span', 'font-weight:700;color:' + pal.a + ';font-size:14px;', phone));
       const footer = tag('footer', 'padding:22px;text-align:center;font-size:12px;color:' + th.muted + ';', '© ' + new Date().getFullYear() + ' ' + name + ' • ' + city);
-      document.getElementById('previewFrame').srcdoc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{background:' + th.bg + ';color:' + th.ink + ';font-family:' + th.font + ';line-height:1.5}</style></head><body>' + header + hero + trust + svcSec + galSec + countySec + revSec + formSec + ctaSec + footer + '</body></html>';
+      document.getElementById('previewFrame').srcdoc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{background:' + th.bg + ';color:' + th.ink + ';font-family:' + th.font + ';line-height:1.5}</style></head><body>' + header + hero + trust + svcSec + galSec + countySec + revSec + formSec + ctaSec + footer + '
+  <div class="mob-fab" id="mobFab">
+    <button id="fabEdit" class="on" onclick="setMobMode('edit')">⚙️ Customize</button>
+    <button id="fabView" onclick="setMobMode('preview')">👁️ Live Preview</button>
+  </div>
+
+</body></html>';
     }
 
     document.addEventListener('keydown', e => {
@@ -570,6 +595,15 @@
         }
       });
     })();
+
+  
+    function setMobMode(m) {
+      const isPrev = (m === 'preview');
+      document.body.classList.toggle('mob-preview-mode', isPrev);
+      document.getElementById('fabEdit').classList.toggle('on', !isPrev);
+      document.getElementById('fabView').classList.toggle('on', isPrev);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
   </script>
 </body>
