@@ -47,6 +47,17 @@
     textarea.pitch { width:100%; height:115px; background:var(--card); border:1px solid var(--border); color:var(--ink); border-radius:9px; padding:.75rem; font-size:.8rem; line-height:1.5; font-family:inherit; margin-top:.4rem; }
     .toast { position:fixed; bottom:1rem; right:1rem; background:var(--gold); color:#090c14; padding:.55rem .95rem; border-radius:8px; font-size:.78rem; font-weight:800; display:none; z-index:99; }
     @media (max-width:980px) { html,body { overflow:auto; } .app { grid-template-columns:1fr; height:auto; } .stream,.insp { height:auto; } }
+  /* NL-MOB-ACC */
+    .mob-acc { display: none; }
+    @media (max-width: 980px) {
+      #inspectorPane { display: none !important; }
+      .mob-acc { display: block; padding: 1rem; background: #0d111a; border-bottom: 1px solid rgba(229,193,88,.35); }
+      .mob-acc .preview-box { height: 240px !important; margin-bottom: .75rem; }
+      .mob-acc .meta-grid { grid-template-columns: 1fr !important; gap: .4rem; margin: .65rem 0; }
+      .mob-acc .btn-row { gap: .45rem; }
+      .mob-acc .btn { font-size: .78rem; padding: .55rem .75rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -1309,7 +1320,11 @@
     }
 
     function selectBuild(slug) {
-      selectedSlug = slug;
+      if (window.innerWidth <= 980 && selectedSlug === slug) {
+        selectedSlug = '';
+      } else {
+        selectedSlug = slug;
+      }
       renderStream();
     }
 
@@ -1352,14 +1367,15 @@
           '<div class="row-top"><div class="row-biz"><span class="dot' + (ht ? ' ht' : '') + '"></span>' + x.business_name + '</div>' +
           '<div style="display:flex;gap:.35rem;">' + (isSent ? '<span class="badge b-sent">Sent ✓</span>' : '') +
           '<span class="badge ' + (ht ? 'b-ht' : 'b-std') + '">' + (ht ? '$2,495+ Studio' : '$495 Trade') + '</span></div></div>' +
-          '<div class="row-sub">' + (x.category || 'Local Business') + ' • ' + (x.city || 'Hudson Valley, NY') + '</div></div>';
+          '<div class="row-sub">' + (x.category || 'Local Business') + ' • ' + (x.city || 'Hudson Valley, NY') + '</div></div>' +
+          (sel && window.innerWidth <= 980 ? '<div class="mob-acc" id="mobAccPane"></div>' : '');
       }).join('');
 
       renderInspector();
     }
 
     function renderInspector() {
-      const pane = document.getElementById('inspectorPane');
+      const pane = (window.innerWidth <= 980 ? document.getElementById('mobAccPane') : document.getElementById('inspectorPane')) || document.getElementById('inspectorPane');
       const x = visibleItems.find(i => i.slug === selectedSlug);
       if (!x) return;
       const ht = isHighTicket(x);
