@@ -1,6 +1,6 @@
 {
-  "totalRuns": 68,
-  "blockedRuns": 23,
+  "totalRuns": 70,
+  "blockedRuns": 25,
   "totalCaught": 5,
   "totalFixed": 3,
   "cleanStreak": 0,
@@ -9,20 +9,6 @@
     "builder.html <script> #1 syntax error: Invalid or unexpected token"
   ],
   "history": [
-    {
-      "ts": "2027-01-02T01:47:57.347Z",
-      "status": "BLOCKED",
-      "errors": [
-        "outreach.html has stripped dollar sign in price label"
-      ]
-    },
-    {
-      "ts": "2027-01-02T01:48:19.621Z",
-      "status": "BLOCKED",
-      "errors": [
-        "outreach.html has stripped dollar sign in price label"
-      ]
-    },
     {
       "ts": "2027-01-02T01:48:21.203Z",
       "status": "BLOCKED",
@@ -182,6 +168,22 @@
     },
     {
       "ts": "2027-01-02T04:49:11.659Z",
+      "status": "BLOCKED",
+      "errors": [
+        "index.html <script> #1 syntax error: Invalid or unexpected token",
+        "builder.html <script> #1 syntax error: Invalid or unexpected token"
+      ]
+    },
+    {
+      "ts": "2027-01-02T04:49:13.305Z",
+      "status": "BLOCKED",
+      "errors": [
+        "index.html <script> #1 syntax error: Invalid or unexpected token",
+        "builder.html <script> #1 syntax error: Invalid or unexpected token"
+      ]
+    },
+    {
+      "ts": "2027-01-02T04:50:48.096Z",
       "status": "BLOCKED",
       "errors": [
         "index.html <script> #1 syntax error: Invalid or unexpected token",
