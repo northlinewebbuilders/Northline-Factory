@@ -1443,7 +1443,7 @@
     function selectBuild(slug) { selectedSlug = slug; renderStream(); document.getElementById('inspectorPane').classList.add('open'); }
     function closeInspector() { document.getElementById('inspectorPane').classList.remove('open'); }
 
-    function renderInspector() {
+    function renderInspector() { try {
       const pane = document.getElementById('inspectorPane');
       const x = visibleItems.find(i => i.slug === selectedSlug);
       if (!x) return;
@@ -1517,6 +1517,8 @@
       };
     }
 
+    } catch (e) { const p = document.getElementById('inspectorPane'); if (p) p.innerHTML = '<div class="insp-empty">Inspector Notice: ' + e.message + '</div>'; } }
+
     function toggleSent(slug, silent = false) {
       const s = getSent();
       if (s[slug] && !silent) delete s[slug]; else s[slug] = true;
@@ -1553,6 +1555,7 @@
   </script>
 </body>
 </html>
+
 
 
 

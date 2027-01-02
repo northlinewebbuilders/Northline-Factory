@@ -1,10 +1,12 @@
 {
-  "totalRuns": 16,
-  "blockedRuns": 0,
-  "totalCaught": 0,
+  "totalRuns": 18,
+  "blockedRuns": 1,
+  "totalCaught": 1,
   "totalFixed": 0,
-  "cleanStreak": 16,
-  "activeErrors": [],
+  "cleanStreak": 0,
+  "activeErrors": [
+    "outreach.html <script> #2 syntax error: Missing catch or finally after try"
+  ],
   "history": [
     {
       "ts": "2027-01-02T00:44:18.953Z",
@@ -85,6 +87,18 @@
       "ts": "2027-01-02T01:15:52.953Z",
       "status": "PASSED",
       "fixedThisRun": 0
+    },
+    {
+      "ts": "2027-01-02T01:15:54.289Z",
+      "status": "PASSED",
+      "fixedThisRun": 0
+    },
+    {
+      "ts": "2027-01-02T01:21:20.818Z",
+      "status": "BLOCKED",
+      "errors": [
+        "outreach.html <script> #2 syntax error: Missing catch or finally after try"
+      ]
     }
   ]
 }
