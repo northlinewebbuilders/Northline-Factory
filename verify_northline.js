@@ -5,16 +5,35 @@ const SLUGS = ['Ni5ahRNx','nokcY1Hg','4Eq0Ncpq','T1n86C92','ldwZgVUw','EXm2HZKn'
 let errors = [];
 let checkedDemos = 0;
 
-for (const file of ['index.html', 'outreach.html', 'boh.html']) {
+for (const file of ['index.html', 'builder.html', 'outreach.html', 'boh.html']) {
   if (!fs.existsSync(file)) { errors.push('Missing core file: ' + file); continue; }
-  const txt = fs.readFileSync(file, 'utf8');
+  const html = fs.readFileSync(file, 'utf8');
+
+  // 1. Verify all 7 Square links
   for (const s of SLUGS) {
-    if (!txt.includes(s)) errors.push(file + ' missing Square slug: ' + s);
+    if (!html.includes(s)) errors.push(file + ' missing Square slug: ' + s);
   }
-  const m = txt.match(/<script>([\s\S]*?)<\/script>/);
-  if (m) {
+
+  // 2. Validate syntax of EVERY <script> block in the file
+  const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)];
+  scripts.forEach((m, idx) => {
     try { new Function(m[1]); }
-    catch (e) { errors.push('JS syntax error in ' + file + ': ' + e.message); }
+    catch (e) { errors.push(file + ' <script> #' + (idx + 1) + ' syntax error: ' + e.message); }
+  });
+
+  // 3. Verify every document.getElementById('xyz') has a matching id="xyz" in HTML
+  const fullJs = scripts.map(m => m[1]).join('\n');
+  const idCalls = [...fullJs.matchAll(/getElementById\(\s*['"]([a-zA-Z0-9_-]+)['"]\s*\)/g)];
+  for (const m of idCalls) {
+    const id = m[1];
+    if (!html.includes('id="' + id + '"') && !html.includes("id='" + id + "'")) {
+      errors.push(file + ' references missing DOM id="' + id + '"');
+    }
+  }
+
+  // 4. Catch stray undefined "item." references in outreach.html
+  if (file === 'outreach.html' && fullJs.includes('item.slug||item.business_name')) {
+    errors.push('outreach.html still has undefined variable reference: item.slug||item.business_name');
   }
 }
 
@@ -35,7 +54,7 @@ function walk(dir) {
 walk(process.cwd());
 
 if (errors.length) {
-  console.error('[GUARDRAIL FAILED]\n - ' + errors.join('\n - '));
+  console.error('\n[NORTHLINE BUG DETECTOR CAUGHT ' + errors.length + ' ISSUE(S)]\n - ' + errors.join('\n - '));
   process.exit(1);
 }
-console.log('[GUARDRAIL PASSED] Validated JS syntax, all 7 Square links across FOH/Outreach/BOH, and ' + checkedDemos + ' demos.');
+console.log('[NORTHLINE GUARDRAIL PASSED] Zero syntax errors, zero missing DOM IDs, all 7 Square links verified across ' + checkedDemos + ' demos.');
