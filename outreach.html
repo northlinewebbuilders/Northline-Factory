@@ -93,10 +93,6 @@
       .inspector.open { transform: translateX(0); }
       .mob-back { display: flex; align-items: center; justify-content: space-between; padding-bottom: .85rem; margin-bottom: .9rem; border-bottom: 1px solid var(--border); }
     }
-      .crm-bar { display:flex; flex-wrap:wrap; gap:.4rem; margin:.65rem 0; align-items:center; }
-    .crm-btn { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); color:#cbd5e1; padding:.38rem .68rem; border-radius:7px; font-size:.73rem; font-weight:700; cursor:pointer; }
-    .crm-btn.on { background:rgba(229,193,88,.22); border-color:#e5c158; color:#f3d678; }
-    .crm-badge { font-size:.65rem; padding:.14rem .45rem; border-radius:99px; font-weight:700; margin-left:.4rem; background:rgba(16,185,129,.18); color:#34d399; border:1px solid rgba(16,185,129,.35); }
   </style>
 </head>
 <body>
@@ -133,12 +129,6 @@
         <h1 id="viewTitle">All Builds</h1>
         <span class="kbd-hint">↑ / ↓ or J / K to browse</span>
       </div>
-      <div class="crm-bar" style="padding:0 .85rem;">
-        <button class="crm-btn crm-f on" onclick="setCrmFilter('all', this)">All</button>
-        <button class="crm-btn crm-f" onclick="setCrmFilter('new', this)">Untouched</button>
-        <button class="crm-btn crm-f" onclick="setCrmFilter('sent', this)">Sent / Visited</button>
-        <button class="crm-btn crm-f" onclick="setCrmFilter('replied', this)">💬 Replied</button>
-      </div>
       <div class="stream-list" id="streamList"></div>
     </section>
 
@@ -148,7 +138,6 @@
   </div>
   <div class="toast" id="toast"></div>
 
-  
   <script id="nl-inline-man">window.INLINE_MANIFEST = [
   {
     "business_name": "Liberty Lawn and Landscape",
@@ -1458,12 +1447,6 @@
 
       pane.innerHTML = `
         <div class="mob-back"><button class="btn btn-glass" onclick="closeInspector()">← Back to List</button><span style="font-family:var(--mono);font-size:.68rem;color:var(--muted);">INSPECTOR</span></div>
-        <div class="crm-bar">
-          <span style="font-size:.7rem;color:#94a3b8;font-weight:700;text-transform:uppercase;">Track Touch:</span>
-          <button class="crm-btn ${crmStatus[x.slug]==='Texted'?'on':''}" onclick="markActive('Texted')">📱 Texted</button>
-          <button class="crm-btn ${crmStatus[x.slug]==='Walked In'?'on':''}" onclick="markActive('Walked In')">🚶 Walked In</button>
-          <button class="crm-btn ${crmStatus[x.slug]==='Replied'?'on':''}" onclick="markActive('Replied')">💬 Replied</button>
-        </div>
         <div class="preview-frame" data-bezel="${ht ? '●  ●  ●   NORTHLINE STUDIO PREVIEW' : '●  ●  ●   NORTHLINE STANDARD PREVIEW'}"><img src="${x.preview_png}?t=${Date.now()}" alt="${x.business_name}" onerror="if(!this.dataset.triedDist){this.dataset.triedDist=1;this.src='dist/'+this.getAttribute('src');}else{this.style.display='none';}" /></div>
         <div class="insp-title">${x.business_name}</div>
         <div class="insp-tags">
@@ -1537,32 +1520,17 @@
     });
 
     const ghBase = 'https://northlinewebbuilders.github' + '.io/Northline-Factory/';
-    fetch('./manifest.json?t=' + Date.now())
-      .then(r => r.json())
-      .then(d => {
-        allItems = d.slice().reverse().map(x => ({
-          ...x,
-          live_url: String(x.live_url || '').replace(/^local:\/\//i, ghBase).split('\\').join('/'),
-          preview_png: String(x.preview_png || '').split('\\').join('/').replace(/^\.\//, '')
-        }));
-        renderStream();
-      })
-      .catch(err => {
-        const d = window.INLINE_MANIFEST || []; allItems = d.slice().reverse().map(x => ({ ...x, live_url: String(x.live_url || '').replace(/^local:\/\//i, ghBase).split('\\').join('/'), preview_png: String(x.preview_png || '').split('\\').join('/').replace(/^\.\//, '') })); renderStream();
-      });
+    fetch('./manifest.json?t=' + Date.now()).then(r => r.json()).then(d => {
+      allItems = d.slice().reverse().map(x => ({
+        ...x,
+        live_url: String(x.live_url || '').replace(/^local:\/\//i, ghBase).split('\\').join('/'),
+        preview_png: String(x.preview_png || '').split('\\').join('/').replace(/^\.\//, '')
+      }));
+      renderStream();
+    });
   </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
 
 
 
