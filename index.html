@@ -175,7 +175,8 @@
 
       </div></details><details class="acc" open><summary>4. Launch Your Website</summary><div class="acc-body">
       
-      <label class="chk-row"><span>🚀 Add Google Profile + 1-Tap 5-Star Review Tool (+$250)</span><input type="checkbox" id="chkGbp" /></label>
+      <label class="chk-row" id="gbpRow" style="cursor:pointer;"><span id="gbpLabel">🚀 Add Google Profile + 1-Tap 5-Star Review Tool (+$250)</span><input type="checkbox" id="chkGbp" onchange="updateCheckoutBtn()" /><small id="gbpIncTag" style="display:none;color:#059669;font-weight:700;">INCLUDED</small></label>
+      <div id="priceBreakdown" style="font-size:.75rem;color:#475569;background:rgba(15,23,42,.05);padding:.52rem .72rem;border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-weight:600;"><span>Total Due:</span><span id="totalAmt" style="color:#0f172a;font-weight:800;">$495 one-time</span></div>
       <button class="btn btn-soft" onclick="shareDesign()" style="width:100%;">🔗 Share Design Link</button>
       <button class="btn btn-gold" id="btnCheckout" onclick="launchCheckout()">Launch My Website ($495) →</button>
     </div></details></aside>
@@ -251,26 +252,52 @@
     function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2400); }
     function updateCheckoutBtn() {
       const p = document.getElementById('selPlan').value;
-      const gbp = document.getElementById('chkGbp').checked;
+      const isStu = ['2495','299','4495'].includes(p);
+      const chk = document.getElementById('chkGbp');
+      const lbl = document.getElementById('gbpLabel');
+      const tag = document.getElementById('gbpIncTag');
+      const row = document.getElementById('gbpRow');
+      if (isStu) {
+        chk.checked = false;
+        chk.style.display = 'none';
+        tag.style.display = 'inline';
+        lbl.textContent = '🚀 Google Profile + 1-Tap 5-Star Review Tool';
+        row.style.background = '#ecfdf5';
+        row.style.borderColor = 'rgba(5,150,105,.35)';
+      } else {
+        chk.style.display = 'inline-block';
+        tag.style.display = 'none';
+        lbl.textContent = '🚀 Add Google Profile + 1-Tap 5-Star Review Tool (+)';
+        row.style.background = '#fff';
+        row.style.borderColor = 'rgba(15,23,42,.1)';
+      }
+      const gbp = (!isStu && chk.checked);
       const base = Number(p);
       const isMo = (p === '129' || p === '299');
       const btn = document.getElementById('btnCheckout');
       const tot = document.getElementById('totalAmt');
       if (!gbp) {
         btn.textContent = LABELS[p];
-        if (tot) tot.textContent = isMo ? ('$0 down + $' + base + '/mo') : ('$' + base.toLocaleString() + ' one-time');
+        tot.textContent = isMo ? (' down + $' + base + '/mo') : ('$' + base.toLocaleString() + ' one-time');
       } else if (isMo) {
-        btn.textContent = 'Checkout: $250 Setup + $' + base + '/mo →';
-        if (tot) tot.textContent = '$250 one-time + $' + base + '/mo';
+        btn.textContent = 'Checkout ( Setup + $' + base + '/mo) →';
+        tot.textContent = ' one-time + $' + base + '/mo';
       } else {
         const sum = '$' + (base + 250).toLocaleString();
         btn.textContent = 'Checkout (' + sum + ' Total — 2 Items) →';
-        if (tot) tot.textContent = '$' + base.toLocaleString() + ' + $250 GBP = ' + sum;
+        tot.textContent = '$' + base.toLocaleString() + ' +  GBP = ' + sum;
       }
     }
     function launchCheckout() {
-      if (document.getElementById('chkGbp').checked) window.open('https://square.link/u/J2YVjceA', '_blank');
-      window.open(LINKS[document.getElementById('selPlan').value] || LINKS['495'], '_blank');
+      const p = document.getElementById('selPlan').value;
+      const isStu = ['2495','299','4495'].includes(p);
+      const mainUrl = LINKS[p] || LINKS['495'];
+      if (!isStu && document.getElementById('chkGbp').checked) {
+        window.open('https://square.link/u/J2YVjceA', '_blank');
+        setTimeout(() => { window.location.href = mainUrl; }, 250);
+      } else {
+        window.open(mainUrl, '_blank');
+      }
     }
     function setVp(w, btn) {
       document.getElementById('previewFrame').style.width = w;
@@ -489,6 +516,7 @@
   </script>
 </body>
 </html>
+
 
 
 
