@@ -1371,7 +1371,7 @@
       const smsHref = cleanPhone ? ('sms:+1' + cleanPhone.slice(-10) + '?body=' + encodeURIComponent(pitch)) : '';
 
       pane.innerHTML =
-        '<div class="preview-box"><img src="' + x.preview_png + '" alt="' + x.business_name + '" onerror="this.style.display=\'none\'" /></div>' +
+        '<div class="preview-box" style="height:310px;"><iframe src="' + x.live_url + '" style="width:100%;height:100%;border:none;background:#fff;" loading="lazy"></iframe></div>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">' +
           '<h2 style="font-size:1.35rem;">' + x.business_name + '</h2>' +
           '<span class="badge ' + (ht ? 'b-ht' : 'b-std') + '">' + (ht ? 'Studio Edition ($2,495+)' : 'Standard Trade ($495+)') + '</span>' +
@@ -1387,7 +1387,7 @@
           (smsHref ? '<a class="btn" href="' + smsHref + '">📱 Text Lead</a>' : '') +
           '<button class="btn ' + (isSent ? 'btn-green' : '') + '" onclick="toggleSent(\'' + x.slug + '\')">' + (isSent ? 'Sent ✓ (Undo)' : 'Mark Sent ✓') + '</button>' +
           '<button class="btn" onclick="copyText(\'' + mainLink + '\', \'Checkout link copied!\')">' + (ht ? 'Copy $2,495 Link' : 'Copy  Link') + '</button>' +
-          '<button class="btn" onclick="copyText(\'' + moLink + '\', \'Monthly link copied!\')">' + (ht ? 'Copy $299/mo Link' : 'Copy $299/mo Link') + '</button>' +
+          '<button class="btn" onclick="copyText(\'' + moLink + '\', \'Monthly link copied!\')">' + (ht ? 'Copy $299/mo Link' : 'Copy $129/mo Link') + '</button>' +
         '</div>' +
         '<div class="sec-lbl">Ready-to-Send Pitch Message</div>' +
         '<textarea class="pitch" id="pitchBox">' + pitch + '</textarea>' +
