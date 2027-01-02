@@ -1,24 +1,11 @@
 {
-  "totalRuns": 78,
-  "blockedRuns": 31,
+  "totalRuns": 80,
+  "blockedRuns": 32,
   "totalCaught": 7,
-  "totalFixed": 5,
-  "cleanStreak": 0,
-  "activeErrors": [
-    "outreach.html <script> #2 syntax error: Unexpected string",
-    "boh.html <script> #2 syntax error: Invalid or unexpected token"
-  ],
+  "totalFixed": 7,
+  "cleanStreak": 1,
+  "activeErrors": [],
   "history": [
-    {
-      "ts": "2027-01-02T01:54:43.371Z",
-      "status": "PASSED",
-      "fixedThisRun": 0
-    },
-    {
-      "ts": "2027-01-02T01:57:15.932Z",
-      "status": "PASSED",
-      "fixedThisRun": 0
-    },
     {
       "ts": "2027-01-02T01:57:17.510Z",
       "status": "PASSED",
@@ -197,6 +184,19 @@
         "outreach.html <script> #2 syntax error: Unexpected string",
         "boh.html <script> #2 syntax error: Invalid or unexpected token"
       ]
+    },
+    {
+      "ts": "2027-01-02T05:04:47.166Z",
+      "status": "BLOCKED",
+      "errors": [
+        "outreach.html <script> #2 syntax error: Unexpected string",
+        "boh.html <script> #2 syntax error: Invalid or unexpected token"
+      ]
+    },
+    {
+      "ts": "2027-01-02T05:05:14.113Z",
+      "status": "PASSED",
+      "fixedThisRun": 2
     }
   ]
 }

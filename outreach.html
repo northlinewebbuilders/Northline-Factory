@@ -1399,9 +1399,9 @@
           '<div class="meta-cell"><small>Phone</small><span>' + (x.phone || 'On File') + '</span></div>' +
         '</div>' +
         '<div class="btn-row">' +
-          '<a class="btn btn-gold" href="#top" + x.live_url + '" target="_blank">Open Live Demo ↗</a>' +
+          '<a class="btn btn-gold" href="' + x.live_url + '" target="_blank">Open Live Demo ↗</a>' +
           '<button class="btn" onclick="copyText(\'' + x.live_url + '\', \'Live Demo URL copied!\')">Copy Demo URL</button>' +
-          (smsHref ? '<a class="btn" href="#top" + smsHref + '">📱 Text Lead</a>' : '') +
+          (smsHref ? '<a class="btn" href="' + smsHref + '">📱 Text Lead</a>' : '') +
           '<button class="btn ' + (isSent ? 'btn-green' : '') + '" onclick="toggleSent(\'' + x.slug + '\')">' + (isSent ? 'Sent ✓ (Undo)' : 'Mark Sent ✓') + '</button>' +
           '<button class="btn" onclick="copyText(\'' + mainLink + '\', \'Checkout link copied!\')">' + (ht ? 'Copy $2,495 Link' : 'Copy  Link') + '</button>' +
           '<button class="btn" onclick="copyText(\'' + moLink + '\', \'Monthly link copied!\')">' + (ht ? 'Copy $299/mo Link' : 'Copy $129/mo Link') + '</button>' +
