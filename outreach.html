@@ -1351,7 +1351,7 @@
         return '<div class="row' + sel + '" onclick="selectBuild(\'' + x.slug + '\')">' +
           '<div class="row-top"><div class="row-biz"><span class="dot' + (ht ? ' ht' : '') + '"></span>' + x.business_name + '</div>' +
           '<div style="display:flex;gap:.35rem;">' + (isSent ? '<span class="badge b-sent">Sent ✓</span>' : '') +
-          '<span class="badge ' + (ht ? 'b-ht' : 'b-std') + '">' + (ht ? '$2,495+ Studio' : ' Trade') + '</span></div></div>' +
+          '<span class="badge ' + (ht ? 'b-ht' : 'b-std') + '">' + (ht ? '$2,495+ Studio' : '$495 Trade') + '</span></div></div>' +
           '<div class="row-sub">' + (x.category || 'Local Business') + ' • ' + (x.city || 'Hudson Valley, NY') + '</div></div>';
       }).join('');
 
@@ -1374,7 +1374,7 @@
         '<div class="preview-box"><img src="' + x.preview_png + '" alt="' + x.business_name + '" onerror="this.style.display=\'none\'" /></div>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">' +
           '<h2 style="font-size:1.35rem;">' + x.business_name + '</h2>' +
-          '<span class="badge ' + (ht ? 'b-ht' : 'b-std') + '">' + (ht ? 'Studio Edition ($2,495+)' : 'Standard Trade (+)') + '</span>' +
+          '<span class="badge ' + (ht ? 'b-ht' : 'b-std') + '">' + (ht ? 'Studio Edition ($2,495+)' : 'Standard Trade ($495+)') + '</span>' +
         '</div>' +
         '<div class="meta-grid">' +
           '<div class="meta-cell"><small>Category</small><span>' + (x.category || 'Contractor') + '</span></div>' +

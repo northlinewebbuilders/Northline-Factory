@@ -36,7 +36,7 @@ for (const file of ['index.html', 'builder.html', 'outreach.html', 'boh.html']) 
     }
   }
 
-  if (/,495\+|Copy ,495|Copy \/mo/.test(html)) errors.push(file + ' has stripped dollar sign in price label');
+  if (/(?<!\$2),495\+|Copy ,495|Copy \/mo/.test(html)) errors.push(file + ' has stripped dollar sign in price label');
   if (file === 'outreach.html' && fullJs.includes('item.slug||item.business_name')) {
     errors.push('outreach.html has undefined variable reference: item.slug||item.business_name');
   }
