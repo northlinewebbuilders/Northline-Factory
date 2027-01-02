@@ -93,6 +93,10 @@
       .inspector.open { transform: translateX(0); }
       .mob-back { display: flex; align-items: center; justify-content: space-between; padding-bottom: .85rem; margin-bottom: .9rem; border-bottom: 1px solid var(--border); }
     }
+      .crm-bar { display:flex; flex-wrap:wrap; gap:.4rem; margin:.65rem 0; align-items:center; }
+    .crm-btn { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); color:#cbd5e1; padding:.38rem .68rem; border-radius:7px; font-size:.73rem; font-weight:700; cursor:pointer; }
+    .crm-btn.on { background:rgba(229,193,88,.22); border-color:#e5c158; color:#f3d678; }
+    .crm-badge { font-size:.65rem; padding:.14rem .45rem; border-radius:99px; font-weight:700; margin-left:.4rem; background:rgba(16,185,129,.18); color:#34d399; border:1px solid rgba(16,185,129,.35); }
   </style>
 </head>
 <body>
@@ -1447,6 +1451,12 @@
 
       pane.innerHTML = `
         <div class="mob-back"><button class="btn btn-glass" onclick="closeInspector()">← Back to List</button><span style="font-family:var(--mono);font-size:.68rem;color:var(--muted);">INSPECTOR</span></div>
+        <div class="crm-bar">
+          <span style="font-size:.7rem;color:#94a3b8;font-weight:700;text-transform:uppercase;">Track Touch:</span>
+          <button class="crm-btn ${crmStatus[item.slug||item.business_name]==='Texted'?'on':''}" onclick="setCrm('${(item.slug||item.business_name).replace(/'/g,"\\'")}', 'Texted')">📱 Texted</button>
+          <button class="crm-btn ${crmStatus[item.slug||item.business_name]==='Walked In'?'on':''}" onclick="setCrm('${(item.slug||item.business_name).replace(/'/g,"\\'")}', 'Walked In')">🚶 Walked In</button>
+          <button class="crm-btn ${crmStatus[item.slug||item.business_name]==='Replied'?'on':''}" onclick="setCrm('${(item.slug||item.business_name).replace(/'/g,"\\'")}', 'Replied')">💬 Replied</button>
+        </div>
         <div class="preview-frame" data-bezel="${ht ? '●  ●  ●   NORTHLINE STUDIO PREVIEW' : '●  ●  ●   NORTHLINE STANDARD PREVIEW'}"><img src="${x.preview_png}?t=${Date.now()}" alt="${x.business_name}" onerror="if(!this.dataset.triedDist){this.dataset.triedDist=1;this.src='dist/'+this.getAttribute('src');}else{this.style.display='none';}" /></div>
         <div class="insp-title">${x.business_name}</div>
         <div class="insp-tags">
@@ -1536,6 +1546,7 @@
   </script>
 </body>
 </html>
+
 
 
 
