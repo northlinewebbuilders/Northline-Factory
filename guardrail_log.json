@@ -1,11 +1,11 @@
 {
-  "totalRuns": 18,
-  "blockedRuns": 1,
-  "totalCaught": 1,
-  "totalFixed": 0,
+  "totalRuns": 20,
+  "blockedRuns": 3,
+  "totalCaught": 2,
+  "totalFixed": 1,
   "cleanStreak": 0,
   "activeErrors": [
-    "outreach.html <script> #2 syntax error: Missing catch or finally after try"
+    "outreach.html <script> #2 syntax error: Unexpected token 'catch'"
   ],
   "history": [
     {
@@ -98,6 +98,20 @@
       "status": "BLOCKED",
       "errors": [
         "outreach.html <script> #2 syntax error: Missing catch or finally after try"
+      ]
+    },
+    {
+      "ts": "2027-01-02T01:21:22.373Z",
+      "status": "BLOCKED",
+      "errors": [
+        "outreach.html <script> #2 syntax error: Missing catch or finally after try"
+      ]
+    },
+    {
+      "ts": "2027-01-02T01:21:53.996Z",
+      "status": "BLOCKED",
+      "errors": [
+        "outreach.html <script> #2 syntax error: Unexpected token 'catch'"
       ]
     }
   ]

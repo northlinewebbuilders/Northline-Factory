@@ -1443,7 +1443,7 @@
     function selectBuild(slug) { selectedSlug = slug; renderStream(); document.getElementById('inspectorPane').classList.add('open'); }
     function closeInspector() { document.getElementById('inspectorPane').classList.remove('open'); }
 
-    function renderInspector() { try {
+    function renderInspector() {
       const pane = document.getElementById('inspectorPane');
       const x = visibleItems.find(i => i.slug === selectedSlug);
       if (!x) return;
@@ -1555,6 +1555,7 @@
   </script>
 </body>
 </html>
+
 
 
 
